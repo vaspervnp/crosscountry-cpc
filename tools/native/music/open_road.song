@@ -1,0 +1,103 @@
+# Cross Country: $81, OPEN ROAD (the music select's left preset; $8E over
+# the title's demo race): "Coast Cruise", synth-pop.
+# C# (Db) major, 144 BPM (tempo 5 at the race's ~48 ticks a second, a step a 16th).
+# Intro 4 bars once, then the loop: Verse 8, Chorus 8, Verse 8, Chorus 8,
+# Break 8 (drums out, the synth's solo, bVI-bVII-I), Chorus 8 = 48 bars, 80 s.
+#   python3 tools/native/music.py check tools/native/music/open_road.song --as 81
+#   python3 tools/native/music.py wav tools/native/music/open_road.song open_road.wav --as 81 --countdown --seconds 171.7 --mp3
+#     (as the race plays it: the lights first, then the intro and two loops)
+# The #chords: lines are the chord chart (a bar each, + splits a bar), for review.
+title   Open Road
+tempo   5
+bar     16
+
+instrument syn    env=none   vib=none     vol=1   # the synth lead: a flat organ tone, in tune (no vibrato)
+instrument obass  env=bump   vol=1                # octave-bouncing bass
+instrument hbass  env=pluck  vol=1                # held bass (the break)
+instrument arp    env=stab   vol=4                # the 16th arpeggiator (C)
+
+drum K  env=burst  vol=3  noise=low     # kick
+drum S  env=crack  vol=3  noise=mid     # clap/snare
+drum H  env=tick   vol=4  noise=high    # closed hat
+drum h  env=tick   vol=6  noise=high    # ghost hat
+drum O  env=stab   vol=4  noise=high    # open hat
+drum X  env=stab   vol=2  noise=high    # crash
+
+# --- the lead (channel A) ---
+vhead:  r:2 C#5:2 F5:2 G#5:4 F5:2 D#5:2 F5:2 | F#5:6 F5:2 C#5:4 r:4 |
+vhead:  r:2 C#5:2 F5:2 G#5:4 A#5:2 G#5:2 F5:2 | F#5:6 G#5:2 A#5:4 r:4 |
+verse:  r:4 A#5:2 G#5:2 F5:4 C#5:4 | C#5:6 D#5:2 F#5:4 G#5:4 |
+verse:  r:2 F#5:4 F5:2 D#5:4 A#4:2 C#5:2 | G#5:4 F5:2 D#5:2 C5:4 D#5:2 F5:2 |
+verse2: r:2 C#6:2 C6:2 A#5:4 G#5:2 F5:4 | F#5:6 G#5:2 A#5:4 C#6:4 |      # (its last 4 bars)
+verse2: C#6:2 A#5:4 F#5:2 A#5:4 G#5:2 F#5:2 | G#5:4 F5:2 D#5:2 C5:2 D#5:2 F5:2 G#5:2 |
+chorus: r:2 F#5:2 G#5:2 A#5:4 G#5:2 F#5:2 C#6:4 C6:2 A#5:2 G#5:4 r:2 F5:2 G#5:4
+chorus: A#5:2 C6:4 A#5:2 G#5:2 F5:4 | C#5:6 D#5:2 F5:4 r:4 |
+chorus: r:2 F#5:2 G#5:2 A#5:4 G#5:2 F#5:2 C#6:4 C6:2 A#5:2 G#5:4 r:2 F5:2 G#5:4
+chorus: A#5:3 C6:1 C#6:8 A#5:2 | G#5:4 F5:4 C#5:8 |
+solo:   C#5>F5:4 F5:4 A#5:8 | G#5:4 F#5:4 C#5:8 | F5:2 G#5:2 C6:2 C#6:10 | C6:6 A#5:2 G#5:8 |
+solo:   C#6:4 C6:2 A#5:2 F5:8 | A#5:6 G#5:2 F#5:8 | E5:2 A5:2 C#6:4 D#5:2 F#5:2 B5:4 |
+solo:   G#5>C#6:4 C#6:12 |
+
+# --- the bass (on A2: ^1 A#2, ^4 C#3, ^6 D#3, ^8 F3, ^9 F#3, ^11 G#3) ---
+oct:    A2:2 A3 A2 A3 A2 A3 A2 A3               # octave 8ths
+octw:   A2:2 A3 A2 A3 A2 A3 A2:1 A2 A3:2        # with a push into the next bar
+held:   A2:12 A2:2 A3:2                         # the break: held, and a pick-up
+
+# --- C: the arpeggiator (16ths, on A3) ---
+ar7:    A3:1 C#4 E4 G#4 C#5 G#4 E4 C#4 A3 C#4 E4 G#4 C#5 G#4 E4 C#4     # maj7
+arm:    A3:1 C4 E4 G4 C5 G4 E4 C4 A3 C4 E4 G4 C5 G4 E4 C4               # m7
+ar:     A3:1 C#4 E4 A4 C#5 A4 E4 C#4 A3 C#4 E4 A4 C#5 A4 E4 C#4         # major
+arh:    A3:1 C#4 E4 A4 C#5 A4 E4 C#4                                    # half a bar
+
+# --- drums ---
+gv:     K:2 h:1 h S:2 h:1 K K:2 h:1 h S:2 O:2       # the groove: 16th ghost hats, a push
+gc:     K:2 H:2 S:2 h:1 K K:2 H:2 S:2 O:2           # the chorus's
+gfill:  K:2 h:1 h S:2 h:1 K S:1 S S S S:2 S:1 S
+roll:   S:2 S S S S:1 S S S S S S S
+hats:   h:2 h h h h h h h
+four:   K:4 K K K
+
+#chords: C#maj7 F#maj7/C# C#maj7 G#
+#chords: C#maj7 F#maj7/C# C#maj7 F#maj7/C# A#m7 F#maj7 D#m7 G#
+#chords: F#maj7 G# Fm7 A#m7 F#maj7 G# C#maj7 C#maj7
+#chords: C#maj7 F#maj7/C# C#maj7 F#maj7/C# A#m7 F#maj7 D#m7 G#
+#chords: F#maj7 G# Fm7 A#m7 F#maj7 G# C#maj7 C#maj7
+#chords: A#m7 F#maj7 C#maj7 G# A#m7 F#maj7 A+B C#
+#chords: F#maj7 G# Fm7 A#m7 F#maj7 G# C#maj7 C#maj7
+
+A: @syn r:16 | r:16 | r:16 |
+A: G#4>G#5:8 G#5:4 r:4 |
+A: loop
+A: v2 vhead verse |
+A: v1 chorus |
+A: v2 vhead verse2 |
+A: v1 chorus |
+A: solo |
+A: chorus |
+
+B: @obass r:16 | r:16 | oct^4 | octw^11 |
+B: loop
+B: oct^4 | oct^4 | oct^4 | octw^4 | oct^1 | oct^9 | oct^6 | octw^11 |
+B: oct^9 | oct^11 | oct^8 | oct^1 | oct^9 | oct^11 | oct^4 | octw^4 |
+B: oct^4 | oct^4 | oct^4 | octw^4 | oct^1 | oct^9 | oct^6 | octw^11 |
+B: oct^9 | oct^11 | oct^8 | oct^1 | oct^9 | oct^11 | oct^4 | octw^4 |
+B: @hbass held^1 | held^9 | held^4 | held^11 | held^1 | held^9 | A2:8 B2:8 | @obass octw^4 |
+B: oct^9 | oct^11 | oct^8 | oct^1 | oct^9 | oct^11 | oct^4 | octw^4 |
+
+C: @arp ar7^4 | ar7^-3 | ar7^4 | ar^-1 |
+C: loop
+C: ar7^4 | ar7^-3 | ar7^4 | ar7^-3 | arm^1 | ar7^-3 | arm^-6 | ar^-1 |
+C: ar7^-3 | ar^-1 | arm^-4 | arm^1 | ar7^-3 | ar^-1 | ar7^4 | ar7^4 |
+C: ar7^4 | ar7^-3 | ar7^4 | ar7^-3 | arm^1 | ar7^-3 | arm^-6 | ar^-1 |
+C: ar7^-3 | ar^-1 | arm^-4 | arm^1 | ar7^-3 | ar^-1 | ar7^4 | ar7^4 |
+C: arm^1 | ar7^-3 | ar7^4 | ar^-1 | arm^1 | ar7^-3 | arh arh^2 | ar^4 |
+C: ar7^-3 | ar^-1 | arm^-4 | arm^1 | ar7^-3 | ar^-1 | ar7^4 | ar7^4 |
+
+N: hats | hats | four | gfill |
+N: loop
+N: [ gv ]7 gfill |
+N: X:2 H:2 S:2 h:1 K K:2 H:2 S:2 O:2 | [ gc ]6 gfill |
+N: [ gv ]3 gc | [ gv ]3 gfill |
+N: X:2 H:2 S:2 h:1 K K:2 H:2 S:2 O:2 | [ gc ]6 gfill |
+N: [ hats ]4 four | four | roll | roll |
+N: X:2 H:2 S:2 h:1 K K:2 H:2 S:2 O:2 | [ gc ]6 gfill |

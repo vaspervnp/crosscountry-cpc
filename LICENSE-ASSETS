@@ -1,0 +1,26 @@
+CROSS COUNTRY's assets
+Copyright (c) 2026 Vassilis Perantzakis
+
+These parts of CROSS COUNTRY are licensed under the Creative Commons
+Attribution 4.0 International License (CC BY 4.0):
+
+  - the art: everything in art/;
+  - the music and the sound effects: tools/native/music/'s .song and .sfx
+    files and instruments.inc, which they share;
+  - the course set: everything in tools/native/courses/cross/.
+
+The same parts as they appear in the built disc image are covered too.
+
+You are free to share (copy and redistribute in any medium or format) and
+adapt (remix, transform and build upon) them for any purpose, even
+commercially, as long as you give appropriate credit ("CROSS COUNTRY by
+Vassilis Perantzakis"), provide a link to the licence, and indicate if
+changes were made.
+
+The licence's full legal code:
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+A summary: https://creativecommons.org/licenses/by/4.0/
+
+Everything else in this repository is under the MIT licence (LICENSE),
+except the third-party parts listed in NOTICE.

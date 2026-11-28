@@ -1,0 +1,101 @@
+# s00_1.course: stage 1, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 1
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The corniche: chains of S-bends along the cliff edge, palms at the bends,
+# crests and dips (stage 1's pictures and drives are resident in base 1:
+# four chains, 14 bends, within its room: check counts it).
+#
+# 14 bends (radius 45-69, 771 deg in all), 6 hills, 110 scenery, 24 signs
+# the racing bot 77.4 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 77.4 s (difficulty 1's time with TIME_PLUS +15.6 s on it)
+stage    1                 # index 0: the coast
+time     85 83 81          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  4F 3F 0F          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     pastel-magenta pastel-yellow pastel-blue white bright-white white  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D480 8000 0A       # the panorama's place (horizon.py's)
+route    00                # the ranking's route code (summed)
+
+bends
+
+  # a chain of 4 bends: L 57 (50 deg), then R 51 (51 deg), then L 53 (58 deg), then R 62 (75 deg)
+   304 bend L 57
+   354 bend R 51
+   399 bend L 53
+   453 bend R 62
+   534 bend straight
+
+  # a chain of 3 bends: L 45 (48 deg), then R 69 (47 deg), then L 68 (54 deg)
+   702 bend L 45
+   740 bend R 69
+   797 bend L 68
+   861 bend straight
+
+  # a chain of 4 bends: R 56 (47 deg), then L 64 (47 deg), then R 65 (71 deg), then L 58 (48 deg)
+  1068 bend R 56
+  1114 bend L 64
+  1167 bend R 65
+  1248 bend L 58
+  1297 bend straight
+
+  # a chain of 3 bends: L 63 (49 deg), then R 48 (69 deg), then L 65 (55 deg)
+  1454 bend L 63
+  1508 bend R 48
+  1566 bend L 65
+  1628 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+    10 set 0                  # the road's tiles
+   169 hill crest1 rate 4
+   565 hill dip3 rate 3
+   797 hill crest1 rate 3
+  1156 hill crest1 rate 3
+  1343 hill crest1 rate 3
+  1692 hill crest3 rate 4
+  1880 set 17                 # the fork's sign
+
+objects
+    23 L palm
+    56 R palm
+    96 L palm
+   141 R palm
+   184 L palm
+  # signs: an S's (on the right), before the left at 304
+   234-284 every 10: R sign 2
+   293 303 312 322 331 341 351: R palm
+   354 364 373 383 392: L palm
+   399 409 418 428 437 447: R palm
+   453 463 472 482 491 501 510 520 530: L palm
+   554 R palm
+   588 L palm
+  # signs: an S's (on the right), before the left at 702
+   632-682 every 10: R sign 2
+   691 701 710 720 729 739: R palm
+   740 750 759 769 778 788: L palm
+   797 807 816 826 835 845 854 885: R palm
+   928 L palm
+   975 R palm
+  # signs: an S's (on the left), before the right at 1068
+   998-1048 every 10: L sign 3
+  1057 1067 1076 1086 1095 1105: L palm
+  1114 1124 1133 1143 1152 1162: R palm
+  1167 1177 1186 1196 1205 1215 1224 1234 1244: L palm
+  1248 1258 1267 1277 1286 1296: R palm
+  1339 L palm
+  # signs: an S's (on the right), before the left at 1454
+  1384-1434 every 10: R sign 2
+  1443 1453 1462 1472 1481 1491 1501: R palm
+  1508 1518 1527 1537 1546 1556 1565: L palm
+  1566 1576 1585 1595 1604 1614 1623: R palm
+  1665 L palm
+  1714 R palm
+  1748 L palm
+  1791 R palm
+  1836 L palm
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

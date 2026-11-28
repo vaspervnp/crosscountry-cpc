@@ -1,0 +1,549 @@
+# CROSS COUNTRY's pictures' layouts (tools/native/layouts.py: bank 3's
+# $8000-$894C, which rehost.py writes into C6's layouts_c6.bin): per
+# picture 00-F7 its layout's place, then each layout at its place: its
+# rows and columns, its feet (dy, dx: where the picture stands from its
+# object), its rows of tiles (an even tile a sprite, the sprite image's
+# tile over the one after it; FF no sprite there).
+# Ours, the source: each layout the box of the sprites our art draws,
+# the layouts in the order of their first picture, one written once for
+# the pictures alike. The build takes it
+# only as our art's (layouts.py check: every sprite on our art, nothing
+# the art draws left out, each layout cut to its sprites).
+pictures
+81F0 81F5 81FA 81FF 81F5 81FA 81FF 81F5 81FA 81FF 8204 8204
+8204 8204 8204 8204 8204 8204 8218 8230 8248 825E 8268 827E
+8294 825E 82AA 82AF 82B4 82B4 82B4 82C0 82C0 82C7 82C7 82CD
+82CD 82D2 82D2 82D2 82DE 82DE 82E5 82E5 82EB 82EB 82F0 82F0
+82F8 8300 8305 830A 82F0 82F0 830F 8300 8305 830A 8317 832F
+833F 8349 8351 8356 835B 835B 836F 8379 8381 8386 838B 839E
+83AE 83BB 8351 83C1 83C6 83DA 83E7 83F1 83F7 8351 83C6 83DA
+83E7 83F1 83F7 8351 83FC 83FC 8408 83F1 8412 8351 8417 8417
+841F 8426 842D 8433 8438 8446 8452 845A 8461 8467 846C 846C
+8475 847D 8484 848A 848F 848F 849C 84A4 84AC 84B1 84B6 84B6
+84C6 84D0 84D8 84DE 84E3 84E3 84F7 8504 850C 8412 8511 8511
+851F 852B 8535 8351 853B 854B 8559 8565 856C 8572 8577 8587
+852B 8594 859C 84B1 85A2 85BA 85CA 85D4 85DC 85E1 85E6 85F2
+85F8 85FE 8604 860A 8610 8616 861C 8622 8628 862E 8634 863A
+8640 8646 864C 8652 8658 865E 8664 866A 8670 8676 867C 8682
+8688 868E 8694 869A 86A0 86A6 86AC 86B2 86B8 86BE 86BE 86BE
+86BE 86C8 86CE 86D3 86D8 86DE 86E4 86EA 86F2 86FA 8702 870A
+8710 8718 871E 8724 872A 8732 8738 873E 874E 8764 877A 877F
+8784 8784 8789 878F 879B 87A3 87AB 87B3 87BB 87C3 87CB 87D3
+87D9 87E1 87E9 87F1 87F9 81F0 81F0 8801 8809 8811 8819 881F
+8827 882F 8837 883F 8847 884F 8857 8860
+layout 81F0 1 1 00 00
+  FF
+layout 81F5 1 1 E3 EC
+  6A
+layout 81FA 1 1 E4 EC
+  6A
+layout 81FF 1 1 E5 EC
+  6A
+layout 8204 2 8 E8 E0
+  6A 6C 6E 70 72 74 76 78
+  FF 7C 7E 80 82 84 86 FF
+layout 8218 4 5 C8 F0
+  6C 6E 70 FF FF
+  74 76 78 7A 7C
+  80 82 84 86 88
+  FF FF 8E 90 FF
+layout 8230 4 5 C8 F0
+  6C 6E 70 FF FF
+  76 78 7A 7C 7E
+  84 86 88 8A 8C
+  FF FF 90 92 94
+layout 8248 3 6 D0 E8
+  6C 6E 70 72 74 76
+  7A 7C 7E 80 82 84
+  88 8A 8C 8E 90 92
+layout 825E 1 6 F0 E8
+  6C 6E 70 72 74 76
+layout 8268 3 6 D8 E8
+  6C 6E 70 72 74 76
+  7C 7E 80 82 84 86
+  8C 8E 90 FF FF FF
+layout 827E 3 6 D8 E8
+  6A 6C 6E 70 72 74
+  7A 7C 7E 80 82 84
+  8A 8C 8E 90 92 FF
+layout 8294 3 6 E0 E8
+  6C 6E 70 72 74 76
+  7C 7E 80 82 84 86
+  8A 8C FF FF FF FF
+layout 82AA 1 1 F8 E4
+  FF
+layout 82AF 1 1 F8 14
+  FF
+layout 82B4 2 4 E0 F0
+  FF 82 80 FF
+  7E 88 86 84
+layout 82C0 1 3 F0 F4
+  82 80 7E
+layout 82C7 1 2 F0 F8
+  82 80
+layout 82CD 1 1 F0 FC
+  82
+layout 82D2 2 4 E0 F0
+  FF 8E 8C FF
+  8A 94 92 90
+layout 82DE 1 3 F0 F4
+  8E 8C 8A
+layout 82E5 1 2 F0 F8
+  8E 8C
+layout 82EB 1 1 F0 FC
+  8E
+layout 82F0 2 2 E0 F8
+  A8 A6
+  A4 A2
+layout 82F8 2 2 E8 FC
+  A0 9E
+  9C FF
+layout 8300 1 1 F0 FC
+  9A
+layout 8305 1 1 F0 FC
+  98
+layout 830A 1 1 F0 FC
+  96
+layout 830F 2 2 E8 F4
+  A0 9E
+  FF 9C
+layout 8317 5 4 B0 F8
+  68 66 64 62
+  60 5E 5C 5A
+  58 FF FF FF
+  56 FF FF FF
+  54 FF FF FF
+layout 832F 4 3 C0 F8
+  52 50 4E
+  4C 4A 48
+  46 FF FF
+  44 FF FF
+layout 833F 3 2 D0 FC
+  42 40
+  3E FF
+  3C FF
+layout 8349 2 2 E0 F8
+  3A 38
+  36 FF
+layout 8351 1 1 F0 FC
+  34
+layout 8356 1 1 F0 F9
+  32
+layout 835B 4 4 C0 F8
+  68 66 64 62
+  60 5E 5C 5A
+  FF 58 FF FF
+  FF 56 FF FF
+layout 836F 3 2 D0 FA
+  54 52
+  50 FF
+  4E FF
+layout 8379 2 2 E0 FC
+  4C 4A
+  48 FF
+layout 8381 1 1 F0 FE
+  46
+layout 8386 1 1 F0 FF
+  44
+layout 838B 5 3 B0 F4
+  FF 68 FF
+  66 64 62
+  60 5E 5C
+  5A 58 56
+  FF 54 FF
+layout 839E 4 3 C0 F4
+  FF 52 FF
+  50 4E 4C
+  4A 48 46
+  FF 44 FF
+layout 83AE 3 3 D0 F4
+  FF 42 FF
+  40 3E 3C
+  FF 3A FF
+layout 83BB 2 1 E0 FC
+  38
+  36
+layout 83C1 1 1 F0 FC
+  32
+layout 83C6 4 4 C0 F0
+  68 66 64 62
+  60 5E 5C 5A
+  FF 58 56 FF
+  FF 54 52 FF
+layout 83DA 3 3 D0 F4
+  50 4E 4C
+  4A 48 46
+  FF 44 FF
+layout 83E7 2 3 E0 F4
+  42 40 3E
+  FF 3C FF
+layout 83F1 1 2 F0 F8
+  3A 38
+layout 83F7 1 1 F0 FB
+  36
+layout 83FC 2 4 E0 F0
+  FF 4E 4C FF
+  4A 48 46 44
+layout 8408 2 3 E0 F4
+  FF 42 FF
+  40 3E 3C
+layout 8412 1 1 F0 FC
+  36
+layout 8417 1 4 F0 F0
+  68 66 64 62
+layout 841F 1 3 F0 F4
+  60 5E 5C
+layout 8426 1 3 F0 F4
+  5A 58 56
+layout 842D 1 2 F0 F8
+  54 52
+layout 8433 1 1 F0 FC
+  50
+layout 8438 2 5 E0 EC
+  FF 4E FF 4C FF
+  4A 48 46 44 42
+layout 8446 2 4 E0 F0
+  FF 40 3E 3C
+  3A 38 36 34
+layout 8452 1 4 F0 F0
+  32 30 2E 2C
+layout 845A 1 3 F0 F4
+  2A 28 26
+layout 8461 1 2 F0 F8
+  24 22
+layout 8467 1 1 F0 FC
+  20
+layout 846C 1 5 F0 EC
+  62 60 5E 5C 5A
+layout 8475 1 4 F0 F0
+  58 56 54 52
+layout 847D 1 3 F0 F4
+  50 4E 4C
+layout 8484 1 2 F0 F8
+  68 66
+layout 848A 1 1 F0 FC
+  64
+layout 848F 3 3 D0 F4
+  FF 4A 48
+  FF 46 44
+  42 40 3E
+layout 849C 2 2 E0 F8
+  3C 3A
+  38 36
+layout 84A4 2 2 E0 F8
+  FF 34
+  32 30
+layout 84AC 1 1 F0 FC
+  2E
+layout 84B1 1 1 F0 FC
+  2C
+layout 84B6 3 4 D0 F0
+  68 66 64 FF
+  62 60 5E FF
+  5C 5A 58 56
+layout 84C6 2 3 E0 F4
+  54 52 FF
+  50 4E 4C
+layout 84D0 2 2 E0 F8
+  4A 48
+  46 44
+layout 84D8 1 2 F0 FA
+  42 40
+layout 84DE 1 1 F0 FC
+  3E
+layout 84E3 4 4 C0 F0
+  68 66 64 62
+  FF 60 5E FF
+  FF 5C 5E FF
+  5A 58 56 54
+layout 84F7 3 3 D0 F4
+  52 50 4E
+  4C 4A 48
+  46 44 42
+layout 8504 2 2 E0 F8
+  40 3E
+  3C 3A
+layout 850C 1 1 F0 FC
+  38
+layout 8511 2 5 E0 EC
+  68 66 64 62 60
+  5E 5C 5A 58 56
+layout 851F 2 4 E0 F0
+  54 52 50 4E
+  4C 4A 48 46
+layout 852B 2 3 E0 F4
+  44 42 40
+  3E 3C 3A
+layout 8535 1 2 F0 F8
+  38 36
+layout 853B 2 6 E0 E8
+  68 66 64 62 60 5E
+  5C 5A 58 56 54 52
+layout 854B 2 5 E0 EC
+  50 4E 4C 4A 48
+  46 44 42 40 3E
+layout 8559 2 4 E0 F0
+  3C 3A 38 36
+  34 32 30 2E
+layout 8565 1 3 F0 F4
+  2C 2A 28
+layout 856C 1 2 F0 F8
+  26 24
+layout 8572 1 1 F0 FC
+  22
+layout 8577 3 4 D0 F0
+  68 66 64 62
+  60 5E 5C 5A
+  58 FF FF 56
+layout 8587 3 3 D0 F4
+  54 52 50
+  4E 4C 4A
+  48 FF 46
+layout 8594 2 2 E0 F8
+  38 36
+  34 32
+layout 859C 1 2 F0 F8
+  30 2E
+layout 85A2 5 4 B0 E0
+  68 66 64 62
+  60 5E 5C 5A
+  FF FF FF 58
+  FF FF FF 58
+  FF FF FF 58
+layout 85BA 4 3 C0 E8
+  56 54 52
+  50 4E 4C
+  FF FF 4A
+  FF FF 4A
+layout 85CA 3 2 D0 F0
+  48 46
+  FF 44
+  FF 44
+layout 85D4 2 2 E0 F0
+  42 40
+  FF 3E
+layout 85DC 1 1 F0 F8
+  3C
+layout 85E1 1 1 F6 F8
+  3A
+layout 85E6 1 8 00 00
+  A8 A6 A4 A2 A0 9E 9C 9A
+layout 85F2 1 2 F8 F8
+  BE C0
+layout 85F8 1 2 F8 F8
+  C2 C4
+layout 85FE 1 2 F4 F8
+  C6 C8
+layout 8604 1 2 00 00
+  02 04
+layout 860A 1 2 00 00
+  06 04
+layout 8610 1 2 00 00
+  08 04
+layout 8616 1 2 00 00
+  0A 0C
+layout 861C 1 2 00 00
+  0E 10
+layout 8622 1 2 00 00
+  12 10
+layout 8628 1 2 00 00
+  14 16
+layout 862E 1 2 00 00
+  0A 18
+layout 8634 1 2 00 00
+  0A 1A
+layout 863A 1 2 00 00
+  0E 1C
+layout 8640 1 2 00 00
+  12 1C
+layout 8646 1 2 00 00
+  0E 1E
+layout 864C 1 2 00 00
+  12 1E
+layout 8652 1 2 00 00
+  14 20
+layout 8658 1 2 00 00
+  14 22
+layout 865E 1 2 00 00
+  0A 24
+layout 8664 1 2 00 00
+  0A 26
+layout 866A 1 2 00 00
+  0A 28
+layout 8670 1 2 00 00
+  0E 2A
+layout 8676 1 2 00 00
+  12 2A
+layout 867C 1 2 00 00
+  0A 2C
+layout 8682 1 2 00 00
+  0E 2E
+layout 8688 1 2 00 00
+  12 2E
+layout 868E 1 2 00 00
+  0E 30
+layout 8694 1 2 00 00
+  12 30
+layout 869A 1 2 00 00
+  14 32
+layout 86A0 1 2 00 00
+  0E 34
+layout 86A6 1 2 00 00
+  12 34
+layout 86AC 1 2 00 00
+  14 36
+layout 86B2 1 2 00 00
+  14 38
+layout 86B8 1 2 00 00
+  14 3A
+layout 86BE 2 3 00 00
+  A8 A6 A4
+  A0 9E 9C
+layout 86C8 2 1 00 0D
+  A8
+  A6
+layout 86CE 1 1 00 00
+  2E
+layout 86D3 1 1 00 00
+  2C
+layout 86D8 2 1 00 00
+  2A
+  28
+layout 86DE 2 1 00 00
+  26
+  24
+layout 86E4 2 1 00 00
+  22
+  20
+layout 86EA 2 2 00 00
+  1E 1C
+  1A FF
+layout 86F2 2 2 00 00
+  18 1C
+  16 FF
+layout 86FA 2 2 00 F8
+  14 12
+  FF 10
+layout 8702 2 2 00 00
+  0E 0C
+  10 FF
+layout 870A 2 1 00 00
+  0A
+  08
+layout 8710 2 2 00 F8
+  06 04
+  FF 02
+layout 8718 2 1 00 00
+  9C
+  9A
+layout 871E 2 1 00 00
+  98
+  96
+layout 8724 2 1 00 00
+  94
+  92
+layout 872A 1 4 00 00
+  90 8E 8C 8A
+layout 8732 2 1 00 00
+  62
+  60
+layout 8738 2 1 00 00
+  5E
+  5C
+layout 873E 2 6 00 00
+  5A 58 56 54 52 50
+  4E 4C 4A 48 46 44
+layout 874E 3 6 F4 00
+  42 40 3E 3C 3A 38
+  36 34 32 30 2E 2C
+  2A 28 26 24 22 20
+layout 8764 3 6 F4 00
+  1E 1C 1A 18 16 14
+  12 10 32 0E 0C 0A
+  08 06 26 24 04 02
+layout 877A 1 1 00 00
+  8E
+layout 877F 1 1 00 00
+  8C
+layout 8784 1 1 00 00
+  8A
+layout 8789 1 2 08 F8
+  76 74
+layout 878F 2 4 00 F0
+  72 70 6E 6C
+  6A 68 66 64
+layout 879B 2 2 00 FC
+  62 60
+  5E 5C
+layout 87A3 2 2 00 FC
+  62 60
+  5A FF
+layout 87AB 2 2 00 00
+  58 56
+  54 52
+layout 87B3 2 2 00 F8
+  50 4E
+  FF 4C
+layout 87BB 2 2 00 00
+  4A FF
+  48 52
+layout 87C3 2 2 00 F8
+  46 44
+  FF 42
+layout 87CB 2 2 00 F8
+  40 3E
+  FF 42
+layout 87D3 2 1 00 00
+  3C
+  3A
+layout 87D9 2 2 00 F8
+  FF 38
+  36 34
+layout 87E1 2 2 00 00
+  80 7E
+  7C FF
+layout 87E9 2 2 00 00
+  7A 7E
+  78 76
+layout 87F1 2 2 00 00
+  74 72
+  70 FF
+layout 87F9 2 2 00 00
+  6E 6C
+  6A FF
+layout 8801 2 2 00 F8
+  06 68
+  FF 02
+layout 8809 2 2 00 F8
+  66 64
+  FF 62
+layout 8811 2 2 00 F8
+  60 5E
+  FF 62
+layout 8819 2 1 00 00
+  5C
+  5A
+layout 881F 2 2 00 F8
+  58 56
+  FF 54
+layout 8827 2 2 00 F8
+  52 50
+  FF 54
+layout 882F 2 2 00 F8
+  4E 4C
+  4A 48
+layout 8837 2 2 00 F8
+  46 04
+  FF 02
+layout 883F 2 2 00 F8
+  44 42
+  FF 02
+layout 8847 2 2 00 F8
+  40 3E
+  3C 3A
+layout 884F 1 4 00 38
+  B4 BC B8 AE
+layout 8857 1 5 00 60
+  B8 BA AA B6 BA
+layout 8860 1 6 00 90
+  AC BC BA BA B2 B0

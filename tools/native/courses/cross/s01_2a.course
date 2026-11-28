@@ -1,0 +1,153 @@
+# s01_2a.course: stage 2a, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 2
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The hill town: 90-degree bends between the walls, a steep climb held to
+# the square, arches on its two flat straights.
+#
+# 14 bends (radius 45-53, 1108 deg in all), 4 hills, 80 scenery, 28 signs, 40 arch records
+# the racing bot 81.4 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 81.7 s (difficulty 1's time with TIME_PLUS -2.7 s on it)
+stage    2a                # index 1: the village
+time     71 69 67          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  4F 3F 0F          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     pastel-cyan pastel-green pastel-blue white bright-white white  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D500 8A00 08       # the panorama's place (horizon.py's)
+route    01                # the ranking's route code (summed)
+
+bends
+
+  # a bend: R 50 (92 deg)
+   161 bend R 50
+   241 bend straight
+
+  # an S: L 49 (56 deg), then R 47 (83 deg)
+   287 bend L 49
+   335 bend R 47
+   403 bend straight
+
+  # a bend: L 50 (78 deg)
+   449 bend L 50
+   517 bend straight
+
+  # a bend: L 45 (75 deg)
+   757 bend L 45
+   816 bend straight
+
+  # a bend: R 47 (87 deg)
+   855 bend R 47
+   926 bend straight
+
+  # an S: L 48 (70 deg), then R 50 (78 deg)
+   972 bend L 48
+  1031 bend R 50
+  1099 bend straight
+
+  # an S: L 53 (80 deg), then R 53 (69 deg)
+  1139 bend L 53
+  1213 bend R 53
+  1277 bend straight
+
+  # an S: L 46 (70 deg), then R 48 (81 deg)
+  1497 bend L 46
+  1553 bend R 48
+  1621 bend straight
+
+  # a bend: L 47 (106 deg)
+  1660 bend L 47
+  1747 bend straight
+
+  # a bend: R 47 (83 deg)
+  1785 bend R 47
+  1853 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    65 hill rise3-up rate 4   # the steep climb to the square
+   324 hill rise3-down rate 4
+   520 set 19                 # the arches' tiles
+   704 hill crest1 rate 4
+  1444 hill dip2 rate 3
+  1708 hill crest2 rate 3
+  1880 set 17                 # the fork's sign
+
+objects
+    26 L wall
+    68 R wall
+    96 L wall
+  # signs: a right bend's, before the right at 161
+   131 L sign 1
+   141 L sign 1
+   147-195 every 16: L wall
+   212 L wall
+   228 L wall
+  # signs: an S's (on the right), before the left at 287
+   237-267 every 10: R sign 2
+   273-321 every 16: R wall
+   335-399 every 16: L wall
+  # signs: a left bend's, before the left at 449
+   419 R sign 0
+   429 R sign 0
+   435-483 every 16: R wall
+   500 R wall
+   516 R wall
+   525 L wall
+  # an arch zone opens
+   560 arches
+   590-675 every 5: arch
+  # the arch zone closes
+   690 arches
+  # signs: a left bend's, before the left at 757
+   727 R sign 0
+   737 R sign 0
+   743-791 every 16: R wall
+   808 R wall
+  # signs: a right bend's, before the right at 855
+   825 L sign 1
+   835 L sign 1
+   841-889 every 16: L wall
+   906 L wall
+  # signs: an S's (on the right), before the left at 972
+   922 R sign 2
+   922 L wall
+   932 942 952: R sign 2
+   958-1006 every 16: R wall
+  1023 R wall
+  1031-1079 every 16: L wall
+  # signs: an S's (on the right), before the left at 1139
+  1089 R sign 2
+  1095 L wall
+  1099 1109 1119: R sign 2
+  1125-1173 every 16: R wall
+  1190 R wall
+  1206 R wall
+  1213-1261 every 16: L wall
+  1285 R wall
+  # an arch zone opens
+  1300 arches
+  1330-1415 every 5: arch
+  # the arch zone closes
+  1430 arches
+  # signs: an S's (on the right), before the left at 1497
+  1447-1477 every 10: R sign 2
+  1483-1531 every 16: R wall
+  1548 R wall
+  1553-1617 every 16: L wall
+  # signs: a left bend's, before the left at 1660
+  1630 R sign 0
+  1640 R sign 0
+  1646-1694 every 16: R wall
+  1711 1727 1743: R wall
+  # signs: a right bend's, before the right at 1785
+  1755 L sign 1
+  1765 L sign 1
+  1771-1819 every 16: L wall
+  1836 L wall
+  1852 L wall
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

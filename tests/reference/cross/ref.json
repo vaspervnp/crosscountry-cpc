@@ -1,0 +1,61 @@
+{
+ "extra": {
+  "bot_base.json": "9d5d41e1bbe773628362a8445850d349"
+ },
+ "files": {
+  "core.sym": "00f3a8a7fe272a7ea84294fcfb5510f5",
+  "course_map.json": "b00a18482e86eed63fa079bcad315336",
+  "crosscountry.dsk": "420764979a11b436532d713cc8060d8f",
+  "flow_attract.script": "4303ff67d4d129f56c8f4faf2bdc6b5b",
+  "flow_goal.script": "9335b896885f91d17a2ff0c6109e8d51",
+  "flow_goal_LLLL.script": "1493f349e47189144a8802d598ca5a9f",
+  "flow_goal_LLRR.script": "cab47779db1ae52321b07747cb5a25ca",
+  "flow_goal_LRLL.script": "b8574851fb2f6c1eed37e7883db14a83",
+  "flow_goal_RLLR.script": "b6fce97f4b862c735c4b62c4e837bc3d",
+  "flow_goal_RRLR.script": "b727df6809aa776dc4081daf69b0d701",
+  "flow_goal_RRRL.script": "d2e3d4d57882144a0b39127f95ef9348",
+  "flow_goal_RRRR.script": "67ee1af12bd9720737745435dabacbbc",
+  "flow_timeup.script": "d36d624436247d9f3fbacfa5f5f863e8",
+  "sound.sym": "78b31c1c6c5a9feb12cdf103f0069188"
+ },
+ "layout": {
+  "pages": "C000-C500@4000 CA00-CD00@4500 CE00-D100@4800 DE00-DF00@4B00 D400-DA00@4C00 DF00-DFE0@5200",
+  "spr_image": "C6 1000+0AA0"
+ },
+ "pins": {
+  "data": {
+   "endings.txt": "a1c6e41218f67df98e6d4e486c2b959d",
+   "gfx.txt": "5f90a8d525cfd9a3428aaf772bdb3f01",
+   "lights.txt": "ebf84b291e41546418fb57369c89dace",
+   "obj_types.txt": "e03aa3c4b39404d1a88d57e4e575ef76",
+   "points.txt": "0288dd2b1766f161165c3aef607ed279",
+   "ram.txt": "8c16a45a7f25c57e066c05428df1c677",
+   "sizes.txt": "86debd0e4c83aa34a5f1adae3a61427f"
+  },
+  "set": {
+   "hiscores.txt": "9ac753cc11457f098f59501b8a0795a2",
+   "layouts.txt": "b180541ab6f00146b25c03ec4c277943",
+   "physics.txt": "8b0a52f836ad39df50a94cd672f1738b",
+   "road.txt": "117a45d8e486a0b92b3677278b25439c",
+   "s00_1.course": "339970b7705f69409aa764668165c063",
+   "s01_2a.course": "527cfb7e15397a4d5673a56bdcd9dd37",
+   "s02_2b.course": "339948271e3497d18a7b60cc0c738574",
+   "s03_3a.course": "86a4d414120d722897705765eb876f84",
+   "s04_3b.course": "748878869f74d7434dabbd1f5b3c605e",
+   "s05_3c.course": "613ed3f9b3d1b10f90f184d84d4f6514",
+   "s06_4a.course": "8893d284596f7723c29e108acf4fe1c3",
+   "s07_4b.course": "628397c70cc45ca029ec87d6dfde9b97",
+   "s08_4c.course": "7d0a6ca80e565ffb59bd325fbafd2c59",
+   "s09_4d.course": "a09d7697d1386be516e36f139e0a2682",
+   "s10_A.course": "0ecec529eaa055a85ad6a12f80f002ec",
+   "s11_B.course": "ba15e906c45577300b029807b455afe0",
+   "s12_C.course": "329f6356b83a3c5f2b7a10a8561cb9f3",
+   "s13_D.course": "ea0b1e720906a41539a7fd16203b4c69",
+   "s14_E.course": "afd2309551289a9edf0ab61cb92e7645",
+   "set.course": "9a424738ddbeab4c01be1b4d9674cab5",
+   "sizes.txt": "77f39e5dca73fd1a84a464cb7fe76def",
+   "traffic.txt": "62d259c239d10fc94ce0664569b3aa56"
+  }
+ },
+ "reason": "the fork section's drives ours (a small tune of their entries: 64 drive L 62, 161 straight, 266 bend R 61, 363 straight, each a unit on; the radii as they were): the course set's FORK_PHYSICS other, the disc other there alone, every flow's play other past its first fork; the ten scripts the autopilot's on this build; the racing bot's 288 games kept as the base (lap index 100.19, goals 204 against 221)"
+}

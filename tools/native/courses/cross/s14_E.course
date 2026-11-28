@@ -1,0 +1,130 @@
+# s14_E.course: stage E, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 15
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# Goal E: a switchback descent to the lake, then a fast shoreline.
+#
+# 15 bends (radius 42-80, 1058 deg in all), 6 hills, 99 scenery, 30 signs
+# the racing bot 67.6 s to the goal line (course_bot.py, difficulty 1: the
+# mean of its runs) on the ROM before these times; the times from it; on the
+# ROM with them 67.6 s (difficulty 1's time with TIME_PLUS -1.6 s on it)
+stage    E                 # index 14: the lake and its boats (goal E)
+time     58 56 54          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  2F 1F 03          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     mauve pastel-yellow pastel-magenta magenta bright-white magenta  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D680 9200 02       # the panorama's place (horizon.py's)
+route    10                # the ranking's route code (summed)
+
+bends
+
+  # a bend: R 45 (89 deg)
+   173 bend R 45
+   243 bend straight
+
+  # a tightening bend: L 68 (45 deg), then L 45 (130 deg)
+   331 bend L 68
+   384 bend L 45
+   486 bend straight
+
+  # a tightening bend: R 65 (45 deg), then R 45 (131 deg)
+   563 bend R 65
+   614 bend R 45
+   717 bend straight
+
+  # a tightening bend: L 61 (36 deg), then L 42 (124 deg)
+   807 bend L 61
+   845 bend L 42
+   936 bend straight
+
+  # a tightening bend: R 65 (41 deg), then R 43 (133 deg)
+   992 bend R 65
+  1039 bend R 43
+  1139 bend straight
+
+  # a bend: L 80 (41 deg)
+  1200 bend L 80
+  1257 bend straight
+
+  # a bend: L 73 (43 deg)
+  1321 bend L 73
+  1376 bend straight
+
+  # a bend: L 72 (50 deg)
+  1451 bend L 72
+  1514 bend straight
+
+  # a chain of 3 bends: L 71 (52 deg), then R 80 (48 deg), then L 73 (49 deg)
+  1593 bend L 71
+  1658 bend R 80
+  1725 bend L 73
+  1788 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    80 hill descent-in rate 4 # the switchbacks down
+   499 hill descent-out rate 4
+   564 hill crest1 rate 4
+   713 hill dip1 rate 4
+   914 hill crest2 rate 5
+  1319 hill dip2 rate 4
+  1589 hill crest1 rate 5
+
+objects
+    21 L blossom
+    48 R blossom
+    68 L blossom
+    92 R blossom
+   121 L blossom
+  # signs: a right bend's, before the right at 173
+   143 L sign 1
+   153 L sign 1
+   158 173 188 202 217 232 262: L blossom
+  # signs: a left bend's, before the left at 331
+   281-311 every 10: R sign 0
+   316 331 346 360 375: R blossom
+   384-429 every 15: R blossom
+   443 458 473 502: R blossom
+  # signs: a right bend's, before the right at 563
+   513-543 every 10: L sign 1
+   548 563 578 592 607: L blossom
+   614-659 every 15: L blossom
+   673 688 703: L blossom
+   747 R blossom
+  # signs: a left bend's, before the left at 807
+   757-787 every 10: R sign 0
+   792 807 822 836: R blossom
+   845-890 every 15: R blossom
+   904 919 934: R blossom
+  # signs: a right bend's, before the right at 992
+   942-972 every 10: L sign 1
+   977 992 1007 1021 1036 1054 1069 1084 1098 1113 1128: L blossom
+  # signs: a left bend's, before the left at 1200
+  1170 R sign 0
+  1180 R sign 0
+  1185 1200 1215 1229 1244: R blossom
+  1271 L blossom
+  # signs: a left bend's, before the left at 1321
+  1291 R sign 0
+  1301 R sign 0
+  1306 1321 1336 1350 1365 1400: R blossom
+  # signs: a left bend's, before the left at 1451
+  1421 R sign 0
+  1431 R sign 0
+  1436 1451 1466 1480 1495 1510: R blossom
+  # signs: an S's (on the right), before the left at 1593
+  1523 R sign 2
+  1529 L blossom
+  1533-1573 every 10: R sign 2
+  1578 1593 1608 1622 1637 1652: R blossom
+  1658-1703 every 15: L blossom
+  1717 L blossom
+  1725-1770 every 15: R blossom
+  1784 R blossom
+  1821 R blossom
+  1844 L blossom
+  1873 R blossom
+  1897 L blossom

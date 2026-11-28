@@ -1,0 +1,54 @@
+# The toolchain's demo (not for the game): ten bars in E major, ~19 s at
+# 60 ticks a second (as $84, the ranking's song), then it loops to bar 2.
+#   python3 tools/native/music.py check tools/native/music/demo.song
+#   python3 tools/native/music.py wav tools/native/music/demo.song build/demo.wav --mp3
+#   make SONG_84=tools/native/music/demo.song       (in the game, as $84)
+title   Toolchain demo
+tempo   7               # ticks a step: a step is a 16th, a bar 16 steps (~129 BPM at 60 Hz)
+bar     16
+
+# the song's own envelopes (with the song: their data)
+envelope shimmer  2 4 6 8 10 12 stop            # an open hat: 6 ticks fading
+vibrato  wobble   0 1 2 1 loop                  # a quick even vibrato
+
+instrument lead   env=pluck  vib=vibrato vol=1  # the tune: plucked, a vibrato after a while
+instrument sing   env=pluck  vib=wobble  vol=0  # its long notes
+instrument bass   env=stab   vol=2              # 12 ticks of decay: a plucked bass
+instrument arp    env=decay  vol=5              # quiet chord plucks
+
+drum K  env=burst    vol=3  noise=low           # kick
+drum S  env=crack    vol=3  noise=mid           # snare
+drum H  env=tick     vol=4  noise=high          # closed hat
+drum O  env=shimmer  vol=2  noise=high          # open hat
+
+# phrases: written once, played anywhere (transposed: name^semitones)
+bassbar: A2:2 E3 A3 E3 A2 E3 A3 E3              # a bar on A; ^7 E, ^4 C#, ^2 B, ^9 F#
+major:   E4:2 G#4 B4 G#4 E4 G#4 B4 G#4          # a bar of a major chord on E
+minor:   C#4:2 E4 G#4 E4 C#4 E4 G#4 E4          # a minor one on C#
+beat:    K:2 H S H K K S H
+fill:    K:2 H S H S:1 S S:2 S O
+
+A: @lead r:16 |
+A: loop
+A: B4:2 E5 G#5:4 F#5:2 E5 F#5:4 | G#5:6 F#5:2 E5:4 C#5 |
+A: A4:2 C#5 E5:4 F#5:2 E5 C#5:4 | D#5:4 B4 @sing F#5:8 |
+A: @lead v0 B4:2 E5 G#5:4 B5:2 A5 G#5:4 | A5:4 G#5:2 F#5 E5:4 C#5 |
+A: F#5:2 G#5 A5:4 C#6 B5:2 A5 | G#5:2 F#5 E5 D#5 @sing B4>F#5:8 |
+A: @lead E5:12 r:4 |
+
+B: @bass bassbar^7 |
+B: loop
+B: bassbar^7 | bassbar^4 | bassbar | bassbar^2 |
+B: bassbar^7 | bassbar^4 | bassbar^9 | bassbar^2 |
+B: E3:12 r:4 |
+
+C: @arp r:16 |
+C: loop
+C: major | minor | major^-7 | major^-5 |
+C: [ major ]1 | minor | minor^-7 | major^-5 |
+C: G#4:12 r:4 |
+
+N: beat |
+N: loop
+N: [ beat beat beat fill ]2 |
+N: K:4 r:12 |

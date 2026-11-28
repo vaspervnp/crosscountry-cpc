@@ -1,0 +1,379 @@
+# flow_diff.py's cases' inputs, ours (CASES holds what each case is, its state, its image's pokes,
+# its last states and its R).
+# Each case at the native's own pace: no idle frames' writes (LAG_VARS, the title's card's timer, the
+# goal's wait v_stream_queue), the music select's dial the native's own (DIAL); two cases' last pads
+# held longer: the title's by 110 handshakes (its card's end, its timer's, the case's point), the loop
+# goal's by 20 (the native's goal waits for its own stream, v_stream_queue: its bonus sounds from
+# handshake 66).
+# Each image's handshake the one before its state's n-th run in the reference's recordings (the
+# autopilot's scripts).
+#
+# case NAME           a case of flow_diff.py's CASES (by its name), then its lines:
+# image FLOW H        its image: the reference's recording of the flow (ref_record.py's flow_FLOW.flow)
+#                     at handshake H, the one before the case's state's run begins (CASES' at), with
+#                     the case's state and pokes (CASES')
+# pads N B N B ...    the pad the native's job reads after each of the case's handshakes, in turn (each
+#                     written after the handshake's compare): N handshakes with B held (U D L R 1 2,
+#                     P the pause's key, - none); the case's handshakes, as many as its pads (a case
+#                     takes one more, not compared: the sound's commands before it)
+# poke H ADDR BYTES   after handshake H's compare, its logic address (a page's) written, hex; a shape's
+#                     (C1B4) with its depth table in depth_buf, v_depth_table its place (as flow_diff.py run's)
+
+case demo
+image attract 4252    # the handshake before state 05's run 2
+pads 160 -
+
+case demo button
+image attract 4252    # the handshake before state 05's run 2
+pads 10 - 4 2
+
+case demo end
+image attract 4252    # the handshake before state 05's run 2
+pads 64 -
+poke 20 C10E 02
+poke 20 C10F 00
+poke 20 C1B4 00
+
+case demo end shape
+image attract 4252    # the handshake before state 05's run 2
+pads 400 -
+poke 20 C10E 02
+poke 20 C10F 00
+poke 20 C1B4 05
+
+case demo end 15
+image attract 4252    # the handshake before state 05's run 2
+pads 64 -
+poke 20 C10E 02
+poke 20 C10F 00
+poke 20 C1B4 15
+
+case demo end crash
+image attract 4252    # the handshake before state 05's run 2
+pads 64 -
+poke 20 C10E 00
+poke 20 C10F 00
+poke 20 C222 01
+poke 21 C222 01
+poke 22 C222 01
+poke 23 C222 01
+
+case demo 15th
+image attract 4252    # the handshake before state 05's run 2
+pads 40 -
+
+case title
+image attract 1852    # the handshake before state 02's run 1; its last pad held longer (above)
+pads 607 -
+
+case title timer 0
+image attract 1852    # the handshake before state 02's run 1
+pads 52 -
+poke 50 C10E 00
+poke 50 C10F 00
+
+case title button
+image attract 1852    # the handshake before state 02's run 1
+pads 63 - 2 2 1 -
+
+case music
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 14 - 20 R 2 R2
+
+case music left
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 14 - 20 L 2 L2
+
+case music bars 1
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 174 - 2 2
+
+case music bars still
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 34 - 2 2
+
+case music bars fall
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 34 - 2 2
+
+case music bars 3
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 174 - 2 2
+
+case music bars 6
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 174 - 2 2
+
+case music bars 7
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 174 - 2 2
+
+case music timer
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 43 -
+poke 40 C10E 03
+poke 40 C10F 00
+
+case sound test
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 14 - 6 U 6 - 6 L 6 - 6 D 6 - 6 R 6 - 6 D2 6 - 6 D 6 - 6 R 6 - 6 U 6 - 6 L 6 - 6 U 6 - 6 L
+pads 6 - 6 D 6 - 6 R 6 - 2 U2 1 -
+
+case sound test song
+image timeup 15690    # the handshake before state 07's run 2
+pads 1 12 14 - 6 U 6 - 6 R 6 - 6 U 6 - 6 L 6 - 6 D 6 - 6 R 6 - 6 2 6 - 6 U 6 - 6 L 6 - 2 2
+
+case race
+image timeup 112    # the handshake before state 09's run 1
+pads 1 R 86 - 158 2 1 -
+
+case race wave
+image timeup 112    # the handshake before state 09's run 1
+pads 1 R 302 -
+poke 244 C301 06
+poke 244 C31A 01
+poke 244 C31B 00
+poke 250 C301 09
+poke 250 C31A 01
+poke 250 C31B 00
+poke 256 C301 06
+poke 256 C31A 01
+poke 256 C31B 00
+poke 262 C301 09
+poke 262 C31A 01
+poke 262 C31B 00
+poke 262 C314 05
+poke 270 DE01 01
+
+case race still
+image timeup 112    # the handshake before state 09's run 1
+pads 1 R 1202 -
+poke 1180 DE01 01
+
+case loop
+image timeup 356    # the handshake before state 0B's run 1
+pads 78 2 20 R2 20 L2 2 -
+poke 6 C20C 7F
+poke 6 C1AE 23
+poke 6 C1AF 01
+poke 10 C20C 01
+poke 10 C1AE E0
+poke 10 C1AF FF
+
+case loop stage end
+image timeup 356    # the handshake before state 0B's run 1
+pads 58 2 72 -
+poke 5 C1A9 90
+poke 5 C1AA 07
+poke 85 C1A9 9C
+poke 85 C1AA 07
+
+case loop gate
+image timeup 356    # the handshake before state 0B's run 1
+pads 60 2
+poke 6 C223 05
+poke 22 C223 00
+poke 27 C247 FF
+poke 27 C3A0 1E
+poke 27 C3A1 01
+
+case loop lap
+image timeup 356    # the handshake before state 0B's run 1
+pads 60 2
+poke 6 DE1F 03
+poke 6 C204 48
+poke 26 DE1F 02
+poke 26 C204 28
+
+case loop fork
+image timeup 356    # the handshake before state 0B's run 1
+pads 60 2
+poke 8 C1F8 01
+poke 16 C1F8 00
+
+case loop registers
+image timeup 356    # the handshake before state 0B's run 1
+pads 60 2
+poke 7 C194 5A
+poke 7 C247 FF
+poke 11 C247 05
+poke 11 C1B1 A3
+poke 15 C247 00
+poke 15 C194 31
+poke 15 C1B1 38
+poke 19 C1B1 A3
+
+case loop bonus
+image timeup 356    # the handshake before state 0B's run 1
+pads 78 2 2 -
+poke 8 C24E 01
+poke 8 C245 02
+poke 8 C243 01
+poke 8 C244 03
+
+case loop goal
+image timeup 356    # the handshake before state 0B's run 1; its last pad held longer (above)
+pads 80 2
+poke 7 C242 01
+
+case pause race
+image timeup 356    # the handshake before state 0B's run 1
+pads 9 2 2 2P 3 2 1 2P 28 2 2 2P 3 2 1 2P 7 2 21 - 2 P 3 - 1 P 28 - 2 P 3 - 1 P 23 -
+
+case pause countdown
+image timeup 112    # the handshake before state 09's run 1
+pads 1 R 39 - 2 P 3 - 1 P 26 - 84 2 2 2P 3 2 1 2P 55 2 38 -
+
+case pause still
+image timeup 112    # the handshake before state 09's run 1
+pads 1 R 250 - 2 P 3 - 1 P 48 -
+
+case pause ending
+image goal 29235    # the handshake before state 12's run 1
+pads 60 2 2 2P 3 2 1 2P 49 2 2 2P 3 2 1 2P 49 2
+
+case pause title
+image attract 1852    # the handshake before state 02's run 1
+pads 10 - 1 P 49 - 1 P 39 -
+
+case pause demo
+image attract 4252    # the handshake before state 05's run 2
+pads 30 - 1 P 49 -
+
+case ending A
+image goal_LLLL 28235    # the handshake before state 12's run 1
+pads 838 2 1 -
+
+case ending B
+image goal_LRLL 27951    # the handshake before state 12's run 1
+pads 516 2 1 -
+
+case ending C
+image goal 29235    # the handshake before state 12's run 1
+pads 1227 2 1 -
+
+case ending D
+image goal_RRLR 27367    # the handshake before state 12's run 1
+pads 1056 2 1 -
+
+case ending E
+image goal_RRRR 26631    # the handshake before state 12's run 1
+pads 928 2 1 -
+
+case ending A start
+image goal_LLLL 28235    # the handshake before state 12's run 1
+pads 40 2
+
+case ending C start
+image goal 29235    # the handshake before state 12's run 1
+pads 40 2
+
+case ending D start
+image goal_RRLR 27367    # the handshake before state 12's run 1
+pads 40 2
+
+case ending E start
+image goal_RRRR 26631    # the handshake before state 12's run 1
+pads 40 2
+
+case time up
+image timeup 31193    # the handshake before state 0C's run 2
+pads 59 - 2 2 1 -
+
+case time up timer
+image timeup 31193    # the handshake before state 0C's run 2
+pads 15 -
+poke 10 C10E 03
+poke 10 C10F 00
+
+case map
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 160 - 2 2
+
+case map timer
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 13 -
+poke 10 C10E 03
+poke 10 C10F 00
+
+case map timer 0
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 11 -
+poke 10 C10E 00
+poke 10 C10F 00
+
+case map stage 1
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 80 - 2 2
+
+case map start
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 20 - 2 2
+
+case map fork
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 160 - 2 2
+
+case map fork start
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 160 - 2 2
+
+case map route
+image timeup 31495    # the handshake before state 0F's run 2
+pads 1 2 330 - 1 2
+
+case scores
+image attract 2452    # the handshake before state 11's run 1
+pads 169 - 3 2
+
+case name
+image timeup 31796    # the handshake before state 11's run 2
+pads 30 - 10 R 6 - 6 2 8 L 6 - 6 2 6 - 6 2 30 R 6 - 3 2
+
+case name letters
+image timeup 31796    # the handshake before state 11's run 2
+pads 2 - 248 R 40 L 6 - 6 2 30 - 6 2 462 -
+
+case name rub-out
+image timeup 31796    # the handshake before state 11's run 2
+pads 2 - 18 R 6 - 6 2 6 - 34 L 6 - 6 2 6 - 6 2 6 - 20 R 6 - 6 2 6 - 6 2 6 - 6 2 30 - 3 2
+
+case name end
+image timeup 31796    # the handshake before state 11's run 2
+pads 2 - 6 L 6 - 6 2 30 - 3 2
+
+case name timer
+image timeup 31796    # the handshake before state 11's run 2
+pads 2 - 4 2 61 -
+poke 60 C10E 03
+poke 60 C10F 00
+
+case name timer end
+image timeup 31796    # the handshake before state 11's run 2
+pads 2 - 4 2 6 - 12 L 63 -
+poke 80 C10E 03
+poke 80 C10F 00
+
+case name last
+image timeup 31796    # the handshake before state 11's run 2
+pads 30 - 6 2 6 - 6 2 6 - 6 2 30 - 3 2
+
+case name top
+image timeup 31796    # the handshake before state 11's run 2
+pads 30 - 6 2 6 - 6 2 6 - 6 2 30 - 3 2
+
+case name tie
+image timeup 31796    # the handshake before state 11's run 2
+pads 30 - 6 2 6 - 6 2 6 - 6 2 30 - 3 2
+
+case no name
+image timeup 31796    # the handshake before state 11's run 2
+pads 90 - 3 2
+
+case name goal
+image timeup 31796    # the handshake before state 11's run 2
+pads 30 - 6 2 6 - 6 2 6 - 6 2 140 -
+
+case name goal R3
+image timeup 31796    # the handshake before state 11's run 2
+pads 30 - 6 2 6 - 6 2 6 - 6 2 140 -

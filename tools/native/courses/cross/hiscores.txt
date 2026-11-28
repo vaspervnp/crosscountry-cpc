@@ -1,0 +1,19 @@
+# hiscores.txt: Cross Country's high scores, the table the game starts from
+# (tools/native/hiscores.py; the set's image puts it in bank 2's $BEC0):
+# the drivers of the High Passes (the user's choice of three
+# designs: C), animals of this set's places, each on its own road. The five
+# goals' first, E to A, as the racing bot's routes are in speed (the R
+# routes the fastest), each score and record as a game on that route makes
+# them (about 4.5 to 5.2 million of points, then 1,000,000 a second left;
+# the route's own pace); then two that timed up on their home stages. The
+# top under a perfect run on its route (the bot's best on RRRR: 20,351,860);
+# the bar (HEN's) well into stage 2.
+#
+# NAME SCORE    ROUTE TIME
+EEL  16284620  RRRR  6'17"52     # goal E, the lake shore
+AUK  13417380  RRRL  6'18"24     # goal D, the headland cliffs (auks nest on them)
+COW  11105240  RRLL  6'28"86     # goal C, the dikes
+BAT   8730960  RLLL  6'30"58     # goal B, the castle
+ELK   5912800  LLLL  6'43"84     # goal A, the alpine lodge
+YAK   2433140  LR                # timed up on the high pass (3b)
+HEN   1512860  R                 # timed up on the farm lanes (2b)

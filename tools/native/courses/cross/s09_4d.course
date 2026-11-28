@@ -1,0 +1,116 @@
+# s09_4d.course: stage 4d, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 10
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The valley: crests and dips through the orchards, the towers at the top.
+#
+# 15 bends (radius 50-90, 894 deg in all), 12 hills, 88 scenery, 30 signs
+# the racing bot 78.5 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 76.5 s (difficulty 1's time with TIME_PLUS +0.5 s on it)
+stage    4d                # index 9: the orchards
+time     69 67 65          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  3F 2F 07          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     pastel-magenta pastel-green pink magenta bright-white magenta  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D6C0 9D00 01       # the panorama's place (horizon.py's)
+route    08                # the ranking's route code (summed)
+
+bends
+
+  # a double apex: L 50 (57 deg), then L 80 (29 deg), then L 60 (53 deg)
+   258 bend L 50
+   308 bend L 80
+   349 bend L 60
+   404 bend straight
+
+  # an S: R 63 (74 deg), then L 55 (60 deg)
+   496 bend R 63
+   577 bend L 55
+   635 bend straight
+
+  # a triple S: R 57 (62 deg), then L 56 (83 deg), then R 57 (65 deg)
+   714 bend R 57
+   776 bend L 56
+   857 bend R 57
+   922 bend straight
+
+  # a bend: R 57 (83 deg)
+  1005 bend R 57
+  1088 bend straight
+
+  # a double apex: L 60 (50 deg), then L 90 (27 deg), then L 60 (61 deg)
+  1259 bend L 60
+  1311 bend L 90
+  1353 bend L 60
+  1417 bend straight
+
+  # a triple S: R 55 (55 deg), then L 54 (60 deg), then R 52 (74 deg)
+  1541 bend R 55
+  1594 bend L 54
+  1651 bend R 52
+  1718 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    85 hill crest3 rate 3
+   215 hill dip2 rate 3
+   377 hill dip2 rate 3
+   524 hill dip1 rate 3
+   682 hill dip2 rate 3
+   827 hill crest3 rate 3
+   972 hill crest3 rate 3
+  1139 hill dip3 rate 3
+  1275 hill dip2 rate 3
+  1443 hill dip2 rate 3
+  1581 hill crest1 rate 3
+  1720 hill dip2 rate 3
+  1880 set 17                 # the fork's sign
+
+objects
+    30 R tower
+    64 L tower
+   102 R tower
+   134 L tower
+   173 R tower
+  # signs: a left bend's, before the left at 258
+   188 R sign 0
+   198 R sign 0
+   207 L tower
+   208-238 every 10: R sign 0
+   243 257 272 287 301 308 323 337 349 364 378 393: R tower
+  # signs: an S's (on the left), before the right at 496
+   446-476 every 10: L sign 3
+   481 495 510 525 539 554 569: L tower
+   577 592 606 621: R tower
+  # signs: an S's (on the left), before the right at 714
+   644-694 every 10: L sign 3
+   699 713 728 743 757 772: L tower
+   776 791 805 820 835 849: R tower
+   857 872 886 901 916: L tower
+  # signs: a right bend's, before the right at 1005
+   975 L sign 1
+   985 L sign 1
+   990 1004 1019 1034 1048 1063 1078 1131: L tower
+  1168 R tower
+  # signs: a left bend's, before the left at 1259
+  1189 R sign 0
+  1199 R sign 0
+  1208 L tower
+  1209-1239 every 10: R sign 0
+  1244 1258 1273 1288 1302 1311 1326 1340 1353 1368 1382 1397 1412: R tower
+  1434 L tower
+  # signs: an S's (on the left), before the right at 1541
+  1471 L sign 3
+  1473 R tower
+  1481-1521 every 10: L sign 3
+  1526 1540 1555 1570 1584: L tower
+  1594 1609 1623 1638: R tower
+  1651 1666 1680 1695 1710 1753: L tower
+  1790 R tower
+  1823 L tower
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

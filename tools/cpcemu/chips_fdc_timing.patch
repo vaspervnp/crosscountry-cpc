@@ -1,0 +1,293 @@
+--- a/chips/chips/upd765.h	2026-08-18 23:23:45.603283564 +0300
++++ b/chips/chips/upd765.h	2026-10-14 22:59:48.371417120 +0300
+@@ -215,6 +215,18 @@
+ typedef int (*upd765_trackinfo_cb)(int drive, int side, void* user_data, upd765_sectorinfo_t* out_info);
+ /* callback to get info about disk drive (called on SENSE_DRIVE_STATUS command) */
+ typedef void (*upd765_driveinfo_cb)(int drive, void* user_data, upd765_driveinfo_t* out_info);
++/* (timing) the current track's sectors in their physical order: returns their
++   number, the current sector's index in *out_cur, sector index's info in
++   *out_info (index >= 0) */
++typedef int (*upd765_slot_cb)(int drive, int side, int index, void* user_data, upd765_sectorinfo_t* out_info, int* out_cur);
++
++/* timing (upd765_t.timed): CPU ticks at 4 MHz */
++#define UPD765_T_ROT        (800000)    /* a turn: 300 rpm */
++#define UPD765_T_BYTE       (128)       /* a byte: 32 us (250 kbit/s MFM) */
++#define UPD765_T_ID         (16*128)    /* an ID from its sector's start */
++#define UPD765_T_DATA       (60*128)    /* the data from its sector's start */
++#define UPD765_T_STEP       (24000)     /* a track's step: 6 ms */
++#define UPD765_T_SETTLE     (60000)     /* the head's settling: 15 ms */
+ 
+ /* upd765 initialization parameters */
+ typedef struct {
+@@ -224,6 +236,7 @@
+     upd765_write_cb write_cb;
+     upd765_trackinfo_cb trackinfo_cb;
+     upd765_driveinfo_cb driveinfo_cb;
++    upd765_slot_cb slot_cb;
+     void* user_data;
+ } upd765_desc_t;
+ 
+@@ -248,8 +261,17 @@
+     upd765_write_cb write_cb;
+     upd765_trackinfo_cb trackinfo_cb;
+     upd765_driveinfo_cb driveinfo_cb;
++    upd765_slot_cb slot_cb;
+     void* user_data;
+ 
++    /* timing (off: everything at once) */
++    bool timed;
++    uint64_t now;           /* CPU ticks, counted by the system */
++    uint64_t ready_at;      /* busy until then (READ ID's result) */
++    uint64_t seek_end;      /* the head settled then */
++    uint64_t data_at;       /* the next data byte comes then */
++    int id_next;            /* (untimed) READ ID's next sector, as they pass */
++
+     /* debug inspection */
+     uint64_t pins;  /* pin state at last _ui_upd765_iorq */
+     uint8_t status; /* last result of _ui_upd765_read_status */
+@@ -391,6 +413,27 @@
+     }
+ }
+ 
++/* (timing) when sector slot i of n next passes the head (+ off), from t on */
++static uint64_t _upd765_next_pass(uint64_t t, int i, int n, uint64_t off) {
++    const uint64_t at = (uint64_t)i * UPD765_T_ROT / n + off;
++    const uint64_t turn = t - (t % UPD765_T_ROT);
++    uint64_t when = turn + at;
++    while (when < t) when += UPD765_T_ROT;
++    return when;
++}
++
++static uint64_t _upd765_start(upd765_t* upd) {
++    const uint64_t t = upd->now + 4*40;     /* (the command taken: ~40 us) */
++    return t > upd->seek_end ? t : upd->seek_end;
++}
++
++static void _upd765_seek_time(upd765_t* upd, int from, int to) {
++    int d = to - from;
++    if (d < 0) d = -d;
++    const uint64_t t = upd->now > upd->seek_end ? upd->now : upd->seek_end;
++    upd->seek_end = t + (uint64_t)d * UPD765_T_STEP + (d ? UPD765_T_SETTLE : 0);
++}
++
+ /* called after all command argument bytes have been read into fifo
+    to execute command action and transition to next phase
+ */
+@@ -407,6 +450,10 @@
+                 upd->sector_info.n = upd->fifo[5];
+                 upd->sector_info.st1 = 0;
+                 upd->sector_info.st2 = 0;
++                if (upd->timed) {
++                    upd->st[1] = 0;
++                    upd->st[2] = 0;
++                }
+                 /* FIXME: handle length of read data via n=0 and DTL!=0xFF */
+                 // the following assert triggers in the CPC demo "CRTC"
+                 //CHIPS_ASSERT((upd->sector_info.n != 0) && (upd->fifo[8] == 0xFF));
+@@ -417,6 +464,11 @@
+                 const int res = upd->seeksector_cb(fdd_index, side, &upd->sector_info, upd->user_data);
+                 if (UPD765_RESULT_SUCCESS == res) {
+                     _upd765_to_phase_exec(upd);
++                    if (upd->timed && upd->slot_cb) {
++                        int cur = 0;
++                        const int n = upd->slot_cb(fdd_index, side, -1, upd->user_data, 0, &cur);
++                        upd->data_at = _upd765_next_pass(_upd765_start(upd), cur, n > 0 ? n : 1, UPD765_T_DATA);
++                    }
+                 }
+                 else {
+                     upd->st[0] |= UPD765_ST0_AT;
+@@ -435,7 +487,35 @@
+             {
+                 const int fdd_index = upd->fifo[1] & 3;
+                 const int side = (upd->fifo[1] & 4) >> 2;
+-                const int res = upd->trackinfo_cb(fdd_index, side, upd->user_data, &upd->sector_info);
++                int res = upd->trackinfo_cb(fdd_index, side, upd->user_data, &upd->sector_info);
++                if (!upd->timed && upd->slot_cb && (res == UPD765_RESULT_SUCCESS)) {
++                    /* untimed: the track's IDs one after the other */
++                    int cur = 0;
++                    const int n = upd->slot_cb(fdd_index, side, -1, upd->user_data, 0, &cur);
++                    if (n > 0) {
++                        const int phys = upd->sector_info.physical_track;
++                        upd->id_next = (upd->id_next + 1) % n;
++                        upd->slot_cb(fdd_index, side, upd->id_next, upd->user_data, &upd->sector_info, &cur);
++                        upd->sector_info.physical_track = phys;
++                    }
++                }
++                if (upd->timed && upd->slot_cb && (res == UPD765_RESULT_SUCCESS)) {
++                    int cur = 0;
++                    const int n = upd->slot_cb(fdd_index, side, -1, upd->user_data, 0, &cur);
++                    const uint64_t t = _upd765_start(upd);
++                    uint64_t best = 0;
++                    int bi = 0;
++                    for (int i = 0; i < n; i++) {
++                        const uint64_t w = _upd765_next_pass(t, i, n, UPD765_T_ID);
++                        if ((i == 0) || (w < best)) { best = w; bi = i; }
++                    }
++                    if (n > 0) {
++                        const int phys = upd->sector_info.physical_track;
++                        upd->slot_cb(fdd_index, side, bi, upd->user_data, &upd->sector_info, &cur);
++                        upd->sector_info.physical_track = phys;
++                        upd->ready_at = best + 6*UPD765_T_BYTE;
++                    }
++                }
+                 upd->st[0] = upd->fifo[1] & 7;
+                 upd->st[1] = upd->sector_info.st1;
+                 upd->st[2] = upd->sector_info.st2;
+@@ -453,6 +533,9 @@
+             {
+                 /* set drive head to track 0 */
+                 const int fdd_index = upd->fifo[1] & 3;
++                if (upd->timed) {
++                    _upd765_seek_time(upd, upd->sector_info.physical_track, 0);
++                }
+                 const int res = upd->seektrack_cb(fdd_index, 0, upd->user_data);
+                 upd->sector_info.physical_track = 0;
+                 upd->st[0] = fdd_index | UPD765_ST0_SE;
+@@ -467,6 +550,13 @@
+             break;
+ 
+         case UPD765_CMD_SENSE_INTERRUPT_STATUS:
++            if (upd->timed && (upd->now < upd->seek_end)) {
++                /* still seeking: no interrupt yet, ST0 only */
++                upd->phase = UPD765_PHASE_RESULT;
++                _upd765_fifo_reset(upd, 1);
++                upd->fifo[0] = UPD765_ST0_IC;
++                break;
++            }
+             if (upd->st[0] & UPD765_ST0_SE) {
+                 /* on seek-end, return current track */
+                 const int fdd_index = upd->st[0] & 3;
+@@ -519,6 +609,9 @@
+                 /* seek to track in fifo 2 */
+                 const int fdd_index = upd->fifo[1] & 3;
+                 const int track = upd->fifo[2];
++                if (upd->timed) {
++                    _upd765_seek_time(upd, upd->sector_info.physical_track, track);
++                }
+                 const int res = upd->seektrack_cb(fdd_index, track, upd->user_data);
+                 upd->sector_info.physical_track = track;
+                 upd->st[0] = fdd_index | UPD765_ST0_SE;
+@@ -557,6 +650,14 @@
+     switch (upd->cmd) {
+         case UPD765_CMD_READ_DATA:
+             {
++                if (upd->timed && (upd->now >= upd->data_at + UPD765_T_BYTE)) {
++                    /* the byte after it came first: overrun */
++                    upd->st[0] |= UPD765_ST0_AT;
++                    upd->st[1] |= UPD765_ST1_OR;
++                    _upd765_to_phase_result(upd);
++                    return 0xFF;
++                }
++                upd->data_at += UPD765_T_BYTE;
+                 /* read next sector data byte from FDD */
+                 const int fdd_index = upd->st[0] & 3;
+                 const int side = (upd->st[0] & 4) >> 2;
+@@ -628,6 +729,9 @@
+ /* read a data byte from the upd765 */
+ static uint8_t _upd765_read_data(upd765_t* upd) {
+     uint8_t data = 0xFF;
++    if (upd->timed && (upd->now < upd->ready_at)) {
++        return data;
++    }
+     if (UPD765_PHASE_RESULT == upd->phase) {
+         /* read the next result byte */
+         data = _upd765_fifo_rd(upd);
+@@ -645,6 +749,22 @@
+ static inline uint8_t _upd765_read_status(upd765_t* upd) {
+     // FIXME: drive bits 0..2 should be set while drive is seeking
+     uint8_t status = 0;
++    if (upd->timed) {
++        if (upd->now < upd->ready_at) {
++            return UPD765_STATUS_CB;
++        }
++        if ((UPD765_PHASE_EXEC == upd->phase) && (upd->cmd == UPD765_CMD_READ_DATA)) {
++            if (upd->now < upd->data_at) {
++                return UPD765_STATUS_CB|UPD765_STATUS_EXM;
++            }
++            if (upd->now >= upd->data_at + UPD765_T_BYTE) {
++                /* overrun: the command ends */
++                upd->st[0] |= UPD765_ST0_AT;
++                upd->st[1] |= UPD765_ST1_OR;
++                _upd765_to_phase_result(upd);
++            }
++        }
++    }
+     /* FIXME: RQM is a handshake flag and remains inactive
+         for between 2us and 50us, for now just indicate
+         that we're always ready during the command and result phase
+@@ -685,6 +805,7 @@
+     upd->write_cb = desc->write_cb;
+     upd->trackinfo_cb = desc->trackinfo_cb;
+     upd->driveinfo_cb = desc->driveinfo_cb;
++    upd->slot_cb = desc->slot_cb;
+     upd->user_data = desc->user_data;
+     upd765_reset(upd);
+ }
+@@ -724,6 +845,7 @@
+     snapshot->read_cb = 0;
+     snapshot->trackinfo_cb = 0;
+     snapshot->driveinfo_cb = 0;
++    snapshot->slot_cb = 0;
+     snapshot->user_data = 0;
+ }
+ 
+@@ -734,6 +856,7 @@
+     snapshot->read_cb = sys->read_cb;
+     snapshot->trackinfo_cb = sys->trackinfo_cb;
+     snapshot->driveinfo_cb = sys->driveinfo_cb;
++    snapshot->slot_cb = sys->slot_cb;
+     snapshot->user_data = sys->user_data;
+ }
+ #endif /* CHIPS_IMPL */
+--- a/chips/systems/cpc.h	2026-08-18 23:23:45.607683117 +0300
++++ b/chips/systems/cpc.h	2026-10-14 22:24:25.858200175 +0300
+@@ -237,6 +237,7 @@
+ static int _cpc_fdc_write(int drive, int side, void* user_data, uint8_t data);
+ static int _cpc_fdc_trackinfo(int drive, int side, void* user_data, upd765_sectorinfo_t* out_info);
+ static void _cpc_fdc_driveinfo(int drive, void* user_data, upd765_driveinfo_t* out_info);
++static int _cpc_fdc_slot(int drive, int side, int index, void* user_data, upd765_sectorinfo_t* out_info, int* out_cur);
+ 
+ #define _CPC_DEFAULT(val,def) (((val) != 0) ? (val) : (def))
+ 
+@@ -306,6 +307,7 @@
+         .write_cb = _cpc_fdc_write,
+         .trackinfo_cb = _cpc_fdc_trackinfo,
+         .driveinfo_cb = _cpc_fdc_driveinfo,
++        .slot_cb = _cpc_fdc_slot,
+         .user_data = sys,
+     });
+     fdd_init(&sys->fdd);
+@@ -331,6 +333,7 @@
+ }
+ 
+ static uint64_t _cpc_tick(cpc_t* sys, uint64_t cpu_pins) {
++    sys->fdc.now++;
+     cpu_pins = z80_tick(&sys->cpu, cpu_pins);
+ 
+     // memory and IO requests
+@@ -1015,6 +1018,25 @@
+     return FDD_RESULT_NOT_READY;
+ }
+ 
++static int _cpc_fdc_slot(int drive, int side, int index, void* user_data, upd765_sectorinfo_t* out_info, int* out_cur) {
++    cpc_t* sys = (cpc_t*) user_data;
++    if ((0 != drive) || !sys->fdd.has_disc) {
++        return 0;
++    }
++    const fdd_track_t* track = &sys->fdd.disc.tracks[side][sys->fdd.cur_track_index];
++    *out_cur = sys->fdd.cur_sector_index;
++    if ((index >= 0) && (index < track->num_sectors) && out_info) {
++        const fdd_sector_t* sector = &track->sectors[index];
++        out_info->c = sector->info.upd765.c;
++        out_info->h = sector->info.upd765.h;
++        out_info->r = sector->info.upd765.r;
++        out_info->n = sector->info.upd765.n;
++        out_info->st1 = sector->info.upd765.st1;
++        out_info->st2 = sector->info.upd765.st2;
++    }
++    return track->num_sectors;
++}
++
+ static void _cpc_fdc_driveinfo(int drive, void* user_data, upd765_driveinfo_t* out_info) {
+     cpc_t* sys = (cpc_t*) user_data;
+     if ((0 == drive) && sys->fdd.has_disc) {

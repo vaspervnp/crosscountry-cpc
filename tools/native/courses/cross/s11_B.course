@@ -1,0 +1,130 @@
+# s11_B.course: stage B, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 12
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# Goal B: the castle's spiral, a long left tightening round the hill,
+# then the descent.
+#
+# 16 bends (radius 42-81, 1222 deg in all), 6 hills, 100 scenery, 30 signs
+# the racing bot 68.4 s to the goal line (course_bot.py, difficulty 1: the
+# mean of its runs) on the ROM before these times; the times from it; on the
+# ROM with them 69.3 s (difficulty 1's time with TIME_PLUS -3.3 s on it)
+stage    B                 # index 11: the castle on its hill (goal B)
+time     58 56 54          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  2F 1F 03          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     purple green pink magenta bright-white magenta  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D640 B000 03       # the panorama's place (horizon.py's)
+route    09                # the ranking's route code (summed)
+
+bends
+
+  # a tightening bend: L 55 (100 deg), then L 42 (150 deg); the castle's spiral
+   224 bend L 55
+   320 bend L 42
+   430 bend straight
+
+  # a chain of 3 bends: R 49 (83 deg), then L 44 (68 deg), then R 48 (58 deg)
+   545 bend R 49
+   616 bend L 44
+   668 bend R 48
+   717 bend straight
+
+  # a tightening bend: R 61 (47 deg), then R 44 (117 deg)
+   835 bend R 61
+   885 bend R 44
+   975 bend straight
+
+  # a chain of 4 bends: L 49 (70 deg), then R 44 (83 deg), then L 51 (64 deg), then R 54 (77 deg)
+  1062 bend L 49
+  1122 bend R 44
+  1186 bend L 51
+  1243 bend R 54
+  1316 bend straight
+
+  # a double apex: L 51 (61 deg), then L 81 (21 deg), then L 54 (55 deg)
+  1410 bend L 51
+  1464 bend L 81
+  1493 bend L 54
+  1545 bend straight
+
+  # a tightening bend: R 62 (41 deg), then R 42 (127 deg)
+  1636 bend R 62
+  1680 bend R 42
+  1773 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+   194 hill rise2-up rate 4   # up the castle's spiral
+   553 hill rise2-down rate 4
+   618 hill crest1 rate 4
+   767 hill crest3 rate 3
+   957 hill dip3 rate 4
+  1290 hill crest1 rate 4
+  1574 hill dip2 rate 3
+
+objects
+    37 R wall
+    71 L wall
+   110 R wall
+   137 L wall
+  # signs: a left bend's, before the left at 224
+   174-204 every 10: R sign 0
+   209 R wall
+   223-268 every 15: R wall
+   282 297 312 320 335: R wall
+   349-394 every 15: R wall
+   408 423 440: R wall
+  # signs: an S's (on the left), before the right at 545
+   475-525 every 10: L sign 3
+   530 L wall
+   544-589 every 15: L wall
+   603 L wall
+   616 631 645 660: R wall
+   668 683 697 712: L wall
+   730 R wall
+   763 L wall
+  # signs: a right bend's, before the right at 835
+   785-815 every 10: L sign 1
+   820 L wall
+   834-879 every 15: L wall
+   885 L wall
+   900 L wall
+   914-959 every 15: L wall
+   973 L wall
+  # signs: an S's (on the right), before the left at 1062
+   992-1042 every 10: R sign 2
+  1047 R wall
+  1061-1106 every 15: R wall
+  1120 R wall
+  1122 1137 1151 1166 1181: L wall
+  1186 1201 1215 1230: R wall
+  1243 1258 1272 1287 1302: L wall
+  1329 R wall
+  # signs: a left bend's, before the left at 1410
+  1340 R sign 0
+  1350 R sign 0
+  1357 L wall
+  1360-1390 every 10: R sign 0
+  1395 R wall
+  1409-1454 every 15: R wall
+  1464 1479 1493 1508 1522 1537: R wall
+  1567 L wall
+  # signs: a right bend's, before the right at 1636
+  1586 L sign 1
+  1596 L sign 1
+  1597 R wall
+  1606 L sign 1
+  1616 L sign 1
+  1621 L wall
+  1635-1695 every 15: L wall
+  1709-1754 every 15: L wall
+  1768 L wall
+  1783 R wall
+  1821 L wall
+  1852 R wall
+  1887 L wall
+  1914 R wall

@@ -1,0 +1,809 @@
+# road.txt: our own road, design A "true land" (the user's choice of three),
+# generated: tools/native/courses/vocab.py's ROAD by tools/native/roadvocab.py
+# (written by coursegen.py with the set). The format: tools/native/courses/
+# COURSES.md, "The road" (roadc.py compiles it).
+#
+# The camera today's (the flat road's widths the decompiled road's pair for
+# pair, its pens ours: the edges at the border, the bands by distance; its far
+# end on line 128, the car's depth 47 on 191 at scale 151); a perspective
+# whose lateral scale is the distance's, s(d) = 921.1 / (d + 4.5) - 36.34, the
+# depths at it; the hills' terrains seen from places on them (each shape's
+# note: the terrain, the place), the road hidden behind a crest and seen again
+# where it rises above it; the panorama on the road's top (none of it hidden:
+# the user's choice); three lanes, thin separators, narrow red edges at the
+# border; the bands a class every 1/2.4 units. The six lanes (19-21: `widen`,
+# `narrow`) the flat road with its lateral scale widened, in three even steps
+# to 4/3 (three lanes wider, then each split in two), the road past the window
+# in their other rows. `offroad` (st_sand) the car (40 pixels) wholly on the
+# road, or touching it: the law's half width at the car's line, 191, less, and
+# more, the car's half 20.
+#
+# 22 shapes (a hill pair's shape: set.course's hills), each its rows, scroll,
+# pitch, delta, depth (LINE/SCALE, - hidden, *K) and lines (runs of pens,
+# = S references); COURSES.md, "The road", says each in full.
+
+road true-land
+
+offroad  108 148            # st_sand, the shapes 0-18's (the six lanes' their own): the
+                            # player's |x| (pixels at line 191) under 108 on the road, under
+                            # 148 on the shoulder, else off it
+
+shape 0 flat                # the flat road: three lanes, 4 pixels wider a line
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    1
+  delta    0
+  depth  0: 128/1 128/2 128/3*2 128/4 128/5 128/6*2 130/7 130/8
+  depth 10: 130/9 130/10 130/11 132/12 133/13 133/14 133/15 134/17
+  depth 18: 135/18 135/19 135/21 136/22 137/24 137/25 139/27 139/29
+  depth 26: 140/31 141/33 142/35 143/38 144/40 145/43 147/46 147/49
+  depth 34: 149/53 151/57 153/61 155/65 157/70 159/75 161/81 164/88
+  depth 42: 167/95 171/104 175/113 179/124 185/136 191/151
+  lines
+    128      sand*126 edge4*2
+    130      sand*122 edge4*1 road4*3 mark4*1 road4*1
+    132      sand*118 edge5*1 road5*5 mark5*1 road5*3
+    134      sand*114 edge1*1 road1*8 mark1*1 road1*4
+    136      sand*110 edge3*1 road3*11 mark3*1 road3*5
+    138      sand*106 edge6*2 road6*12 mark6*1 road6*7
+    140      sand*102 edge4*2 road4*15 mark4*1 road4*8
+    142      sand*98 edge2*2 road2*18 mark2*1 road2*9
+    144      sand*94 edge6*2 road6*20 mark6*1 road6*11
+    146      sand*90 edge4*3 road4*22 mark4*1 road4*12
+    148      sand*86 edge2*3 road2*25 mark2*1 road2*13
+    150      sand*82 edge1*3 road1*27 mark1*2 road1*14
+    152      sand*78 edge6*4 road6*28 mark6*2 road6*16
+    154      sand*74 edge5*4 road5*31 mark5*2 road5*17
+    156      sand*70 edge4*4 road4*34 mark4*2 road4*18
+    158      sand*66 edge3*4 road3*36 mark3*2 road3*20
+    160      sand*62 edge2*5 road2*38 mark2*2 road2*21
+    162      sand*58 edge1*5 road1*41 mark1*2 road1*22
+    164      sand*54 edge1*5 road1*43 mark1*3 road1*23
+    166      sand*50 edge6*5 road6*45 mark6*3 road6*25
+    168      sand*46 edge5*6 road5*47 mark5*3 road5*26
+    170      sand*42 edge5*6 road5*50 mark5*3 road5*27
+    172      sand*38 edge4*6 road4*52 mark4*3 road4*29
+    174      sand*34 edge4*7 road4*54 mark4*3 road4*30
+    176      sand*30 edge3*7 road3*57 mark3*3 road3*31
+    178      sand*26 edge3*7 road3*59 mark3*4 road3*32
+    180      sand*22 edge2*7 road2*62 mark2*4 road2*33
+    182      sand*18 edge2*8 road2*63 mark2*4 road2*35
+    184      sand*14 edge2*8 road2*66 mark2*4 road2*36
+    186      sand*10 edge1*8 road1*69 mark1*4 road1*37
+    188      sand*6 edge1*9 road1*70 mark1*4 road1*39
+    190      sand*2 edge1*9 road1*73 mark1*4 road1*40
+
+shape 1 rise-a              # climbing a steady grade, the road rising ahead to 104 (crest3 at 31.5)
+  rows     11               # lines 104-191
+  scroll   88
+  pitch    0
+  delta    0
+  depth  0: 104/1 104/2 104/3 105/3 105/4 105/5 106/6 107/6
+  depth  8: 107/7 108/8 109/9 109/10 110/11 111/12 111/13 112/14
+  depth 16: 113/15 114/17 115/18 116/19 117/21 118/22 119/24 120/25
+  depth 24: 121/27 123/29 124/31 125/33 127/35 128/38 129/40 131/43
+  depth 32: 133/46 135/49 137/53 139/57 141/61 143/65 147/70 149/75
+  depth 40: 153/81 156/88 160/95 165/104 170/113 176/124 183/136 191/151
+  lines
+    104      = 0:128
+    106      sand*124 edge6*1 road6*3
+    108      sand*121 edge3*1 road3*3 mark3*1 road3*2
+    110      sand*119 edge6*1 road6*4 mark6*1 road6*3
+    112      sand*117 edge3*1 road3*6 mark3*1 road3*3
+    114      = 0:134
+    116      sand*112 edge5*1 road5*9 mark5*1 road5*5
+    118      sand*109 edge3*1 road3*11 mark3*1 road3*6
+    120      sand*107 edge1*1 road1*12 mark1*1 road1*7
+    122      sand*104 edge5*2 road5*14 mark5*1 road5*7
+    124      = 0:140
+    126      sand*99 edge2*2 road2*17 mark2*1 road2*9
+    128      sand*96 edge1*2 road1*19 mark1*1 road1*10
+    130      sand*94 edge5*2 road5*20 mark5*1 road5*11
+    132      sand*91 edge4*3 road4*21 mark4*1 road4*12
+    134      sand*88 edge3*3 road3*23 mark3*1 road3*13
+    136      sand*85 edge2*3 road2*25 mark2*2 road2*13
+    138      = 0:150
+    140      sand*79 edge6*3 road6*29 mark6*2 road6*15
+    142      sand*76 edge5*4 road5*30 mark5*2 road5*16
+    144      sand*73 edge4*4 road4*32 mark4*2 road4*17
+    146      sand*69 edge4*4 road4*34 mark4*2 road4*19
+    148      = 0:158
+    150      sand*63 edge2*5 road2*37 mark2*2 road2*21
+    152      sand*60 edge2*5 road2*39 mark2*2 road2*22
+    154      sand*57 edge1*5 road1*41 mark1*2 road1*23
+    156      = 0:164
+    158      sand*51 edge6*5 road6*45 mark6*3 road6*24
+    160      sand*48 edge6*6 road6*46 mark6*3 road6*25
+    162      sand*45 edge5*6 road5*48 mark5*3 road5*26
+    164      = 0:170
+    166      sand*39 edge4*6 road4*52 mark4*3 road4*28
+    168      sand*35 edge4*7 road4*54 mark4*3 road4*29
+    170      sand*32 edge4*7 road4*55 mark4*3 road4*31
+    172      sand*29 edge3*7 road3*58 mark3*3 road3*31
+    174      = 0:178
+    176      sand*23 edge3*7 road3*61 mark3*4 road3*33
+    178      sand*20 edge2*8 road2*62 mark2*4 road2*34
+    180      sand*17 edge2*8 road2*64 mark2*4 road2*35
+    182      = 0:184
+    184      sand*11 edge1*8 road1*68 mark1*4 road1*37
+    186      sand*8 edge1*8 road1*70 mark1*4 road1*38
+    188      sand*5 edge1*9 road1*71 mark1*4 road1*39
+    190      sand*1 edge1*9 road1*74 mark1*4 road1*40
+
+shape 2 rise-b              # the foot of a gentle climb: the top 112 (crest1 at 12.5)
+  rows     10               # lines 112-191
+  scroll   80
+  pitch    0
+  delta    0
+  depth  0: 112/1 112/2 112/3*2 112/4 113/5 113/6*2 114/7 115/8
+  depth 10: 115/9 116/10 117/11 117/12 118/13 119/14 119/15 121/17
+  depth 18: 121/18 122/19 123/21 124/22 125/24 126/25 127/27 129/29
+  depth 26: 129/31 131/33 132/35 133/38 135/40 137/43 139/46 140/49
+  depth 34: 142/53 144/57 146/61 148/65 151/70 153/75 156/81 159/88
+  depth 42: 163/95 167/104 172/113 177/124 183/136 191/151
+  lines
+    112      sand*125 edge2*1 road2*2
+    114      = 0:130
+    116      sand*120 edge1*1 road1*4 mark1*1 road1*2
+    118      sand*117 edge4*1 road4*6 mark4*1 road4*3
+    120      sand*115 edge1*1 road1*7 mark1*1 road1*4
+    122-128  = 1:116
+    130      sand*101 edge3*2 road3*15 mark3*1 road3*9
+    132      = 1:126
+    134      sand*96 edge6*2 road6*19 mark6*1 road6*10
+    136      sand*93 edge5*2 road5*21 mark5*1 road5*11
+    138      = 0:146
+    140      sand*86 edge3*3 road3*25 mark3*1 road3*13
+    142      sand*83 edge2*3 road2*26 mark2*2 road2*14
+    144      sand*80 edge1*3 road1*28 mark1*2 road1*15
+    146      sand*77 edge6*4 road6*29 mark6*2 road6*16
+    148      sand*73 edge5*4 road5*32 mark5*2 road5*17
+    150-152  = 0:156
+    154-156  = 1:150
+    158      sand*56 edge1*5 road1*41 mark1*3 road1*23
+    160      sand*53 edge6*5 road6*44 mark6*3 road6*23
+    162      sand*49 edge6*6 road6*45 mark6*3 road6*25
+    164      = 0:168
+    166      sand*43 edge5*6 road5*49 mark5*3 road5*27
+    168      = 1:166
+    170      sand*36 edge4*6 road4*54 mark4*3 road4*29
+    172-176  = 1:170
+    178      = 0:180
+    180      sand*19 edge2*8 road2*63 mark2*4 road2*34
+    182      sand*15 edge2*8 road2*65 mark2*4 road2*36
+    184      sand*12 edge1*8 road1*67 mark1*4 road1*37
+    186-188  = 1
+    190      = 0
+
+shape 3 rise-c              # a steep climb easing to its top far ahead: 112 (rise3 at 34.5)
+  rows     10               # lines 112-191
+  scroll   90
+  pitch    0
+  delta    0
+  depth  0: -*8 112/7 112/8 112/9 112/10 112/11 112/12 112/13
+  depth 15: 112/14 112/15 112/17 112/18 114/19 114/21 114/22 115/24
+  depth 23: 115/25 116/27 117/29 118/31 119/33 121/35 122/38 123/40
+  depth 31: 125/43 127/46 129/49 131/53 133/57 135/61 138/65 141/70
+  depth 39: 145/75 148/81 152/88 157/95 162/104 167/113 175/124 182/136
+  depth 47: 191/151
+  lines
+    112      = 1
+    114-118  = 0:136
+    120-122  = 1:126
+    124-126  = 2:136
+    128      sand*87 edge3*3 road3*24 mark3*1 road3*13
+    130      sand*84 edge2*3 road2*25 mark2*2 road2*14
+    132-136  = 1:138
+    138      = 2:148
+    140      sand*71 edge4*4 road4*33 mark4*2 road4*18
+    142      sand*68 edge3*4 road3*35 mark3*2 road3*19
+    144      sand*65 edge3*4 road3*37 mark3*2 road3*20
+    146      = 0:160
+    148-156  = 1:152
+    158-160  = 2:164
+    162      sand*40 edge5*6 road5*51 mark5*3 road5*28
+    164      sand*37 edge4*6 road4*53 mark4*3 road4*29
+    166      = 1:168
+    168      sand*32 edge3*7 road3*55 mark3*3 road3*31
+    170-174  = 1:172
+    176      sand*21 edge2*7 road2*62 mark2*4 road2*34
+    178      = 0:182
+    180      = 2:182
+    182      sand*12 edge2*8 road2*67 mark2*4 road2*37
+    184      = 0:186
+    186      sand*7 edge1*8 road1*71 mark1*4 road1*38
+    188      sand*4 edge1*9 road1*72 mark1*4 road1*39
+    190      = 1
+
+shape 4 rise-d              # climbing out of a hollow, a broad climb: the top 120 (dip2 at 30)
+  rows     9                # lines 120-191
+  scroll   76
+  pitch    0
+  delta    0
+  depth  0: -*2 120/3*2 120/4 120/5 120/6*2 120/7 120/8 121/9
+  depth 11: 121/10 121/11 121/12 122/13 123/14 123/15 124/17 125/18
+  depth 19: 125/19 126/21 127/22 127/24 129/25 129/27 130/29 131/31
+  depth 27: 132/33 133/35 135/38 136/40 137/43 139/46 141/49 142/53
+  depth 35: 144/57 146/61 148/65 151/70 153/75 156/81 159/88 163/95
+  depth 43: 167/104 172/113 177/124 183/136 191/151
+  lines
+    120      = 1:108
+    122      sand*118 edge4*1 road4*5 mark4*1 road4*3
+    124      = 0:134
+    126      sand*111 edge4*1 road4*10 mark4*1 road4*5
+    128-132  = 2:126
+    134      sand*97 edge1*2 road1*18 mark1*1 road1*10
+    136-138  = 0:144
+    140-142  = 3:128
+    144-190  = 2
+
+shape 5 rise-e              # at a valley's floor, its far side a broad climb ahead: the top 120 (dip3 at 22.5)
+  rows     9                # lines 120-191
+  scroll   72
+  pitch    1
+  delta    0
+  depth  0: 120/1 120/2 120/3*2 120/4 120/5 120/6*2 120/7 120/8
+  depth 10: 120/9 120/10 122/11 123/12 123/13 124/14 125/15 125/17
+  depth 18: 125/18 127/19 127/21 128/22 129/24 129/25 131/27 131/29
+  depth 26: 133/31 133/33 135/35 136/38 137/40 139/43 141/46 142/49
+  depth 34: 144/53 146/57 148/61 150/65 153/70 155/75 159/81 162/88
+  depth 42: 166/95 170/104 175/113 179/124 185/136 191/151
+  lines
+    120      sand*123 edge5*1 road5*4
+    122      = 1:110
+    124      sand*116 edge3*1 road3*7 mark3*1 road3*3
+    126      sand*113 edge5*1 road5*8 mark5*1 road5*5
+    128-130  = 0:136
+    132      sand*103 edge4*2 road4*14 mark4*1 road4*8
+    134      sand*100 edge2*2 road2*16 mark2*1 road2*9
+    136-142  = 3:122
+    144-152  = 2:142
+    154      sand*67 edge3*4 road3*36 mark3*2 road3*19
+    156      sand*64 edge2*4 road2*38 mark2*2 road2*20
+    158-162  = 1:152
+    164      = 0:166
+    166      sand*47 edge6*6 road6*47 mark6*3 road6*25
+    168      sand*44 edge5*6 road5*48 mark5*3 road5*27
+    170-172  = 3:162
+    174      sand*33 edge4*7 road4*55 mark4*3 road4*30
+    176-190  = 0
+
+shape 6 rise-f              # the climb out of a hollow easing, level beyond: the top 128 (dip2 at 43.5)
+  rows     8                # lines 128-191
+  scroll   68
+  pitch    0
+  delta    0
+  depth  0: - 128/2 128/3*2 128/4 128/5 128/6*2 128/7 128/8
+  depth 10: 128/9 128/10 128/11 128/12 130/13 131/14 131/15 131/17
+  depth 18: 132/18 133/19 133/21 133/22 134/24 135/25 135/27 136/29
+  depth 26: 137/31 137/33 139/35 139/38 141/40 141/43 143/46 144/49
+  depth 34: 145/53 147/57 148/61 150/65 152/70 155/75 157/81 160/88
+  depth 42: 163/95 167/104 172/113 177/124 183/136 191/151
+  lines
+    128      = 0:130
+    130      = 4:122
+    132      sand*113 edge6*1 road6*8 mark6*1 road6*5
+    134      sand*109 edge2*1 road2*11 mark2*1 road2*6
+    136      = 1:122
+    138      = 5:134
+    140      sand*95 edge6*2 road6*19 mark6*1 road6*11
+    142      = 1:132
+    144      = 2:140
+    146      = 0:150
+    148-150  = 5
+    152      = 1:146
+    154      = 3:144
+    156      sand*61 edge2*5 road2*39 mark2*2 road2*21
+    158-162  = 0:162
+    164      sand*47 edge5*6 road5*47 mark5*3 road5*25
+    166-170  = 2
+    172      = 5:174
+    174-190  = 2
+
+shape 7 crest-a             # a steep climb to a brow far ahead, the road beyond it hidden: 104 (crest3 at 43)
+  rows     11               # lines 104-191
+  scroll   92
+  pitch    0
+  delta    0
+  depth  0: -*4 104/4 104/5 104/6*2 104/7 104/8 104/9 105/10
+  depth 12: 105/11 105/12 107/13 107/14 107/15 109/17 109/18 110/19
+  depth 20: 111/21 112/22 113/24 114/25 115/27 116/29 117/31 119/33
+  depth 28: 120/35 121/38 123/40 125/43 127/46 129/49 131/53 133/57
+  depth 36: 135/61 138/65 141/70 145/75 148/81 152/88 157/95 162/104
+  depth 44: 167/113 175/124 182/136 191/151
+  lines
+    104      sand*121 edge2*1 road2*3 mark2*1 road2*2
+    106      = 4:122
+    108-118  = 2:120
+    120      = 0:142
+    122-126  = 2:134
+    128-190  = 3
+
+shape 8 crest-b             # climbing to a brow, the road beyond it hidden: its edge 112 (crest2 at 37)
+  rows     10               # lines 112-191
+  scroll   88
+  pitch    0
+  delta    0
+  depth  0: -*11 112/10 112/11 112/12 112/13 112/14 112/15 113/17
+  depth 18: 113/18 115/19 115/21 116/22 117/24 118/25 119/27 120/29
+  depth 26: 121/31 123/33 123/35 125/38 127/40 128/43 130/46 132/49
+  depth 34: 134/53 136/57 139/61 141/65 144/70 147/75 151/81 154/88
+  depth 42: 159/95 163/104 169/113 175/124 183/136 191/151
+  lines
+    112      sand*115 edge2*1 road2*7 mark2*1 road2*4
+    114-122  = 2:122
+    124      sand*98 edge1*2 road1*18 mark1*1 road1*9
+    126      = 6:140
+    128      sand*92 edge5*3 road5*21 mark5*1 road5*11
+    130      sand*89 edge4*3 road4*22 mark4*1 road4*13
+    132-138  = 2:140
+    140      = 0:154
+    142      sand*72 edge4*4 road4*32 mark4*2 road4*18
+    144-164  = 1:146
+    166      = 2:170
+    168      = 0:174
+    170      sand*31 edge3*7 road3*56 mark3*3 road3*31
+    172      sand*28 edge3*7 road3*58 mark3*4 road3*31
+    174      sand*25 edge3*7 road3*60 mark3*4 road3*32
+    176-178  = 2:178
+    180      sand*16 edge2*8 road2*65 mark2*4 road2*35
+    182      sand*13 edge2*8 road2*67 mark2*4 road2*36
+    184-190  = 3
+
+shape 9 crest-c             # a gentle climb to a brow, the road beyond it hidden: its edge 120 (crest1 at 31.5)
+  rows     9                # lines 120-191
+  scroll   84
+  pitch    0
+  delta    0
+  depth  0: -*18 120/18 120/19 120/21 120/22 120/24 121/25 121/27
+  depth 25: 123/29 123/31 125/33 126/35 127/38 129/40 131/43 132/46
+  depth 33: 134/49 136/53 138/57 140/61 143/65 145/70 149/75 152/81
+  depth 41: 155/88 159/95 165/104 169/113 175/124 183/136 191/151
+  lines
+    120      sand*108 edge2*1 road2*12 mark2*1 road2*6
+    122      sand*105 edge5*2 road5*13 mark5*1 road5*7
+    124-126  = 7:118
+    128-142  = 8:126
+    144-150  = 3:140
+    152      sand*59 edge2*5 road2*40 mark2*2 road2*22
+    154-156  = 2:158
+    158-160  = 6:162
+    162      = 5:168
+    164      sand*41 edge5*6 road5*51 mark5*3 road5*27
+    166      = 0:172
+    168-174  = 3:166
+    176      sand*23 edge2*7 road2*61 mark2*4 road2*33
+    178-184  = 1
+    186-190  = 3
+
+shape 10 beyond-a           # a crest's top: the near road to its edge at 152, the road seen again far below beyond (crest3 at 59)
+  rows     5                # lines 152-191
+  scroll   54
+  pitch    0
+  delta    0
+  depth  0: 152/1 152/2 152/3*2 153/4 153/5 -*32 154/70 155/75
+  depth 40: 156/81 158/88 161/95 165/104 169/113 175/124 182/136 191/151
+  lines
+    152      sand*125 edge3*1 road3*2
+    154      sand*67 edge4*4 road4*36 mark4*2 road4*19
+    156      = 9:152
+    158      sand*53 edge1*5 road1*44 mark1*3 road1*23
+    160      = 2:162
+    162      = 1
+    164      = 9
+    166      = 3:164
+    168-172  = 8
+    174      sand*24 edge3*7 road3*60 mark3*4 road3*33
+    176-178  = 3
+    180-190  = 8
+
+shape 11 fall-a             # a steady descent, the road falling away ahead: the top 152 (descent at 25)
+  rows     5                # lines 152-191
+  scroll   48
+  pitch    2
+  delta    0
+  depth  0: 152/1 152/2 152/3*2 152/4 152/5 152/6*2 152/7 152/8
+  depth 10: 152/9 152/10 153/11 154/12 154/13 154/14 154/15 154/17
+  depth 18: 154/18 156/19 156/21 157/22 157/24 157/25 158/27 158/29
+  depth 26: 159/31 159/33 160/35 161/38 161/40 162/43 163/46 164/49
+  depth 34: 165/53 166/57 167/61 168/65 169/70 171/75 172/81 174/88
+  depth 42: 176/95 178/104 181/113 183/124 187/136 191/151
+  lines
+    152      sand*123 edge6*1 road6*4
+    154      = 2:118
+    156      = 4:126
+    158      = 9:122
+    160      = 0:142
+    162      = 8:128
+    164      = 2:140
+    166      sand*79 edge1*3 road1*29 mark1*2 road1*15
+    168      = 2:148
+    170      = 5:154
+    172      = 1:152
+    174      = 0:164
+    176      = 1:160
+    178      = 9:164
+    180      = 1:168
+    182      = 1:172
+    184      = 0:180
+    186      = 8:180
+    188      = 0:186
+    190      sand*3 edge1*9 road1*72 mark1*4 road1*40
+
+shape 12 fall-b             # over a crest, dropping, the sag below: the top 144 (crest1 at 49.5)
+  rows     6                # lines 144-191
+  scroll   48
+  pitch    2
+  delta    0
+  depth  0: 144/1 144/2 144/3*2 144/4 144/5 144/6 145/6 145/7
+  depth  9: 146/8 147/9 147/10 149/11 149/12 150/13 151/14 152/15
+  depth 17: 153/17 154/18 155/19 156/21 157/22 159/24 159/25 161/27
+  depth 25: 162/29 163/31 165/33 165/35 167/38 168/40 169/43 171/46
+  depth 33: 171/49 173/53 174/57 175/61 176/65 177/70 178/75 179/81
+  depth 41: 180/88 181/95 183/104 185/113 186/124 189/136 191/151
+  lines
+    144      = 1:106
+    146      sand*122 edge3*1 road3*3 mark3*1 road3*1
+    148      = 1:110
+    150      = 2:118
+    152      = 8:112
+    154      = 6:132
+    156      = 11
+    158      = 6:134
+    160      = 0:138
+    162-166  = 8:120
+    168-170  = 0:144
+    172      = 1:136
+    174      = 11:166
+    176      sand*72 edge5*4 road5*32 mark5*2 road5*18
+    178      sand*64 edge3*4 road3*38 mark3*2 road3*20
+    180      = 0:164
+    182      = 5:168
+    184      = 1:168
+    186      = 8:174
+    188      = 2:182
+    190      = 1:188
+
+shape 13 fall-c             # the descent easing to the level far ahead: the top 144 (descent at 34.5)
+  rows     6                # lines 144-191
+  scroll   48
+  pitch    2
+  delta    0
+  depth  0: 144/1 144/2 144/3*2 144/4 144/5 144/6 145/6 145/7
+  depth  9: 146/8 147/9 147/10 148/11 149/12 149/13 150/14 151/15
+  depth 17: 151/17 153/18 153/19 154/21 155/22 155/24 156/25 157/27
+  depth 25: 157/29 158/31 159/33 159/35 161/38 161/40 162/43 163/46
+  depth 33: 164/49 165/53 166/57 167/61 168/65 169/70 171/75 172/81
+  depth 41: 174/88 176/95 178/104 181/113 183/124 187/136 191/151
+  lines
+    144      = 11:152
+    146-148  = 1:108
+    150      = 5:124
+    152      sand*114 edge6*1 road6*8 mark6*1 road6*4
+    154-156  = 4:126
+    158      = 5:132
+    160      = 8:124
+    162-190  = 11
+
+shape 14 fall-d             # a hollow's brow just ahead, its far side beyond: the top 136 (dip2 at 4.789)
+  rows     7                # lines 136-191
+  scroll   56
+  pitch    1
+  delta    0
+  depth  0: 136/1 137/2 137/3 138/3 139/4 139/5 140/6 141/6
+  depth  8: 141/7 142/8 143/9 143/10 143/11 143/12 143/13 144/14
+  depth 16: 144/15 144/17 144/18 144/19 -*9 146/38 146/40 146/43
+  depth 32: 147/46 148/49 149/53 151/57 153/61 155/65 157/70 159/75
+  depth 40: 161/81 164/88 167/95 171/104 175/113 179/124 185/136 191/151
+  lines
+    136      sand*127 edge6*1
+    138      = 10:152
+    140-142  = 13:144
+    144      = 5:124
+    146      = 2:136
+    148      = 3:128
+    150-190  = 0
+
+shape 15 fall-e             # dropping into a valley, its far side a broad climb beyond: the top 136 (dip3 at 13.5)
+  rows     7                # lines 136-191
+  scroll   56
+  pitch    2
+  delta    0
+  depth  0: 136/1 136/2 136/3*2 136/4 137/5 137/6*2 139/7 139/8
+  depth 10: 140/9 141/10 142/11 143/12 144/13 145/14 146/15 147/17
+  depth 18: 149/18 150/19 151/21 153/22 154/24 155/25 157/27 158/29
+  depth 26: 159/31 161/33 161/35 163/38 164/40 165/43 166/46 167/49
+  depth 34: 168/53 169/57 170/61 171/65 172/70 173/75 175/81 176/88
+  depth 42: 177/95 179/104 182/113 185/124 187/136 191/151
+  lines
+    136      sand*124 edge1*1 road1*3
+    138      sand*123 edge4*1 road4*4
+    140      = 7:104
+    142-146  = 12:148
+    148      = 13:152
+    150      = 1:116
+    152      = 0:136
+    154      = 9:120
+    156-164  = 12:160
+    166      = 8:130
+    168      = 2:142
+    170      sand*76 edge6*4 road6*30 mark6*2 road6*16
+    172      sand*68 edge4*4 road4*35 mark4*2 road4*19
+    174      = 6:156
+    176      = 0:164
+    178      = 6:164
+    180      sand*40 edge4*6 road4*51 mark4*3 road4*28
+    182      = 1:170
+    184      = 8:174
+    186      = 0:182
+    188      = 1:184
+    190      = 3:188
+
+shape 16 fall-f             # the drop easing, the road nearly level: the top 128 (crest1 at 58.5)
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    1
+  delta    0
+  depth  0: 128/1 128/2 129/3*2 129/4 129/5 129/6 130/6 131/7
+  depth  9: 131/8 131/9 131/10 132/11 133/12 133/13 133/14 134/15
+  depth 17: 135/17 135/18 135/19 136/21 137/22 137/24 139/25 139/27
+  depth 25: 140/29 141/31 141/33 143/35 143/38 145/40 146/43 147/46
+  depth 33: 149/49 150/53 152/57 153/61 155/65 157/70 160/75 163/81
+  depth 41: 165/88 169/95 172/104 176/113 181/124 185/136 191/151
+  lines
+    128      sand*127 edge5*1
+    130-132  = 5:120
+    134      = 8:112
+    136-140  = 4:126
+    142      = 5:134
+    144      = 2:134
+    146      = 8:128
+    148      = 1:134
+    150-152  = 4:142
+    154      = 1:142
+    156      = 8:142
+    158-160  = 3:142
+    162      = 6:156
+    164      = 1:154
+    166-168  = 2:160
+    170-174  = 10:162
+    176-178  = 6:172
+    180      = 10:174
+    182      = 1:178
+    184      = 8:180
+    186-188  = 9:184
+    190      = 0
+
+shape 17 fall-g             # into a hollow, its far side rising ahead: the top 128 (dip1 at 13.5)
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    2
+  delta    0
+  depth  0: 128/1 128/2 128/3*2 129/4 129/5 129/6 131/6 131/7
+  depth  9: 131/8 132/9 133/10 133/11 135/12 135/13 136/14 137/15
+  depth 17: 137/17 139/18 139/19 141/21 141/22 143/24 144/25 145/27
+  depth 25: 147/29 148/31 149/33 151/35 153/38 155/40 156/43 157/46
+  depth 33: 159/49 161/53 162/57 163/61 165/65 167/70 168/75 170/81
+  depth 41: 172/88 174/95 177/104 179/113 183/124 187/136 191/151
+  lines
+    128      sand*126 edge3*2
+    130      = 16
+    132      = 7:104
+    134      sand*119 edge5*1 road5*4 mark5*1 road5*3
+    136-140  = 13:150
+    142      = 6:134
+    144-148  = 1:120
+    150      = 5:134
+    152-154  = 4:134
+    156-158  = 16:146
+    160      = 1:136
+    162      sand*81 edge1*3 road1*27 mark1*2 road1*15
+    164      = 1:142
+    166      = 3:140
+    168      = 3:144
+    170-174  = 11:172
+    176      = 2:166
+    178      = 3:164
+    180      = 8:170
+    182      = 0:178
+    184      = 1:178
+    186      = 0:184
+    188      sand*9 edge1*8 road1*69 mark1*4 road1*38
+    190      = 11
+
+shape 18 fall-h             # into a hollow, its far side a broad climb ahead: the top 128 (dip2 at 13.869)
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    2
+  delta    0
+  depth  0: 128/1 129/2 129/3*2 130/4 131/5 131/6 132/6 133/7
+  depth  9: 133/8 134/9 135/10 135/11 137/12 137/13 138/14 139/15
+  depth 17: 140/17 141/18 142/19 143/21 145/22 146/24 147/25 149/27
+  depth 25: 150/29 151/31 153/33 155/35 157/38 158/40 159/43 161/46
+  depth 33: 163/49 165/53 165/57 167/61 169/65 170/70 171/75 173/81
+  depth 41: 175/88 177/95 179/104 181/113 184/124 187/136 191/151
+  lines
+    128      = 14:136
+    130      = 2:112
+    132-134  = 17:130
+    136      = 0:132
+    138      = 5:124
+    140-142  = 1:114
+    144-152  = 15:152
+    154      = 1:126
+    156-158  = 4:134
+    160-162  = 1:132
+    164      = 3:130
+    166      sand*80 edge6*3 road6*28 mark6*2 road6*15
+    168      sand*75 edge5*4 road5*30 mark5*2 road5*17
+    170      = 1:146
+    172      = 1:150
+    174      = 2:158
+    176      = 0:166
+    178      = 2:166
+    180      = 2:170
+    182      = 0:176
+    184      = 1:176
+    186      = 1:180
+    188      = 11
+    190      = 15
+
+shape 19 wide-a             # the road widening: 3 lanes, the lateral scale 1.111 the flat road's
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    1
+  delta    19
+  offroad  123 163
+  depth  0: 128/1 128/2 128/3 128/4*2 128/5 128/6 128/7 130/8
+  depth  9: 130/9 130/10 130/11 130/12 132/13 133/14 133/16 133/17
+  depth 17: 134/18 135/20 135/21 135/23 136/25 137/26 137/28 139/30
+  depth 25: 139/32 140/35 141/37 142/39 143/42 144/45 145/48 147/51
+  depth 33: 147/55 149/59 151/63 153/67 155/72 157/78 159/84 161/90
+  depth 41: 164/98 167/106 171/115 175/126 179/138 185/152 191/168
+  lines
+    128      = 0
+    130      sand*121 edge4*1 road4*3 mark4*1 road4*2
+    132      sand*117 edge5*1 road5*6 mark5*1 road5*3
+    134      sand*112 edge1*1 road1*9 mark1*1 road1*5
+    136      sand*108 edge3*1 road3*12 mark3*1 road3*6
+    138      sand*104 edge6*2 road6*14 mark6*1 road6*7
+    140      sand*99 edge4*2 road4*17 mark4*1 road4*9
+    142      sand*95 edge2*2 road2*19 mark2*1 road2*11
+    144      sand*90 edge6*3 road6*22 mark6*1 road6*12
+    146      sand*86 edge4*3 road4*25 mark4*1 road4*13
+    148      sand*81 edge2*3 road2*27 mark2*2 road2*15
+    150      sand*77 edge1*4 road1*29 mark1*2 road1*16
+    152      sand*72 edge6*4 road6*32 mark6*2 road6*18
+    154      sand*68 edge5*4 road5*35 mark5*2 road5*19
+    156      sand*64 edge4*4 road4*38 mark4*2 road4*20
+    158      sand*59 edge3*5 road3*40 mark3*2 road3*22
+    160      sand*55 edge2*5 road2*42 mark2*3 road2*23
+    162      sand*50 edge1*5 road1*45 mark1*3 road1*25
+    164      sand*46 edge1*6 road1*47 mark1*3 road1*26
+    166      sand*41 edge6*6 road6*51 mark6*3 road6*27
+    168      sand*37 edge5*6 road5*53 mark5*3 road5*29
+    170      sand*32 edge5*7 road5*55 mark5*3 road5*31
+    172      sand*28 edge4*7 road4*58 mark4*4 road4*31
+    174      sand*24 edge4*7 road4*60 mark4*4 road4*33
+    176      sand*19 edge3*8 road3*63 mark3*4 road3*34
+    178      sand*15 edge3*8 road3*65 mark3*4 road3*36
+    180      sand*10 edge2*8 road2*69 mark2*4 road2*37
+    182      sand*6 edge2*9 road2*70 mark2*4 road2*39
+    184      sand*1 edge2*9 road2*74 mark2*4 road2*40
+    186      edge1*6 road1*76 mark1*5 road1*41
+    188      edge1*2 road1*78 mark1*5 road1*43
+    190      road1*79 mark1*5 road1*44
+  other
+    128-184  sand*128
+    186      edge1*3 sand*125
+    188      edge1*8 sand*120
+    190      road1*2 edge1*10 sand*116
+
+shape 20 wide-b             # wider: 3 lanes, the lateral scale 1.222 the flat road's
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    1
+  delta    38
+  offroad  137 177
+  depth  0: 128/2*2 128/3 128/4 128/5 128/6 128/7 128/8 130/9
+  depth  9: 130/10 130/11 130/12 130/13 132/15 133/16 133/17 133/19
+  depth 17: 134/20 135/22 135/23 135/25 136/27 137/29 137/31 139/33
+  depth 25: 139/36 140/38 141/41 142/43 143/46 144/49 145/53 147/56
+  depth 33: 147/60 149/65 151/69 153/74 155/80 157/85 159/92 161/99
+  depth 41: 164/107 167/116 171/127 175/138 179/151 185/167 191/185
+  lines
+    128-130  = 19
+    132      sand*116 edge5*1 road5*7 mark5*1 road5*3
+    134      sand*111 edge1*1 road1*10 mark1*1 road1*5
+    136      sand*106 edge3*2 road3*12 mark3*1 road3*7
+    138      sand*101 edge6*2 road6*15 mark6*1 road6*9
+    140      sand*96 edge4*2 road4*19 mark4*1 road4*10
+    142      sand*91 edge2*3 road2*21 mark2*1 road2*12
+    144      sand*86 edge6*3 road6*25 mark6*1 road6*13
+    146      sand*82 edge4*3 road4*27 mark4*2 road4*14
+    148      sand*77 edge2*4 road2*29 mark2*2 road2*16
+    150      sand*72 edge1*4 road1*32 mark1*2 road1*18
+    152      sand*67 edge6*4 road6*36 mark6*2 road6*19
+    154      sand*62 edge5*5 road5*38 mark5*2 road5*21
+    156      sand*57 edge4*5 road4*41 mark4*2 road4*23
+    158      sand*52 edge3*5 road3*44 mark3*3 road3*24
+    160      sand*47 edge2*6 road2*47 mark2*3 road2*25
+    162      sand*42 edge1*6 road1*50 mark1*3 road1*27
+    164      sand*38 edge1*6 road1*52 mark1*3 road1*29
+    166      sand*33 edge6*7 road6*55 mark6*3 road6*30
+    168      sand*28 edge5*7 road5*58 mark5*4 road5*31
+    170      sand*23 edge5*7 road5*61 mark5*4 road5*33
+    172      sand*18 edge4*8 road4*63 mark4*4 road4*35
+    174      sand*13 edge4*8 road4*67 mark4*4 road4*36
+    176      sand*8 edge3*8 road3*70 mark3*4 road3*38
+    178      sand*3 edge3*9 road3*72 mark3*4 road3*40
+    180      edge2*7 road2*75 mark2*5 road2*41
+    182      edge2*3 road2*78 mark2*5 road2*42
+    184      road2*79 mark2*5 road2*44
+    186      road1*78 mark1*5 road1*45
+    188      road1*76 mark1*5 road1*47
+    190      road1*74 mark1*5 road1*49
+  other
+    128-178  = 19
+    180      edge2*2 sand*126
+    182      edge2*6 sand*122
+    184      road2*1 edge2*10 sand*117
+    186      road1*6 edge1*10 sand*112
+    188      road1*11 edge1*10 sand*107
+    190      road1*15 edge1*11 sand*102
+
+shape 21 six-lanes          # each lane split in two: 6 lanes, the lateral scale 1.333 the flat road's
+  rows     8                # lines 128-191
+  scroll   64
+  pitch    1
+  delta    57
+  offroad  151 191
+  depth  0: 128/2 128/3*2 128/4 128/5 128/6 128/7 128/8 130/10
+  depth  9: 130/11 130/12 130/13 130/15 132/16 133/17 133/19 133/20
+  depth 17: 134/22 135/24 135/26 135/28 136/30 137/32 137/34 139/36
+  depth 25: 139/39 140/41 141/44 142/47 143/50 144/54 145/58 147/62
+  depth 33: 147/66 149/70 151/75 153/81 155/87 157/93 159/100 161/108
+  depth 41: 164/117 167/127 171/138 175/151 179/165 185/182 191/201
+  lines
+    128      sand*125 edge4*1 road4*2
+    130      sand*120 edge4*1 road4*7
+    132      sand*115 edge5*1 road5*3 mark5*1 road5*3 mark5*1 road5*3 mark5*1
+    134      sand*109 edge1*1 road1*5 mark1*1 road1*5 mark1*1 road1*5 mark1*1
+    136      sand*104 edge3*2 road3*6 mark3*1 road3*7 mark3*1 road3*6 mark3*1
+    138      sand*99 edge6*2 road6*7 mark6*1 road6*9 mark6*1 road6*8 mark6*1
+    140      sand*93 edge4*2 road4*9 mark4*1 road4*11 mark4*1 road4*10 mark4*1
+    142      sand*88 edge2*3 road2*10 mark2*1 road2*12 mark2*1 road2*12 mark2*1
+    144      sand*83 edge6*3 road6*11 mark6*2 road6*13 mark6*2 road6*13 mark6*1
+    146      sand*77 edge4*4 road4*12 mark4*2 road4*15 mark4*2 road4*15 mark4*1
+    148      sand*72 edge2*4 road2*14 mark2*2 road2*16 mark2*2 road2*17 mark2*1
+    150      sand*67 edge1*4 road1*15 mark1*2 road1*19 mark1*2 road1*18 mark1*1
+    152      sand*61 edge6*5 road6*16 mark6*2 road6*21 mark6*2 road6*20 mark6*1
+    154      sand*56 edge5*5 road5*17 mark5*3 road5*21 mark5*3 road5*21 mark5*2
+    156      sand*51 edge4*5 road4*19 mark4*3 road4*23 mark4*3 road4*22 mark4*2
+    158      sand*45 edge3*6 road3*20 mark3*3 road3*25 mark3*3 road3*24 mark3*2
+    160      sand*40 edge2*6 road2*22 mark2*3 road2*26 mark2*3 road2*26 mark2*2
+    162      sand*35 edge1*7 road1*22 mark1*3 road1*29 mark1*3 road1*27 mark1*2
+    164      sand*29 edge1*7 road1*24 mark1*3 road1*31 mark1*3 road1*29 mark1*2
+    166      sand*24 edge6*7 road6*26 mark6*4 road6*30 mark6*4 road6*31 mark6*2
+    168      sand*19 edge5*8 road5*26 mark5*4 road5*33 mark5*4 road5*32 mark5*2
+    170      sand*13 edge5*8 road5*28 mark5*4 road5*35 mark5*4 road5*34 mark5*2
+    172      sand*8 edge4*8 road4*30 mark4*4 road4*36 mark4*4 road4*36 mark4*2
+    174      sand*3 edge4*9 road4*31 mark4*4 road4*37 mark4*4 road4*38 mark4*2
+    176      edge3*6 road3*32 mark3*5 road3*39 mark3*5 road3*38 mark3*3
+    178      edge3*2 road3*33 mark3*5 road3*40 mark3*5 road3*40 mark3*3
+    180      road2*32 mark2*5 road2*41 mark2*5 road2*42 mark2*3
+    182      road2*28 mark2*5 road2*43 mark2*5 road2*44 mark2*3
+    184      road2*24 mark2*5 road2*46 mark2*5 road2*45 mark2*3
+    186      road1*21 mark1*5 road1*47 mark1*5 road1*47 mark1*3
+    188      road1*16 mark1*6 road1*49 mark1*6 road1*48 mark1*3
+    190      road1*13 mark1*6 road1*50 mark1*6 road1*50 mark1*3
+  other
+    128-174  = 19
+    176      edge3*3 sand*125
+    178      edge3*8 sand*120
+    180      road2*3 edge2*10 sand*115
+    182      road2*9 edge2*10 sand*109
+    184      road2*13 edge2*11 sand*104
+    186      road1*18 edge1*11 sand*99
+    188      road1*24 edge1*11 sand*93
+    190      road1*28 edge1*12 sand*88

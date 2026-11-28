@@ -1,0 +1,125 @@
+# DREAM MILES: a dreamy arpeggio-driven synth-pop shuffle ($83,
+# the radio's right preset; $90 over the title's demo race). E major (its
+# Lydian II, F#/E, for the magic), 137 BPM in 12/8: tempo 7 at the race's
+# ~48 ticks a second, a step a triplet 8th, 12 steps a bar; the last chorus
+# lifted to F# major, whose tonic is the opening's F#/E: the loop closes on it.
+#   python3 tools/native/music.py check tools/native/music/dream_miles.song --as 83
+#   python3 tools/native/music.py wav tools/native/music/dream_miles.song dream_miles.wav --as 83 --mp3
+title   Dream Miles
+tempo   7
+bar     12
+
+#! pre: Emaj9:12
+#! chords: Emaj9:12 F#/E:12 Emaj9:12 F#/E:12
+#! chords: C#m9:12 Amaj9:12 Emaj9:12 B6:12 C#m9:12 Amaj9:12 F#m9:12 Bsus4:6 B:6
+#! chords: Emaj7:12 B/D#:12 C#m7:12 Amaj7:12 F#m7:12 G#m7:12 Amaj7:12 Bsus4:6 B:6
+#! chords: Amaj9:24 G#m7:12 C#m9:12 F#m9:24 Bsus4:12 B:6 C#:6
+#! chords: F#maj7:12 C#/F:12 D#m7:12 Bmaj7:12 G#m7:12 A#m7:12 Bmaj7:12 C#sus4:6 C#:6
+#! chords: F#maj7:12 F#/E:12
+
+instrument lead   env=none  vib=vibrato vol=2   # the tune: a held square, a singer's vibrato
+instrument bassr  env=pluck vol=3               # rolling bass arpeggios
+instrument bass   env=pluck vol=2               # the chorus's pumping bass
+instrument echo   env=fade  vol=3               # the tune again, two steps late, faint
+instrument arp    env=decay vol=5               # the chords' arpeggios
+instrument spark  env=decay vol=6               # the high shimmer
+
+drum K  env=burst vol=3 noise=low
+drum S  env=crack vol=3 noise=mid
+drum H  env=tick  vol=4 noise=high
+drum h  env=tick  vol=6 noise=high
+drum O  env=stab  vol=4 noise=high
+
+# ---- the tune's (no instrument or volume in them: the echo plays them too) ----
+verse:  r:2 C#5:1 E5:2 G#5:1 F#5:2 E5:1 D#5:3 |
+verse:  E5:6 r:3 C#5:2 E5:1 |
+verse:  F#5:2 G#5:1 B5:3 G#5:2 F#5:1 E5:3 |
+verse:  D#5:6 r:3 B4:2 C#5:1 |
+verse:  r:2 C#5:1 E5:2 G#5:1 F#5:2 E5:1 D#5:3 |
+verse:  E5:6 r:3 G#5:2 A5:1 |
+verse:  A5:2 B5:1 C#6:3 B5:2 A5:1 F#5:3 |
+verse:  E5:3 F#5:3 D#5:2 E5:1 F#5:3 |
+cho:    G#5:2 A5:1 B5:2 C#6:1 B5:5 r:1 |
+cho:    B5:2 A5:1 G#5:2 F#5:1 D#5:6 |
+cho:    E5:2 F#5:1 G#5:2 B5:1 C#6:5 r:1 |
+cho:    C#6:2 B5:1 A5:2 G#5:1 E5:6 |
+cho:    A5:2 B5:1 C#6:2 D#6:1 E6:3 C#6:3 |
+cho:    D#6:2 C#6:1 B5:2 A5:1 G#5:6 |
+cho:    E5:3 G#5:3 B5:3 C#6:3 |
+cho:    B5:5 E5:1 D#5:6 |
+brg:    C#6:9 B5:3 | G#5:12 | B5:6 D#6:3 C#6:3 | B5:6 G#5:6 |
+brg:    C#6:9 G#5:3 | B5:3 C#6:3 E6:3 C#6:3 | B5:6 F#5:6 | D#5:3 F#5:3 F5:3 G#5:3 |
+
+# ---- the bass's (written on E3: ^-7 A2, ^-5 B2, ^-3 C#3, ^2 F#3, ^4 G#3) ----
+bM9:    E3:1 B3 F#4 G#4 F#4 B3 E3 B3 F#4 G#4 D#4 B3 |
+bm9:    E3:1 B3 F#4 G4 F#4 B3 E3 B3 F#4 G4 D4 B3 |
+bm7:    E3:1 B3 D4 G4 D4 B3 E3 B3 D4 G4 D4 B3 |
+b6:     E3:1 B3 C#4 G#4 C#4 B3 E3 B3 C#4 G#4 E4 B3 |
+bII:    E3:1 C#4 F#4 A#4 F#4 C#4 E3 C#4 F#4 A#4 G#4 C#4 |
+bmaj:   E3:1 B3 E4 G#4 E4 B3
+bsus:   E3:1 B3 E4 A4 E4 B3
+pM:     E3:2 E3:1 E4:2 E3:1 B3:2 E3:1 E4:2 B3:1 |
+pS:     D#3:2 D#3:1 D#4:2 D#3:1 B3:2 D#3:1 D#4:2 F#3:1 |
+pMh:    E3:2 E3:1 E4:2 B3:1
+chob:   pM | pS | pM^-3 | pM^-7 | pM^2 | pM^4 | pM^-7 | pMh^-5 pMh^-5 |
+
+# ---- the chords' arpeggios (written on E4) and the shimmer (on E5) ----
+aM7:    E4:1 G#4 B4 D#5 B4 G#4 E4 G#4 B4 D#5 B4 G#4 |
+aM7x:   B4:1 D#5 B4 G#4 E4 G#4 B4 D#5 B4 G#4
+am7:    E4:1 G4 B4 D5 B4 G4 E4 G4 B4 D5 B4 G4 |
+aM:     E4:1 G#4 B4 E5 B4 G#4
+asus:   E4:1 A4 B4 E5 B4 A4
+choc:   aM^-5 aM^-5 | am7^-3 | aM7^-7 | am7^2 | am7^4 | aM7^-7 | asus^-5 aM^-5 |
+sM9:    E5:1 B5 F#5 G#5 E5 B5 F#5 G#5 E5 B5 F#5 G#5 |
+sII:    E5:1 C#6 F#5 A#5 E5 C#6 F#5 A#5 E5 C#6 F#5 A#5 |
+sm9:    E5:1 B5 F#5 G5 E5 B5 F#5 G5 E5 B5 F#5 G5 |
+ssus:   E5:1 B5 F#5 A5 E5 B5 F#5 A5 E5 B5 F#5 A5 |
+sMh:    E5:1 B5 F#5 G#5 E5 B5
+
+# ---- the drums' ----
+sh1:    K:2 H:1 S:2 H:1 K:2 H:1 S:2 H:1 |
+sh2:    K:2 H:1 S:2 H:1 K:2 H:1 S:2 O:1 |
+shL:    K:3 h:2 H:1 S:3 h:2 H:1 |
+shI:    K:3 h:2 H:1 K:3 h:2 H:1 |
+shB:    K:3 h:3 h:3 H:3 |
+sh3:    K:2 H:1 S:1 H:1 H:1 K:2 H:1 S:1 H:1 O:1 |
+fill:   S:1 S S S S S S S S O:3 |
+fillS:  K:2 H:1 S:2 H:1 S:1 S S S S S |
+
+# ---- the song: a bar, then 38 looped (intro 4, verse 8, chorus 8, bridge 8,
+# the chorus lifted a tone 8, the tag 2) ----
+A: @lead r:12 |
+A: loop
+A: r:12 | r:12 | r:6 B4:2 E5:1 F#5:2 G#5:1 | A#5:6 G#5:2 F#5:1 C#5:3 |
+A: verse
+A: cho
+A: v3 brg
+A: v1 cho^2
+A: v2 F#5:2 G#5:1 A#5:2 C#6:1 F6:5 r:1 | C#6:2 A#5:1 G#5:3 F#5:6 |
+
+B: @bassr bM9 |
+B: loop
+B: bM9 | bII | bM9 | bII |
+B: bm9^-3 | bM9^-7 | bM9 | b6^-5 | bm9^-3 | bM9^-7 | bm9^2 | bsus^-5 bmaj^-5 |
+B: @bass chob
+B: @bassr bM9^-7 | bM9^-7 | bm7^4 | bm9^-3 | bm9^2 | bm9^2 | bsus^-5 bsus^-5 | bmaj^-5 bmaj^-3 |
+B: @bass chob^2
+B: @bassr bM9^2 | bII |
+
+C: @spark r:12 |
+C: loop
+C: sM9 | sII | sM9 | sII |
+C: @echo r:2 verse
+C: @arp aM7x | choc
+C: @spark sM9^-7 | sM9^-7 | sm9^-8 | sm9^-3 | sm9^-10 | sm9^-10 | ssus^-5 | sMh^-5 sMh^-3 |
+C: @arp aM7^2 | choc^2
+C: @spark sM9^2 | sII |
+
+N: shI |
+N: loop
+N: shI | shI | shL | fillS |
+N: [ shL ]3 fillS | [ shL ]3 fill |
+N: [ sh2 ]7 fill |
+N: [ shB ]6 sh1 fillS |
+N: [ sh3 ]7 fill |
+N: sh1 | fillS |

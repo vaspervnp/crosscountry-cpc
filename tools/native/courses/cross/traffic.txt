@@ -1,0 +1,18 @@
+# cross/'s traffic and crashes (the user's design C of three;
+# tools/native/traffic.py reads it, rehost.py the native's numbers from it)
+#
+# A bump into a traffic car takes 64 off the other car's speed (a quarter of
+# its 256 scale) and throws the car aside 16 a step for 8 steps (128, soon
+# over).
+bump    loss 64  push 16  steps 8
+
+# A crash into the scenery or the gate by the car's speed, in steps of 48:
+# to 96 the hop, to 144 the spin with 7 turns, to 192 with 15, past 192 the
+# flight; pushed 24 for 16 steps.
+crash   hop 96  spin 144  flight 192  push 24  steps 16
+
+# Each model its own pace: a car's model by its speed's band of 16 (its
+# speed 168-231, a random number): the green van 168-183, the
+# hatch 184-199, the notchback 200-215, the yellow beetle 216-231. The van is
+# the one to pass, the beetle the one that runs away.
+models  speed

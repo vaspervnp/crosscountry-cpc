@@ -1,0 +1,159 @@
+# s08_4c.course: stage 4c, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 9
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The terraces' hairpins: held climbs up through the vines.
+#
+# 17 bends (radius 42-70, 1366 deg in all), 9 hills, 100 scenery, 34 signs
+# the racing bot 82.7 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 83.0 s (difficulty 1's time with TIME_PLUS -2.0 s on it)
+stage    4c                # index 8: the vineyards at sunset
+time     73 71 69          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  3F 2F 07          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     orange yellow pink red bright-white red  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D480 A200 0A       # the panorama's place (horizon.py's)
+route    07                # the ranking's route code (summed)
+
+bends
+
+  # an S: R 53 (74 deg), then L 47 (67 deg)
+   163 bend R 53
+   231 bend L 47
+   286 bend straight
+
+  # a bend: L 54 (100 deg)
+   327 bend L 54
+   421 bend straight
+
+  # a bend: R 49 (76 deg)
+   467 bend R 49
+   532 bend straight
+
+  # an S: R 51 (81 deg), then L 42 (85 deg)
+   571 bend R 51
+   643 bend L 42
+   705 bend straight
+
+  # a bend: R 44 (107 deg)
+   760 bend R 44
+   842 bend straight
+
+  # an S: L 52 (75 deg), then R 45 (76 deg)
+   894 bend L 52
+   962 bend R 45
+  1022 bend straight
+
+  # a tightening bend: L 70 (41 deg), then L 47 (122 deg)
+  1070 bend L 70
+  1120 bend L 47
+  1220 bend straight
+
+  # an S: R 55 (77 deg), then L 54 (56 deg)
+  1275 bend R 55
+  1349 bend L 54
+  1402 bend straight
+
+  # an S: R 50 (72 deg), then L 53 (68 deg)
+  1457 bend R 50
+  1520 bend L 53
+  1583 bend straight
+
+  # a bend: R 42 (95 deg)
+  1635 bend R 42
+  1705 bend straight
+
+  # a bend: L 43 (95 deg)
+  1746 bend L 43
+  1817 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    60 hill rise2-up rate 3
+   250 hill rise2-down rate 3
+   302 hill rise3-up rate 3
+   441 hill rise3-down rate 3
+   493 hill rise2-up rate 3
+   684 hill rise2-down rate 3
+   736 hill rise3-up rate 3
+   904 hill rise3-down rate 3
+   956 hill rise3-up rate 3
+  1144 hill rise3-down rate 3
+  1196 hill crest2 rate 3
+  1316 hill rise3-up rate 3
+  1458 hill rise3-down rate 3
+  1510 hill rise3-up rate 3
+  1691 hill rise3-down rate 3
+  1746 hill crest3 rate 3
+  1880 set 17                 # the fork's sign
+
+objects
+    13 L autumn
+    21 R autumn
+    30 L autumn
+    36-68 every 8: R autumn, L autumn
+    77-109 every 8: L autumn, R autumn
+  # signs: an S's (on the left), before the right at 163
+   113 L sign 3
+   117 R autumn
+   123 133 143: L sign 3
+   152-228 every 19: L autumn
+   231 250 269: R autumn
+  # signs: a left bend's, before the left at 327
+   297 R sign 0
+   307 R sign 0
+   316-411 every 19: R autumn
+  # signs: a right bend's, before the right at 467
+   437 L sign 1
+   447 L sign 1
+   456-513 every 19: L autumn
+  # signs: an S's (on the left), before the right at 571
+   521-551 every 10: L sign 3
+   560-636 every 19: L autumn
+   643-700 every 19: R autumn
+   715 L autumn
+  # signs: a right bend's, before the right at 760
+   730 L sign 1
+   740 L sign 1
+   749-825 every 19: L autumn
+  # signs: an S's (on the right), before the left at 894
+   844 R sign 2
+   852 L autumn
+   854 864 874: R sign 2
+   883-959 every 19: R autumn
+   962-1019 every 19: L autumn
+  # signs: a left bend's, before the left at 1070
+  1020-1050 every 10: R sign 0
+  1059-1116 every 19: R autumn
+  1120-1215 every 19: R autumn
+  # signs: an S's (on the left), before the right at 1275
+  1225 L sign 3
+  1233 R autumn
+  1235 1245 1255: L sign 3
+  1264-1340 every 19: L autumn
+  1349 1368 1387: R autumn
+  # signs: an S's (on the left), before the right at 1457
+  1407 L sign 3
+  1415 R autumn
+  1417 1427 1437: L sign 3
+  1446-1503 every 19: L autumn
+  1520-1577 every 19: R autumn
+  1595 L autumn
+  # signs: a right bend's, before the right at 1635
+  1605 L sign 1
+  1615 L sign 1
+  1624-1700 every 19: L autumn
+  # signs: a left bend's, before the left at 1746
+  1716 R sign 0
+  1726 R sign 0
+  1735-1811 every 19: R autumn
+  1827 R autumn
+  1834 L autumn
+  1842 R autumn
+  1849 L autumn
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

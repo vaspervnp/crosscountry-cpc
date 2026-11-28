@@ -1,0 +1,194 @@
+# s13_D.course: stage D, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 14
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# Goal D: the headland's cliff road, crests over the cliffs, S-bends.
+#
+# 16 bends (radius 45-58, 1136 deg in all), 10 hills, 100 scenery, 30 signs
+# the racing bot 66.0 s to the goal line (course_bot.py, difficulty 1: the
+# mean of its runs) on the ROM before these times; the times from it; on the
+# ROM with them 66.3 s (difficulty 1's time with TIME_PLUS -2.3 s on it)
+stage    D                 # index 13: the lighthouse on its headland (goal D)
+time     56 54 52          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  2F 1F 03          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     blue pastel-green pastel-blue blue bright-white blue  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D5C0 B500 05       # the panorama's place (horizon.py's)
+route    0F                # the ranking's route code (summed)
+
+bends
+
+  # an S: L 55 (59 deg), then R 57 (59 deg)
+   181 bend L 55
+   238 bend R 57
+   297 bend straight
+
+  # a chain of 3 bends: R 58 (59 deg), then L 48 (81 deg), then R 55 (65 deg)
+   366 bend R 58
+   426 bend L 48
+   494 bend R 55
+   556 bend straight
+
+  # a bend: L 52 (78 deg)
+   629 bend L 52
+   700 bend straight
+
+  # a chain of 3 bends: R 47 (74 deg), then L 55 (78 deg), then R 53 (66 deg)
+   825 bend R 47
+   886 bend L 55
+   961 bend R 53
+  1022 bend straight
+
+  # a chain of 4 bends: R 58 (57 deg), then L 45 (75 deg), then R 55 (78 deg), then L 48 (79 deg)
+  1098 bend R 58
+  1156 bend L 45
+  1215 bend R 55
+  1290 bend L 48
+  1356 bend straight
+
+  # a bend: L 53 (90 deg)
+  1470 bend L 53
+  1553 bend straight
+
+  # an S: R 57 (63 deg), then L 49 (74 deg)
+  1628 bend R 57
+  1691 bend L 49
+  1754 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    97 hill crest3 rate 3
+   297 hill crest3 rate 3
+   446 hill crest1 rate 3
+   641 hill crest2 rate 3
+   793 hill crest3 rate 3
+  1007 hill crest2 rate 3
+  1161 hill crest3 rate 3
+  1348 hill crest1 rate 3
+  1546 hill dip3 rate 3
+  1736 hill crest2 rate 3
+
+objects
+    15 R bush
+    43 L bush
+    73 R tuft
+   105 L tuft
+  # signs: an S's (on the right), before the left at 181
+   131-161 every 10: R sign 2
+   166 R bush
+   181 R tuft
+   196 R tuft
+   211 R bush
+   226 R bush
+   238 L tuft
+   253 L tuft
+   268 L bush
+   283 L bush
+  # signs: an S's (on the left), before the right at 366
+   296 L sign 3
+   306 L sign 3
+   307 R tuft
+   316-346 every 10: L sign 3
+   351 L tuft
+   366 L bush
+   381 L bush
+   396 L tuft
+   411 L tuft
+   426 R bush
+   441 R bush
+   456 R tuft
+   471 R tuft
+   486 R bush
+   494 L bush
+   509 L tuft
+   524 L tuft
+   539 L bush
+   554 L bush
+   577 R bush
+  # signs: a left bend's, before the left at 629
+   599 R sign 0
+   609 R sign 0
+   614 R tuft
+   629 R bush
+   644 R bush
+   659 R tuft
+   674 R tuft
+   689 R bush
+   732 L bush
+  # signs: an S's (on the left), before the right at 825
+   755 L sign 3
+   760 R tuft
+   765-805 every 10: L sign 3
+   810 L tuft
+   825 L tuft
+   840 L bush
+   855 L bush
+   870 L tuft
+   885 L tuft
+   886 R bush
+   901 R bush
+   916 R tuft
+   931 R tuft
+   946 R bush
+   961 L bush
+   976 L tuft
+   991 L tuft
+  1006 L bush
+  1021 L bush
+  # signs: an S's (on the left), before the right at 1098
+  1028 1038 1048: L sign 3
+  1057 R bush
+  1058 1068 1078: L sign 3
+  1083 L tuft
+  1098 L bush
+  1113 L bush
+  1128 L tuft
+  1143 L tuft
+  1156 R bush
+  1171 R bush
+  1186 R tuft
+  1201 R tuft
+  1215 L bush
+  1230 L bush
+  1245 L tuft
+  1260 L tuft
+  1275 L bush
+  1290 R bush
+  1305 R tuft
+  1320 R tuft
+  1335 R bush
+  1350 R bush
+  1384 L tuft
+  1417 R bush
+  # signs: a left bend's, before the left at 1470
+  1440 R sign 0
+  1450 R sign 0
+  1455 R tuft
+  1470 R bush
+  1485 R bush
+  1500 R tuft
+  1515 R tuft
+  1530 R bush
+  1545 R bush
+  1576 R tuft
+  # signs: an S's (on the left), before the right at 1628
+  1578-1608 every 10: L sign 3
+  1613 L tuft
+  1628 L bush
+  1643 L bush
+  1658 L tuft
+  1673 L tuft
+  1688 L bush
+  1691 R bush
+  1706 R tuft
+  1721 R tuft
+  1736 R bush
+  1751 R bush
+  1791 L bush
+  1818 R tuft
+  1851 L tuft
+  1884 R bush
+  1916 L bush

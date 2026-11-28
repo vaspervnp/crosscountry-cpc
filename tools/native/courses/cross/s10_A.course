@@ -1,0 +1,138 @@
+# s10_A.course: stage A, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 11
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# Goal A: the alpine pass to the lodge: the hardest switchbacks, a held
+# climb.
+#
+# 19 bends (radius 40-64, 1586 deg in all), 5 hills, 79 scenery, 38 signs
+# the racing bot 74.1 s to the goal line (course_bot.py, difficulty 1: the
+# mean of its runs) on the ROM before these times; the times from it; on the
+# ROM with them 73.3 s (difficulty 1's time with TIME_PLUS -1.3 s on it)
+stage    A                 # index 10: the lodge under snowy peaks (goal A)
+time     64 62 60          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  2F 1F 03          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     mauve bright-white pastel-blue magenta bright-white magenta  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D600 AC00 04       # the panorama's place (horizon.py's)
+route    08                # the ranking's route code (summed)
+
+bends
+
+  # a chain of 3 bends: L 44 (81 deg), then R 43 (60 deg), then L 45 (75 deg)
+   164 bend L 44
+   226 bend R 43
+   271 bend L 45
+   330 bend straight
+
+  # a chain of 3 bends: R 43 (83 deg), then L 40 (83 deg), then R 43 (75 deg)
+   375 bend R 43
+   437 bend L 40
+   495 bend R 43
+   551 bend straight
+
+  # a tightening bend: R 55 (42 deg), then R 41 (123 deg)
+   604 bend R 55
+   644 bend R 41
+   732 bend straight
+
+  # a tightening bend: L 58 (37 deg), then L 44 (121 deg)
+   779 bend L 58
+   816 bend L 44
+   909 bend straight
+
+  # a bend: R 43 (95 deg)
+   960 bend R 43
+  1031 bend straight
+
+  # a tightening bend: L 63 (48 deg), then L 42 (128 deg)
+  1073 bend L 63
+  1126 bend L 42
+  1220 bend straight
+
+  # a tightening bend: R 64 (47 deg), then R 42 (135 deg)
+  1276 bend R 64
+  1329 bend R 42
+  1428 bend straight
+
+  # a tightening bend: L 59 (49 deg), then L 40 (125 deg)
+  1485 bend L 59
+  1535 bend L 40
+  1622 bend straight
+
+  # a tightening bend: R 61 (48 deg), then R 40 (133 deg)
+  1671 bend R 61
+  1722 bend R 40
+  1815 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    90 hill dip1 rate 3
+   638 hill crest3 rate 3
+   858 hill crest3 rate 3
+  1159 hill dip1 rate 3
+  1740 hill crest2 rate 3
+
+objects
+    17 L lodge
+    31 R lodge
+    45 L lodge
+    56 R lodge
+    71 L lodge
+    83 R lodge
+  # signs: an S's (on the right), before the left at 164
+    94 R sign 2
+    98 L lodge
+   104 R sign 2
+   114 R sign 2
+   123 L lodge
+   124 134 144: R sign 2
+   158 183 207: R lodge
+   226 L lodge
+   250 L lodge
+   271 R lodge
+   295 R lodge
+  # signs: an S's (on the left), before the right at 375
+   305 L sign 3
+   315 L sign 3
+   320 R lodge
+   325-355 every 10: L sign 3
+   369 394 418: L lodge
+   437 461 486: R lodge
+   495 519 544: L lodge
+  # signs: a right bend's, before the right at 604
+   554-584 every 10: L sign 1
+   598 623 644 668 693 717: L lodge
+  # signs: a left bend's, before the left at 779
+   729-759 every 10: R sign 0
+   773 798 816 840 865 889: R lodge
+  # signs: a right bend's, before the right at 960
+   930 L sign 1
+   940 L sign 1
+   954 979 1003: L lodge
+  # signs: a left bend's, before the left at 1073
+  1023 R sign 0
+  1028 L lodge
+  1033 1043 1053: R sign 0
+  1067 1092 1116 1126 1150 1175 1199: R lodge
+  # signs: a right bend's, before the right at 1276
+  1226-1256 every 10: L sign 1
+  1270 1295 1319 1329 1353 1378 1402 1426: L lodge
+  # signs: a left bend's, before the left at 1485
+  1435 R sign 0
+  1444 L lodge
+  1445 1455 1465: R sign 0
+  1479 1504 1528 1535 1559 1584 1608: R lodge
+  # signs: a right bend's, before the right at 1671
+  1621-1651 every 10: L sign 1
+  1665 1690 1714 1722 1746 1771 1795 1834: L lodge
+  1844 R lodge
+  1855 L lodge
+  1871 R lodge
+  1885 L lodge
+  1898 R lodge
+  1909 L lodge
+  1921 R lodge

@@ -1,0 +1,56 @@
+# Cross Country's sound effects, set A: "Arcade" (tools/native/music/COMPOSING.md).
+# Clean square tones: short bright blips, open fourths and fifths, the
+# noise only where something hits. Its pitches C#, D#, F#, G#: the notes the
+# three race songs' keys share (C#, E, E-F# major), so a jingle never clashes.
+title Arcade
+
+envelope pip    0 0 0 0 0 1 2 hold                  # a held tone, cut by the rests
+envelope ding   0 0 1 1 1 2 2 2 3 3 3 4 4 4 5 5 5 6 6 6 7 7 7 8 8 9 9 10 10 11 11 12 13 14 15 stop
+envelope zip    1 0 0 0 0 1 3 7 stop
+envelope throb  0 4 9 4 loop                        # a 12 Hz throb
+envelope knock  0 2 4 7 10 stop
+envelope boom   0 0 0 1 1 2 2 3 3 4 4 5 5 6 6 7 7 8 8 9 9 10 10 11 11 12 13 14 15 stop
+envelope chirp  0 7 0 7 0 7 15 15 15 15 15 0 7 0 7 0 7 15 hold    # a cricket's two chirps
+envelope tink   0 5 stop
+vibrato  shine  0 1 2 1 loop
+vibrato  wobble 0 3 6 3 loop
+
+instrument beep    env=pip vol=1
+instrument chime   env=ding vib=shine vol=1
+instrument skid    env=zip vib=wobble vol=3
+instrument rumble  env=throb vol=2
+instrument bonk    env=knock vol=1
+instrument blast   env=boom vol=0
+instrument cricket env=chirp vol=6
+instrument count   env=tink vol=6
+
+effect 86 countdown             # 60 ticks a second: a pip with each light, the green an open chord
+A: @beep [ G#5:6 r:54 ]3 G#6:46 v4 G#6:4 v7 G#6:4 v10 G#6:4 r:2
+B: =A^-7 v3                     # C#5, then C#6
+C: =A^-12 v4                    # G#4, then G#5
+
+effect 85 checkpoint            # up in fourths, the top ringing
+B: @chime G#4:4 C#5 D#5 G#5:10 r:2 D#5:4 G#5:50 r:42
+C: =B^5 v3                      # C#5 F#5 G#5 C#6 ... C#6
+
+effect 87 squeal                # a whistle, wobbling, falling a semitone
+C: @skid F#6>F6:8
+
+effect 88 off the road          # a low throb (again every 5-6 ticks off the road)
+C: @rumble C#3:11
+
+effect 89 collision             # a falling bonk, a tick of noise
+B: @bonk D#5>G#4:8 r:6
+N: @bonk n5:2 n12:3 r:9
+
+effect 8A crash                 # two tones falling a fifth apart, the noise sweeping down
+A: @blast G#4>D#4:32
+B: @blast C#4>G#3:32
+N: @blast n3:2 n6>n31:30
+
+effect 8C music select          # crickets in the evening, through the windscreen
+N: @cricket loop n2:26 n3:40 n2:22 n1:56
+
+effect 8D bonus                 # a tally: a tink each count, a higher one between
+B: @count G#6:2 r:2
+C: @count r:2 C#7:2

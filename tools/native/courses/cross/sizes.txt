@@ -1,0 +1,22 @@
+# sizes.txt: CROSS COUNTRY's objects' sizes by depth (tools/native/sizes.py;
+# the set's image puts them where the native's code reads them). The user's
+# design B of three: the sizes ours by this text (the layouts are
+# layouts.txt).
+#
+# KIND SIZE@DEPTH ...: from that depth on (0 the horizon, 47 the car) the
+# kind's objects take that size (the bigger the size, the smaller the
+# picture: its base plus the size).
+
+# the signs and the roadside objects: their six pictures, the farthest held
+# while the object comes 15 depths, then a size every 6 to 10 depths, the
+# nearest from 43 (the object then within 5 depths of the car)
+roadside  5@0 4@15 3@25 2@32 1@38 0@43
+
+# the traffic's cars: nine pictures, the farthest to 19, then 7, 6 and 4
+# depths, and from 36 a size every 2 depths (the cars close fast there)
+traffic   8@0 7@19 6@26 5@32 4@36 3@38 2@40 1@42 0@44
+
+# the checkpoint's gate and an arch: a size every 6 depths (the arch's
+# farthest from 0, the gate's from 12), the last two 3 apart
+gate      8@0 7@12 6@18 5@24 4@30 3@36 2@42 1@45
+arch      9@0 8@6 7@12 6@18 5@24 4@30 3@36 2@42 1@45

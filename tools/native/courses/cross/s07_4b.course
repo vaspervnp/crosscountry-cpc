@@ -1,0 +1,138 @@
+# s07_4b.course: stage 4b, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 8
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The mountain road at night: bends tightening between the cypresses.
+#
+# 16 bends (radius 46-80, 1055 deg in all), 8 hills, 100 scenery, 32 signs
+# the racing bot 80.2 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 80.6 s (difficulty 1's time with TIME_PLUS -2.6 s on it)
+stage    4b                # index 7: the night
+time     70 68 66          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  3F 2F 07          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     blue black blue black bright-white black  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D680 A000 02       # the panorama's place (horizon.py's)
+route    05                # the ranking's route code (summed)
+
+bends
+
+  # a double apex: R 46 (49 deg), then R 76 (26 deg), then R 50 (50 deg)
+   230 bend R 46
+   269 bend R 76
+   304 bend R 50
+   348 bend straight
+
+  # a double apex: L 50 (54 deg), then L 80 (25 deg), then L 57 (68 deg)
+   433 bend L 50
+   480 bend L 80
+   515 bend L 57
+   583 bend straight
+
+  # a tightening bend: R 64 (47 deg), then R 47 (128 deg)
+   682 bend R 64
+   734 bend R 47
+   839 bend straight
+
+  # an S: L 60 (75 deg), then R 47 (68 deg)
+   933 bend L 60
+  1012 bend R 47
+  1068 bend straight
+
+  # an S: L 51 (64 deg), then R 51 (76 deg)
+  1129 bend L 51
+  1186 bend R 51
+  1254 bend straight
+
+  # a bend: L 48 (105 deg)
+  1323 bend L 48
+  1411 bend straight
+
+  # an S: L 54 (66 deg), then R 57 (58 deg)
+  1523 bend L 54
+  1585 bend R 57
+  1643 bend straight
+
+  # a bend: L 48 (94 deg)
+  1704 bend L 48
+  1783 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+   108 hill dip3 rate 4
+   310 hill crest3 rate 4
+   523 hill crest2 rate 4
+   738 hill rise3-up rate 4
+   924 hill rise3-down rate 4
+  1019 hill crest3 rate 4
+  1225 hill dip2 rate 3
+  1416 hill rise3-up rate 4
+  1578 hill rise3-down rate 4
+  1661 hill crest2 rate 4
+  1880 set 17                 # the fork's sign
+
+objects
+    15 L cypress
+    38 R cypress
+    63 L cypress
+    89 R cypress
+   120 L cypress
+   148 R cypress
+  # signs: a right bend's, before the right at 230
+   160-210 every 10: L sign 1
+   214 228 242 257 269 283 297: L cypress
+   304-346 every 14: L cypress
+  # signs: a left bend's, before the left at 433
+   363-413 every 10: R sign 0
+   417 431 445 460 474 480 494 508: R cypress
+   515-557 every 14: R cypress
+   572 R cypress
+   595 R cypress
+   621 L cypress
+  # signs: a right bend's, before the right at 682
+   632 L sign 1
+   642 L sign 1
+   643 R cypress
+   652 L sign 1
+   662 L sign 1
+   666 680 694 709 723: L cypress
+   734-776 every 14: L cypress
+   791-833 every 14: L cypress
+   852 R cypress
+  # signs: an S's (on the right), before the left at 933
+   883 R sign 2
+   883 L cypress
+   893 903 913: R sign 2
+   917 931 945: R cypress
+   960-1002 every 14: R cypress
+  1012-1054 every 14: L cypress
+  # signs: an S's (on the right), before the left at 1129
+  1079-1109 every 10: R sign 2
+  1113 1127 1141 1156 1170 1184: R cypress
+  1186-1228 every 14: L cypress
+  1243 L cypress
+  # signs: a left bend's, before the left at 1323
+  1293 R sign 0
+  1303 R sign 0
+  1307 1321 1335: R cypress
+  1350-1406 every 14: R cypress
+  1434 L cypress
+  1463 R cypress
+  # signs: an S's (on the right), before the left at 1523
+  1473-1503 every 10: R sign 2
+  1507 1521 1535 1550 1564 1578: R cypress
+  1585-1627 every 14: L cypress
+  1642 L cypress
+  # signs: a left bend's, before the left at 1704
+  1674 R sign 0
+  1684 R sign 0
+  1688 1702 1716: R cypress
+  1731-1773 every 14: R cypress
+  1815 L cypress
+  1842 R cypress
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

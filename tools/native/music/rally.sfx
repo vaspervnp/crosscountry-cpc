@@ -1,0 +1,60 @@
+# Cross Country's sound effects, set B: "Rally" (tools/native/music/COMPOSING.md).
+# The car and the stage as they sound: the start clock's beeps over the
+# engine revving with the lights, tyres screeching, gravel under the
+# wheels, the bodywork crunching, a marshal's two-tone horn at a checkpoint,
+# the engine idling while the radio is chosen. Jittery vibratos and lumpy
+# envelopes for the mechanics, the noise for what breaks.
+title Rally
+
+envelope firing 0 3 1 4 2 5 loop                        # the engine: uneven strokes
+envelope horn   2 0 0 0 0 0 0 0 1 hold
+envelope screech 2 1 0 0 0 0 1 3 6 stop
+envelope rough  0 6 3 hold                              # a gravel stone a note
+envelope tumble 0 1 2 1 3 2 4 3 5 4 6 5 7 6 8 7 9 9 10 11 12 13 14 15 stop   # crunching, fading
+envelope idle   0 5 2 6 1 4 3 7 loop                   # a lumpy idle, 30 strokes a second
+envelope odo    0 3 9 stop
+vibrato  shake  0 4 1 6 2 7 3 5 loop                    # the engine's shudder
+vibrato  scream 0 3 1 5 0 6 2 4 loop                    # rubber on tarmac
+vibrato  buzz   0 1 loop
+
+instrument beeper vol=2                 # (an electronic beep: no envelope)
+instrument engine env=firing vib=shake vol=3
+instrument hooter env=horn vib=buzz vol=1
+instrument tyre   env=screech vib=scream vol=2
+instrument gravel env=rough vib=shake vol=2
+instrument thud   env=tumble vol=0
+instrument metal  env=tumble vib=scream vol=1
+instrument wreck  env=tumble vol=0
+instrument motor  env=idle vol=3
+instrument meter  env=odo vol=5
+
+effect 86 countdown             # 60 ticks a second: the clock beeps with each light, the engine revs
+A: @beeper [ C6:15 r:45 ]3 C7:56 v6 C7:4
+B: @engine [ A#2>D3:6 D3>A#2:54 ]3 A#2>D3:20 D3>F#3:40     # (A#2: A2 shaken goes past 1023)
+                                # (C: left out, quiet)
+
+effect 85 checkpoint            # the marshal's horn: honk honk, honk honk-honk
+B: @hooter F#4:9 r:5 F#4:9 r:16 F#4:9 r:5 F#4:30 r:37
+C: =B^4 v2                      # A#4: the horn's two tones a major third apart
+
+effect 87 squeal                # rubber screeching, its pitch sagging
+C: @tyre E6>D#6:8
+
+effect 88 off the road          # gravel: a stone a note, the body shaking
+C: @gravel A#2:2 D3 B2 C#3 A#2 C3:1
+
+effect 89 collision             # a thud, the panel crunching
+B: @thud C3>A2:14
+N: @thud n2:1 n4:1 n14>n28:12
+
+effect 8A crash                 # metal scraping, the body thumping, glass and gravel
+A: @metal A6>F6:12 G6>D6:20
+B: @thud C3>A2:11 B2>A2:21
+N: @wreck n3:2 n10:4 n18>n31:26
+
+effect 8C music select          # the engine idling, hunting a little
+N: @motor loop n31:90 n29:30 n31:60 n28:20
+
+effect 8D bonus                 # the trip meter's wheels clicking round
+B: @meter D5:2 r:2
+C: @meter r:2 A4:2

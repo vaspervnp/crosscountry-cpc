@@ -1,0 +1,114 @@
+# set.course: High Passes (design B: its layouts, design_b.py) with our own
+# vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+# (the user's choice of three designs: C for each part); written by
+# coursegen.py
+set cross
+
+# the stages in their order (index 0-14: 1, 2a 2b, 3a-3c, 4a-4d, the
+# goals A-E), each a file <name>.course
+stages  s00_1 s01_2a s02_2b s03_3a s04_3b s05_3c s06_4a s07_4b s08_4c s09_4d s10_A s11_B s12_C s13_D s14_E
+
+# the road (tools/native/roadc.py, COURSES.md "The road"): the 22 shapes the
+# hills name, the bends' pictures drawn on its shape 0; ours, true land (vocab.py's ROAD, roadvocab.py)
+road road.txt
+
+# the bends' pictures, generated (coursec.py, coursevocab.py): a stage's
+# "D bend L|R R" drives from D and its picture starts `lead` before it, the
+# change from the drive before (an entry, an exit, an S, a same-way change
+# between the radius classes: NAME, NAME-out, NAME~NAME, NAME>NAME); the
+# profiles the road's centre on shape 0's lines from the curvature ahead
+# (its depth table: the distance ahead of each line)
+# Eased: every change of curvature spread over 8 units (a clothoid), the
+# picture softer (56 pixels at radius 60) and spread over the road, two
+# classes and 12 profiles a change: the bends breathe in and out.
+pictures
+  classes    tight 47 52  open 60 255           # drawn at radius 47, 60
+  gain       56                                 # a whole bend of radius 60: 56 pixels off at the horizon
+  radius     0.8                                # gentler with the radius: (60 / R)^0.8
+  projection 1.25                               # between the perspective and the arcade
+  steps      12                                 # profiles a change, the finest
+  from       18 to -4                           # the change comes down 2 units a step, past the car
+  ramp       8                                  # the curvature eased in and out over 8 units (a clothoid)
+  lead       18                                 # a picture starts 18 units before its drive
+
+# the hill sequences (shape_seqs, 1-29): shape/horizon pairs, each held
+# 2 x (rate + 1) units; the shape's horizon its top row's (12 - top: none of
+# the panorama hidden; +1, +2 a row or two); "= other": its bytes, "= other
+# from K": its pairs from the K-th
+# Swells with a view: a slow climb steepening, a quick drop over the crest,
+# and the road seen again far below; dips seen whole from their brow;
+# held climbs, and E's held descent (the switchbacks down).
+hills
+   1 widen        19/4 20/4 21/4
+   2 narrow       20/4 19/4 0/4
+   3 descent      11/7 11/7 11/7 11/7 13/6 17/4 0/4
+   4 descent-in   11/7 11/7 11/7 11/7                      # E's switchbacks down
+   5 descent-out  = descent from 5
+   6 dip1         14/5 17/4 4/3 4/3 0/4
+   7 dip1-in      14/5 17/4
+   8 dip1-out     = dip1 from 3
+   9 crest1       2/2 2/2 9/3 9/3 10/7 12/6 0/4
+  10 crest1-in    2/2 2/2 9/3 9/3 10/7
+  11 crest1-out   = crest1 from 6
+  12 rise2        2/2 8/2 8/2 8/2 8/2 6/4 0/4
+  13 rise2-up     2/2 8/2 8/2 8/2
+  14 rise2-down   = rise2 from 5
+  15 dip2         14/5 18/4 4/3 4/3 4/3 0/4
+  16 dip2-in      14/5 18/4
+  17 dip2-out     = dip2 from 3
+  18 crest2       4/3 2/2 8/2 8/2 8/2 10/7 12/6 0/4        # the long climb, the drop, the view
+  19 crest2-in    4/3 2/2 8/2 8/2 8/2 10/7
+  20 crest2-out   = crest2 from 7
+  21 rise3        1/1 7/1 7/1 7/1 3/2 6/4 0/4
+  22 rise3-up     1/1 7/1 7/1 7/1
+  23 rise3-down   = rise3 from 5
+  24 dip3         14/5 15/5 4/3 4/3 4/3 4/3 0/4            # the valley seen whole
+  25 dip3-in      14/5 15/5 4/3
+  26 dip3-out     = dip3 from 4
+  27 crest3       2/2 2/2 1/1 1/1 7/1 3/2 10/7 12/6 0/4
+  28 crest3-in    2/2 2/2 1/1 1/1 7/1 3/2 10/7
+  29 crest3-out   = crest3 from 8
+
+# the fork section (the stage table's 16th): its drives ours (a left bend, a
+# right one); the split's picture at 16, a `see` (in the split, to 63
+# where the branch is the player's side, both roads, the picture one way and
+# the other: shown early, the player chooses by it), the others each `lead`
+# before their drive (`bend` lines, as a stage's)
+fork
+    16 see L open
+    64 drive L 62
+   161 bend straight
+   266 bend R 61
+   363 bend straight
+  2025 see end
+  2048 drive end
+
+# the colours' fades at each fork (stage_fades: stage, branch), generated from the
+# two stages' inks: N steps, a step every 8 band phases, the last the next
+# stage's colours (coursevocab.py fade_steps: each colour a level a channel
+# at a time, nearest the blend; the sky off the sprites' inks)
+# A day's journey: the dawn on the coast, the morning on level 2 (but
+# 2b's dusk), the day high on level 3, the afternoon going golden on level
+# 4 (4b's night, 4c's sunset), the evening at the goals; the roads pale
+# in the morning, darker as the day goes, blue and black at night.
+fades
+  fade 1 L 8     # 1 to 2a
+  fade 1 R 8     # 1 to 2b
+  fade 2a L 8     # 2a to 3a
+  fade 2a R 8     # 2a to 3b
+  fade 2b L 8     # 2b to 3b
+  fade 2b R 8     # 2b to 3c
+  fade 3a L 8     # 3a to 4a
+  fade 3a R 8     # 3a to 4b
+  fade 3b L 8     # 3b to 4b
+  fade 3b R 8     # 3b to 4c
+  fade 3c L 8     # 3c to 4c
+  fade 3c R 8     # 3c to 4d
+  fade 4a L 8     # 4a to A
+  fade 4a R 8     # 4a to B
+  fade 4b L 8     # 4b to B
+  fade 4b R 8     # 4b to C
+  fade 4c L 8     # 4c to C
+  fade 4c R 8     # 4c to D
+  fade 4d L 8     # 4d to D
+  fade 4d R 8     # 4d to E

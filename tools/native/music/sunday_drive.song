@@ -1,0 +1,99 @@
+# SUNDAY DRIVE ($82, the race's middle preset; $8F over the title's demo
+# race): a laid-back western-swing cruise: a steel
+# guitar's sliding tune over a two-beat bass and a swing comp on 2 and 4,
+# brushes on a shuffle;
+# a bridge walking round the circle of fifths, twin fiddles' swing chorus.
+#
+# Written in F major, sounded a semitone down in E (transpose -1: the
+# tuning scan puts the vibrato'd steel best against the bass there).
+# 137 BPM, swung: a step is a triplet 8th (7 ticks at ~48 ticks a second),
+# a beat 3 steps (a swung pair of 8ths 2+1), a bar 12.
+#
+#   intro 4 bars (the turnaround) | A1 8 | A2 8 | bridge 8 (A7 D7 G7 C7,
+#   walking) | A3 8 | twin fiddles 8 | -> A1
+#
+#@ F D7 G7 C7
+#@ F F7 Bb Bbm6 F D7 G7 C7       F F7 Bb Bbm6 F D7 G7/C7 F
+#@ A7 A7 D7 D7 G7 G7 C7 C7       F F7 Bb Bbm6 F D7 G7/C7 F
+#@ F F Bb7 Bb7 F D7 G7/C7 F/C7
+title   Sunday Drive
+tempo   7
+bar     12
+transpose -1
+
+instrument steel env=pluck vib=vibrato vol=0    # the steel guitar: long notes, slides, a late vibrato
+instrument fid   env=pluck vol=0                # the chorus's fiddle: no vibrato, crisp triplets
+instrument fid2  env=pluck vol=3                # its twin a third or sixth under (C)
+instrument bass  env=stab  vol=2                # an upright's pluck
+instrument comp  env=stab  vol=5                # the rhythm guitar's swing chops: the chords' 3rds, 6ths and 7ths
+
+drum K  env=burst vol=5 noise=low               # kick, feathered
+drum S  env=crack vol=5 noise=mid               # snare brush on 2 and 4
+drum R  env=tick  vol=6 noise=high              # ride
+drum T  env=tick  vol=4 noise=high              # ride, accented
+
+# --- the steel (A) --------------------------------------------------------
+verse:  A5:2 G5:1 F5:2 D5:1 F5:2 G5:1 G5>A5:1 A5:8 G5:2 Eb5:1 C5:3 |   # (A5 slid into, held over the bar)
+verse:  D6:2 C6:1 Bb5:2 F5:1 Bb5:2 C6:1 D6:3 | C6>Db6:1 Db6:5 C6:2 Bb5:1 G5:3 |
+end2:   A5:2 G5:1 F5:2 D5:1 F5:2 G5:1 A5:2 C6:1 | D6:6 C6:2 A5:1 F#5:3 |
+end2:   G5:2 B5:1 D6:3 C6:2 Bb5:1 G5:3 | C5>F5:9 r:3 |
+
+A: @steel C5>A5:9 G5:3 | F#5:2 A5:1 C6:2 D6:1 C6:3 A5 | B5:3 A5:2 G5:1 F5:3 D5 |
+A: E5:2 G5:1 Bb5:2 G5:1 E5:2 F5:1 G5:3 |
+A: loop
+A: verse | r:2 F5:1 A5:2 C6:1 D6:2 C6:1 A5:3 | F#5:6 A5:2 C6:1 D6:3 |
+A: B5:2 A5:1 G5:2 F5:1 D5:3 B4 | C5:2 E5:1 G5:2 Bb5:1 A5:3 G5 |
+A: verse | end2 |
+A: E5>A5:6 C#5:2 E5:1 A5:3 | G5:2 A5:1 G5:2 E5:1 C#5:2 A4:1 C#5:3 |
+A: A5>D6:6 F#5:2 A5:1 D6:3 | C6:2 D6:1 C6:2 A5:1 F#5:2 D5:1 F#5:3 |
+A: B5:1 C6 B5 A5:2 G5:1 F5:2 D5:1 B4:3 | D5:3 F5:2 A5:1 B5:6 |
+A: B5>C6:1 C6:5 Bb5:2 G5:1 E5:3 | Bb5:2 A5:1 G5:2 E5:1 C5:3 E5:2 G5:1 |
+A: verse | end2 |
+A: @fid C6:1 A5 F5 C6 A5 F5 C6:2 A5:1 F5:3 | G5:2 G#5:1 A5:2 C6:1 D6:2 C6:1 A5:3 |
+A: D6:1 Bb5 F5 D6 Bb5 F5 D6:2 Bb5:1 F5:3 | Ab5:2 A5:1 Bb5:2 D6:1 F6:2 D6:1 Bb5:3 |
+A: C6:3 A5:2 F5:1 C5:2 D5:1 F5:3 | F#5:2 G5:1 A5:2 C6:1 Eb6:2 D6:1 C6:3 |
+A: B5:2 A5:1 G5:2 F5:1 E5:2 G5:1 Bb5:3 | A5:3 F5 C5:2 E5:1 G5:3 @steel |
+
+# --- the bass (B): two-beat, walking in the bridge and the chorus ---------
+bassv:  F3:6 C3 | A3 F3 | Bb2 F3 | Bb2 F3 |
+bass2:  F3:6 C3 | D3 A3 | G3 C3 |
+
+B: @bass F3:6 C3 | D3 A3 | G3 D3 | C3 E3 |
+B: loop
+B: bassv | F3 C3 | D3 A3 | G3 D3 | C3:6 D3:3 E3 |
+B: bassv | bass2 | F3:6 G3:3 Bb3 |
+B: A3 E3 C#3 E3 | A3 G3 E3 C#3 | D3 F#3 A3 C4 | D3 F#3 A3 Ab3 |
+B: G3 B2 D3 F3 | G3 F3 D3 B2 | C3 E3 G3 Bb3 | C4 Bb3 G3 E3 |
+B: bassv | bass2 | F3:6 C3:3 E3 |
+B: F3 A3 C4 A3 | F3 A3 D3 C3 | Bb2 D3 F3 D3 | Bb2:6 C3 |
+B: F3:3 A3 C4 A3 | D3 F#3 C4 A3 | G3 B2 C3 E3 | F3 A3 C3 E3 |
+
+# --- the comp (C): chops on 2 and 4; on the offbeats where the bass walks
+compv:  r:3 A4 r D5 | r A4 r Eb5 | r D5 r G4 | r Db5 r G4 |
+comp2:  r:3 A4 r D5 | r F#4 r C5 | r B4 r Bb4 |
+
+C: @comp r:3 A4 r D5 | r F#4 r C5 | r B4 r F4 | r E4 r Bb4 |
+C: loop
+C: compv | r A4 r D5 | r F#4 r C5 | r B4 r F4 | r E4 r Bb4 |
+C: compv | comp2 | r A4 r D5 |
+C: r:2 C#5:4 r:2 G4:4 | r:2 C#5:4 r:2 G4:4 | r:2 C5:4 r:2 F#4:4 | r:2 C5:4 r:2 F#4:4 |
+C: r:2 B4:4 r:2 F4:4 | r:2 B4:4 r:2 F4:4 | r:2 Bb4:4 r:2 E4:4 | r:2 Bb4:4 r:2 E4:4 |
+C: compv | comp2 | r:3 A4 r D5 |
+C: @fid2 A5:1 F5 C5 A5 F5 C5 A5:2 F5:1 C5:3 | Bb4:2 B4:1 C5:2 A5:1 Bb5:2 A5:1 F5:3 |
+C: Bb5:1 F5 D5 Bb5 F5 D5 Bb5:2 F5:1 D5:3 | F5:2 F5:1 D5:2 F5:1 Ab5:2 F5:1 D5:3 |
+C: A5:3 F5:2 A4:1 A4:2 Bb4:1 A4:3 | D5:2 E5:1 F#5:2 A5:1 C6:2 F#5:1 A5:3 |
+C: G5:2 F5:1 B4:2 D5:1 C5:2 E5:1 G5:3 | F5:3 A4:3 E4:2 C5:1 E5:3 @comp |
+
+# --- the drums (N) --------------------------------------------------------
+swk:    K:3 S:2 R:1 R:3 S:2 R:1 |
+sw:     R:3 S:2 R:1 R:3 S:2 R:1 |
+drive:  K:3 S:2 R:1 K:3 S:2 R:1 |
+fill:   K:3 S:2 S:1 S:2 S:1 S:1 S S |
+end:    T:3 S:2 R:1 K:3 r:3 |
+
+N: swk | sw | swk | fill |
+N: loop
+N: [ swk sw swk sw swk sw swk fill ]2 |
+N: [ drive ]7 | fill |
+N: swk sw swk sw swk sw swk fill |
+N: [ drive ]7 | end |

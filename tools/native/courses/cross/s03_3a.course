@@ -1,0 +1,105 @@
+# s03_3a.course: stage 3a, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 4
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The canyon: a chain of hairpins down between the mesas, crests between;
+# no scenery (the place has none): chevrons before every bend.
+#
+# 17 bends (radius 40-64, 1321 deg in all), 8 hills, 0 scenery, 32 signs
+# the racing bot 85.9 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 86.4 s (difficulty 1's time with TIME_PLUS -2.4 s on it)
+stage    3a                # index 3: the desert
+time     76 74 72          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  3F 2F 07          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     bright-blue pastel-yellow white yellow white yellow  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D6C0 9F00 01       # the panorama's place (horizon.py's)
+route    02                # the ranking's route code (summed)
+
+bends
+
+  # a chain of 3 bends: R 40 (62 deg), then L 47 (72 deg), then R 41 (70 deg)
+   167 bend R 40
+   210 bend L 47
+   269 bend R 41
+   319 bend straight
+
+  # a bend: L 40 (73 deg)
+   395 bend L 40
+   446 bend straight
+
+  # a tightening bend: R 59 (37 deg), then R 43 (135 deg)
+   516 bend R 59
+   554 bend R 43
+   655 bend straight
+
+  # a bend: L 43 (71 deg)
+   736 bend L 43
+   789 bend straight
+
+  # a bend: L 41 (105 deg)
+   861 bend L 41
+   936 bend straight
+
+  # a tightening bend: R 64 (40 deg), then R 41 (130 deg)
+   997 bend R 64
+  1042 bend R 41
+  1135 bend straight
+
+  # a chain of 4 bends: L 49 (58 deg), then R 41 (56 deg), then L 42 (82 deg), then R 44 (59 deg)
+  1212 bend L 49
+  1262 bend R 41
+  1302 bend L 42
+  1362 bend R 44
+  1407 bend straight
+
+  # a tightening bend: L 62 (50 deg), then L 42 (135 deg)
+  1463 bend L 62
+  1517 bend L 42
+  1616 bend straight
+
+  # a bend: R 47 (88 deg)
+  1696 bend R 47
+  1768 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    78 hill crest1 rate 3
+   326 hill crest2 rate 4
+   570 hill crest2 rate 3
+   805 hill crest2 rate 4
+  1011 hill crest3 rate 3
+  1193 hill crest1 rate 4
+  1457 hill crest1 rate 3
+  1712 hill crest1 rate 4
+  1880 set 17                 # the fork's sign
+
+objects
+  # signs: an S's (on the left), before the right at 167
+    97-147 every 10: L sign 3
+  # signs: a left bend's, before the left at 395
+   365 R sign 0
+   375 R sign 0
+  # signs: a right bend's, before the right at 516
+   466-496 every 10: L sign 1
+  # signs: a left bend's, before the left at 736
+   706 R sign 0
+   716 R sign 0
+  # signs: a left bend's, before the left at 861
+   831 R sign 0
+   841 R sign 0
+  # signs: a right bend's, before the right at 997
+   947-977 every 10: L sign 1
+  # signs: an S's (on the right), before the left at 1212
+  1142-1192 every 10: R sign 2
+  # signs: a left bend's, before the left at 1463
+  1413-1443 every 10: R sign 0
+  # signs: a right bend's, before the right at 1696
+  1666 L sign 1
+  1676 L sign 1
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

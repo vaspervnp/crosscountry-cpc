@@ -1,0 +1,52 @@
+# Cross Country, $84 (the ranking): "Long Shadows"
+# A slow ballad in Db major, 75 BPM (tempo 12: a step a 16th, a bar 3.2 s
+# at 60 ticks a second). Intro 2 bars, A1 4, A2 4, B 4 (the climb), A3 4
+# (IV - iv - I), coda 2 and the last chord's echo: one-shot, ~66 s.
+title   Long Shadows
+tempo   12
+bar     16
+
+instrument lead  env=pluck vib=vibrato vol=0    # the tune: plucked attack, a held voice, a singer's vibrato
+instrument last  env=fade  vib=vibrato vol=0    # its last note: dies away
+instrument bass  env=pluck vol=2                # a held round bass, under the tune
+instrument bend  env=fade  vol=1                # its last note
+instrument arp   env=fade  vol=2                # soft electric-piano broken chords
+
+# the tune's motif: the leap of a fifth, then down by step
+m1:    Db5:4 Ab5:6 Gb5:2 F5:4
+# broken chords, a bar of eighths each
+aDbM7: Ab3:2 Db4 F4 Ab4 C5 Ab4 F4 Db4
+aDb:   Ab3:2 Db4 F4 Ab4 Db5 Ab4 F4 Db4
+aBbm:  Bb3:2 Db4 F4 Ab4 Bb4 Ab4 F4 Db4
+aGbM7: Bb3:2 Db4 F4 Gb4 Bb4 Gb4 Db4 Bb3
+
+# --- the tune --------------------------------------------------------------
+A: @lead r:16 | r:12 Ab4:2 C5:2 |
+A: m1 | Eb5:2 F5:2 Db5:12 | Db5:4 Bb5:6 Ab5:2 Gb5:4 | Gb5:2 F5:2 Eb5:4 Db5:8 |
+A: m1 | Eb5:2 F5:2 Bb5:4 Db6:8 | Db6:2 C6:2 Bb5:4 Ab5:4 Gb5:4 | F5:8 r:8 |
+A: F5:2 Gb5:2 Ab5:4 F5:8 | Ab5:2 Bb5:2 C6:4 Ab5:8 | Bb5:2 C6:2 Db6:12 | Bb5:4 Gb5:4 Eb5:4 C5:4 |
+A: m1 | Eb5:2 F5:2 Bb5:4 Db6:8 | Db6:2 Bb5:2 Ab5:4 Gb5:4 Eb5:4 | Db5:12 r:4 |
+A: Db5:4 Ab5:12 | F5:4 Eb5:4 Db5:8 |
+A: @last v2 Db5:6 v5 Db5:6               # the last note echoes away (the song ends here)
+
+# --- the bass --------------------------------------------------------------
+B: @bass Db3:16 | Ab3:16 |
+B: Db3:12 F3:4 | Bb2:8 Db3 | Gb3 Db3 | Eb3 Ab3 |
+B: F3 Db3 | Gb3 Db3 | Eb3 Ab3 | Db3 C3 |
+B: Bb2 Bb3 | C3 C4 | Db3 Db4 | Eb3 Ab3 |      # the climb: octaves
+B: Db3:12 F3:4 | Bb2:8 Db3 | Gb3:16 | Db3:16 |
+B: Db3:16 | Db3:16 |
+B: @bend Db3:12
+
+# --- the broken chords -----------------------------------------------------
+C: @arp aDbM7 | Ab3:2 Db4 Gb4 Bb4 Db5 Bb4 Gb4 Eb4 |
+C: aDbM7 | aBbm | aGbM7 | Bb3:2 Eb4 Gb4 Bb4 Ab3 Db4 Eb4 Gb4 |
+C: aDbM7 | aGbM7 | Bb3:2 Eb4 Gb4 Bb4 Ab3 C4 Eb4 Gb4 | Ab3:2 Db4 F4 Ab4 C4 Eb4 Ab4 Eb4 |
+# the climb: the broken chords twice as fast
+C: Bb3:1 Db4 Ab4 Db4 F4 Ab4 Bb4 Ab4 F4 Db4 Bb3 Db4 F4 Ab4 Bb4 Ab4 |
+C: C4 Eb4 F4 Ab4 C5 Ab4 F4 Eb4 C4 Eb4 F4 Ab4 C5 Ab4 F4 Eb4 |
+C: Bb3 Db4 F4 Bb3 F4 Gb4 Bb4 Gb4 F4 Db4 Bb3 Db4 F4 Gb4 Bb4 Gb4 |
+C: Bb3 Eb4 Gb4 Bb4 Gb4 Eb4 Bb3 Eb4 Ab3 Db4 Eb4 Gb4 C4 Eb4 Gb4 Ab4 |
+C: aDbM7 | aBbm | Bb3:2 Db4 Gb4 Bb4 A3 Db4 Eb4 Gb4 | aDb |
+C: aGbM7 | Ab3:2 Db4 F4 Ab4 Db4 F4 Ab4:4 |
+C: v5 Ab4:6 v8 Ab4:6

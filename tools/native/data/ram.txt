@@ -1,0 +1,255 @@
+# The logic's RAM variables the native keeps, one a line: its address in
+# the logic's RAM ($C000-$DFFF) and its name (the name the logic's sources
+# and the tools use: course.py writes ram_vars.asm from this file, each
+# name at its native place, course.py PAGES and FLOW_PAGES; rehost.py's
+# written() and logic_iface.py read the names here). The addresses are
+# frozen (a rule, the RAM map): the values stay.
+# A variable nothing of ours names (none of src/native's code, the tools or
+# the other texts) keeps its address alone: no name, no equ.
+C000 v_sound_cmd
+C001
+C002 v_fm_on
+C003
+C004
+C006
+C007
+C00A
+C027
+C047
+C067
+C087
+C0A7
+C0C7
+C100
+C101
+C102 v_state
+C104 v_pad
+C105 v_pad_new
+C106
+C107 v_paddle
+C108 v_frame_job
+C109 v_region
+C10A
+C10B
+C10C v_random
+C10E v_screen_timer
+C110
+C111
+C112 v_paused
+C113
+C117 v_sat_y_next
+C119 v_sat_x_next
+C11B v_frame_shown
+C11C
+C11D v_level
+C122 v_stream_queue
+C123
+C124
+C125
+C126
+C128
+C12A
+C144
+C146
+C14A v_speed
+C14C v_band_phase
+C191 v_line_irq
+C192 v_shape_rows
+C193 v_shape_lines
+C194 v_shape_line_irq
+C195
+C197 v_shape_scroll
+C199 v_shape_masks
+C19B v_shape_nametable
+C19D v_shape_slope
+C19F v_shape_profile_step
+C1A1 v_shape_pitch
+C1A3 v_profile_seq
+C1A4 v_profile_next
+C1A6 v_profile_list
+C1A8 v_distance_frac
+C1A9 v_distance
+C1AA v_distance_hi
+C1AB v_profile_dist
+C1AE v_curve_push
+C1B0 v_bg_scroll_frac
+C1B1 v_bg_scroll
+C1B2 v_bg_scroll_hi
+C1B3 v_fine_scroll
+C1B4 v_shape
+C1B5 v_depth_table
+C1B7 v_masks_redo
+C1B8 v_revs_frac
+C1BA v_revs
+C1BC v_ratio
+C1BE v_ratio_index
+C1C0 v_gear
+C1C1 v_gear_set
+C1C2 v_shift_steps
+C1C3 v_pedal
+C1C5 v_brake
+C1C7 v_revs_change_frac
+C1C9 v_revs_change
+C1CB v_revs_fade
+C1CC v_squeal
+C1CD v_top_speed
+C1CF v_under_way
+C1D1 v_start_revs_steps
+C1D3 v_start_revs
+C1D5 v_start_pedal
+C1D7 v_crash
+C1D9 v_crash_wait
+C1DB v_crash_wait_steps
+C1DD v_bump_steps
+C1DF v_bump_push
+C1E0 v_bump_push_hi
+C1E1 v_bend
+C1E2 v_bend_sharpness
+C1E3 v_physics_list
+C1E5 v_car_x
+C1E6 v_car_x_hi
+C1E7 v_squeal_x
+C1E9 v_car_x_drawn
+C1EB v_off_road
+C1EC v_steer_target
+C1EE v_steer_lean
+C1F0 v_bars
+C1F2 v_bars_tick
+C1F4 v_lights
+C1F6 v_stage
+C1F8 v_fork
+C1F9 v_fork_way
+C1FA v_bend_next_way
+C1FC v_panorama_top
+C1FE v_panorama
+C200 v_panorama_rows
+C202 v_object_list
+C204 v_sign_frame
+C206 v_slot3_shown
+C207 v_slot4_shown
+C208 v_slot3_model
+C20A v_slot4_model
+C20C v_sprite_order
+C20D v_shape_list
+C20F v_shape_seq
+C210 v_shape_repeats
+C211 v_shape_repeats_left
+C212 v_shape_dist
+C214 v_shape_next
+C216 v_shape_delta
+C217 v_bend_pull
+C219 v_spawn_wait
+C21B v_road_lit
+C21D v_marks_lit
+C21F v_fade_count
+C220 v_fade_next
+C222 v_fork_steer
+C223 v_gate_size
+C225 v_route_code
+C226 v_route_passed
+C227 v_route_way
+C228 v_route_next
+C22F v_route_last_way
+C230 v_name_entry
+C232 v_name_letters
+C233 v_cursor_mark
+C235 v_cursor
+C236 v_cursor_letter
+C237 v_name_image
+C239 v_score_place
+C23A v_score_digits
+C242 v_goal
+C243 v_bonus_seconds
+C244 v_bonus_tenths
+C245 v_bonus_pause
+C246 v_horizon_row
+C247 v_arches_on
+C248 v_demo_drive
+C249 v_demo_steer
+C24A v_demo_brake
+C24C v_demo_glide
+C24E v_bonus
+C24F v_ending_car_shown
+C250 v_ending_car_on
+C251 v_objects_still
+C25A
+C262
+C263 v_fm_saved
+C264 v_code_due
+C266 v_sound_test_code
+C267 v_difficulty_code
+C300 v_slots
+C301 v_slot0_frame
+C302 v_slot0_x
+C304 v_slot0_y
+C320 v_car_object
+C321 v_car_frame
+C322 v_car_screen_x
+C332 v_car_flags
+C33B v_car_frame_wait
+C340 v_slot2
+C341 v_slot2_frame
+C360 v_slot3
+C361 v_slot3_frame
+C364 v_slot3_y
+C36A v_slot3_depth
+C380 v_slot4
+C381 v_slot4_frame
+C38A v_slot4_depth
+C3A0 v_slot5
+CA00 v_profile
+CA4F v_profile_end
+CB00 v_scroll_table
+CB7C v_scroll_at_car
+CE00 v_depth_lists
+D0F0 v_depth_lists_last
+D400 v_rank_screen
+D500
+D586 v_rank_rows
+D590
+D59A v_rank_names
+D5D0
+D654
+D6C0
+D700
+D89A
+D944 v_rank_letters
+D945 v_rank_marks
+D94C v_rank_your_score
+D962 v_rank_your_digits
+D984 v_rank_letters_lower
+DE00 v_time_redraw
+DE01 v_time
+DE02 v_second_frames
+DE03 v_lap_time
+DE05 v_last_lap_time
+DE07 v_total_time
+DE09 v_lap_tiles
+DE11 v_lap_minutes_tile
+DE1F v_lap_shown
+DE20 v_score_redraw
+DE21 v_score
+DE24 v_score_units
+DE27 v_difficulty
+DE2B v_hud_off
+DE2D v_music_choice
+DE31 v_logo_tick
+DE32 v_capture_step
+DE33 v_logo_in
+DE34 v_logo_step
+DE36 v_logo_pace
+DE38 v_capture_nametable
+DE3A v_capture_tiles
+DE3C v_logo_picture
+DE3D v_demo_stage
+DE80
+DE88
+DF00 v_hiscores
+DF04
+DF05 v_hiscores_digits
+DF0F
+DFBF
+DFC0
+DFC3
+DFCF
+DFDF

@@ -1,0 +1,119 @@
+# s02_2b.course: stage 2b, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 3
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# Farm lanes: blind crests and hedged S-bends; the posters, then the farm
+# boards (set 18 at 980).
+#
+# 15 bends (radius 50-63, 1091 deg in all), 10 hills, 88 scenery, 28 signs
+# the racing bot 77.5 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 77.8 s (difficulty 1's time with TIME_PLUS -1.8 s on it)
+stage    2b                # index 2: the farms at dusk
+time     68 66 64          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  4F 3F 0F          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     orange yellow red black bright-white black  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D680 9B00 02       # the panorama's place (horizon.py's)
+route    02                # the ranking's route code (summed)
+
+bends
+
+  # an S: R 61 (67 deg), then L 58 (73 deg)
+   177 bend R 61
+   248 bend L 58
+   322 bend straight
+
+  # a chain of 4 bends: L 63 (65 deg), then R 53 (75 deg), then L 53 (84 deg), then R 51 (84 deg)
+   415 bend L 63
+   487 bend R 53
+   556 bend L 53
+   634 bend R 51
+   709 bend straight
+
+  # an S: R 60 (63 deg), then L 51 (57 deg)
+   796 bend R 60
+   862 bend L 51
+   913 bend straight
+
+  # a chain of 3 bends: L 51 (67 deg), then R 58 (59 deg), then L 61 (79 deg)
+   983 bend L 51
+  1043 bend R 58
+  1103 bend L 61
+  1187 bend straight
+
+  # a bend: R 62 (100 deg)
+  1247 bend R 62
+  1355 bend straight
+
+  # an S: R 51 (63 deg), then L 50 (57 deg)
+  1477 bend R 51
+  1533 bend L 50
+  1583 bend straight
+
+  # a bend: L 55 (97 deg)
+  1688 bend L 55
+  1781 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    60 hill crest1 rate 4
+   267 hill crest1 rate 4
+   450 hill crest1 rate 4
+   624 hill crest3 rate 3
+   815 hill dip3 rate 3
+   980 set 18                 # 2b's farm boards
+   990 hill dip2 rate 4
+  1176 hill crest3 rate 3
+  1350 hill crest3 rate 3
+  1546 hill crest3 rate 3
+  1707 hill crest2 rate 4
+  1880 set 17                 # the fork's sign
+
+objects
+    32 R poster
+    63 L poster
+    97 R poster
+  # signs: an S's (on the left), before the right at 177
+   127-157 every 10: L sign 3
+   164 180 197 214 230 247: L poster
+   248 265 281 298 315: R poster
+  # signs: an S's (on the right), before the left at 415
+   345 R sign 2
+   346 L poster
+   355-395 every 10: R sign 2
+   402 418 435 452 468 485: R poster
+   487 504 520 537 554: L poster
+   556 573 589 606 623: R poster
+   634 651 667 684 701: L poster
+   741 R poster
+  # signs: an S's (on the left), before the right at 796
+   746-776 every 10: L sign 3
+   783 799 816 833 849: L poster
+   862 879 895: R poster
+  # signs: an S's (on the right), before the left at 983
+   913-963 every 10: R sign 2
+  1003 1020 1036: R farm
+  1043 1060 1076 1093: L farm
+  1103 1120 1136 1153 1170 1186: R farm
+  # signs: a right bend's, before the right at 1247
+  1217 L sign 1
+  1227 L sign 1
+  1234 1250 1267 1284 1300 1317 1333 1350 1385: L farm
+  1418 R farm
+  # signs: an S's (on the left), before the right at 1477
+  1427-1457 every 10: L sign 3
+  1464 1480 1497 1514 1530: L farm
+  1533 1550 1566 1583 1598: R farm
+  1622 L farm
+  # signs: a left bend's, before the left at 1688
+  1658 R sign 0
+  1668 R sign 0
+  1675 1691 1708 1725 1741 1758 1774: R farm
+  1807 L farm
+  1839 R farm
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

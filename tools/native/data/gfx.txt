@@ -1,0 +1,181 @@
+# The sprite graphics' numbers gfx.py takes (gfx_data.asm, gfx_c4.bin, gfx_c5.bin, rank_c5.bin
+# apart): the graphic sets (sets.py's table, set K: what each loads, a block by its name -> the
+# VRAM address it goes to, ...), the stages' scripts (stage_gfx's, "stage K: ..."), each
+# block's four planes' bytes ("block NAME: ...": its calls a plane, bytes / 128 + 1; its tiles
+# the largest x 4 / 32), where the texts' images go ("texts entry NAME -> VRAM [copy bytes]" or
+# "texts sign K": the tiles EXTEND PLAY!'s, E, or BONUS POINTS.'s, B, images take there,
+# texts.py's), the traffic's models' places in bank C (tc_model_places) and per part its first
+# tile/tiles (hr_model_parts), and per v_car_frame from $0A its frame's bytes past its 20 tiles
+# (img_player's table). Every picture is our art's, by place; a block's name is the art's
+# (art/manifest.json's labels, the sprite tools' tables).
+# The planes' bytes and the sets' loads are the game's rules (gfx_data's counts; tc_models'
+# places ours), frozen.
+set 0: set 0 tiles -> 0000
+set 1: set 1 tiles -> 0580
+set 2: stage 1 set -> 2000, scenery palm -> 2640
+set 3: stage 2a set -> 2000, scenery wall -> 2980, horizon tiles -> 0580
+set 4: stage 2b set -> 2000, scenery poster -> 2440, horizon tiles -> 0580
+set 5: stage 3a set -> 2000, horizon tiles -> 0580
+set 6: stage 3b set -> 2000, scenery monolith -> 2700, horizon tiles -> 0580
+set 7: stage 2a set -> 2000, scenery oak -> 2680, horizon tiles -> 0580
+set 8: stage 4a set -> 2000, scenery clumps -> 2400, scenery tuft -> 2A00, horizon tiles -> 0580
+set 9: stage 4b set -> 2000, scenery cypress -> 2640, horizon tiles -> 0580
+set 10: stage 4c set -> 2000, scenery autumn -> 2680, horizon tiles -> 0580
+set 11: stage 4d set -> 2000, scenery tower -> 2640, horizon tiles -> 0580
+set 12: stage A set -> 2000, scenery lodge -> 2680, horizon tiles -> 0580
+set 13: stage B set -> 2000, scenery wall -> 2980, horizon tiles -> 0580
+set 14: stage C set -> 2000, scenery wall -> 2980, scenery spire -> 2500, horizon tiles -> 0580
+set 15: stage D set -> 2000, scenery bush -> 2580, scenery tuft -> 2A00, horizon tiles -> 0580
+set 16: stage E set -> 2000, scenery blossom -> 2680, horizon tiles -> 0580
+set 17: signs fork -> 2740
+set 18: scenery farm -> 24C0
+set 19: set 19 tiles -> 0580
+set 20: goal sprites -> 2FC0
+set 21: endings tiles -> 0580, endings ADE backdrop -> 0DA0, ending A scene -> 1BA0
+set 22: endings tiles -> 0580, endings BC backdrop -> 0DA0, ending B scene -> 1220
+set 23: endings tiles -> 0580, endings BC backdrop -> 0DA0, ending C scene -> 1220
+set 24: endings tiles -> 0580, endings ADE backdrop -> 0DA0, ending D scene -> 1BA0
+set 25: endings tiles -> 0580, endings ADE backdrop -> 0DA0, ending E scene -> 1BA0
+set 26: people A -> 2000, people A2 -> 3140
+set 27: people B0 -> 2000, people B -> 3140
+set 28: people CDE -> 2000, people C -> 2600, ending C ground -> 0000
+set 29: people CDE -> 2000, people DE -> 2600
+set 30: people CDE -> 2000, people DE -> 2600
+stage 0: stage 1 set -> 2000, scenery palm -> 2640
+stage 1: stage 2a set -> 2000, scenery wall -> 2980, horizon tiles -> 0580
+stage 2: stage 2b set -> 2000, scenery poster -> 2440, horizon tiles -> 0580
+stage 3: stage 3a set -> 2000, horizon tiles -> 0580
+stage 4: stage 3b set -> 2000, scenery monolith -> 2700, horizon tiles -> 0580
+stage 5: stage 2a set -> 2000, scenery oak -> 2680, horizon tiles -> 0580
+stage 6: stage 4a set -> 2000, scenery clumps -> 2400, scenery tuft -> 2A00, horizon tiles -> 0580
+stage 7: stage 4b set -> 2000, scenery cypress -> 2640, horizon tiles -> 0580
+stage 8: stage 4c set -> 2000, scenery autumn -> 2680, horizon tiles -> 0580
+stage 9: stage 4d set -> 2000, scenery tower -> 2640, horizon tiles -> 0580
+stage 10: stage A set -> 2000, scenery lodge -> 2680, horizon tiles -> 0580
+stage 11: stage B set -> 2000, scenery wall -> 2980, horizon tiles -> 0580
+stage 12: stage C set -> 2000, scenery wall -> 2980, scenery spire -> 2500, horizon tiles -> 0580
+stage 13: stage D set -> 2000, scenery bush -> 2580, scenery tuft -> 2A00, horizon tiles -> 0580
+stage 14: stage E set -> 2000, scenery blossom -> 2680, horizon tiles -> 0580
+stage 15: signs fork -> 2740
+block endings ADE backdrop: 896 896 896 896
+block ending A scene: 264 264 264 264
+block set 0 tiles: 2032 2032 2032 2032
+block set 1 tiles: 928 928 928 928
+block scenery clumps: 384 384 384 384
+block scenery monolith: 400 400 400 400
+block scenery tower: 448 448 448 448
+block scenery lodge: 432 432 432 432
+block scenery poster: 576 576 576 576
+block ending D scene: 280 280 280 280
+block scenery palm: 448 448 448 448
+block scenery oak: 432 432 432 432
+block scenery cypress: 448 448 448 448
+block scenery autumn: 432 432 432 432
+block scenery blossom: 432 432 432 432
+block scenery bush: 288 288 288 288
+block scenery tuft: 208 208 208 208
+block scenery wall: 240 240 240 240
+block scenery spire: 288 288 288 288
+block scenery farm: 544 544 544 544
+block signs fork: 384 384 384 384
+block start set: 328 328 328 328
+block people A: 800 800 800 800
+block people C: 576 576 576 576
+block music select sprites: 872 872 872 872
+block goal sprites: 352 352 352 352
+block stage 1 set: 392 392 392 392
+block stage 2a set: 416 416 416 416
+block stage E set: 176 176 176 176
+block stage 3b set: 432 432 432 432
+block stage 2b set: 176 176 176 176
+block stage 4d set: 192 192 192 192
+block stage 4a set: 104 104 104 104
+block stage 3a set: 368 368 368 368
+block stage 4b set: 168 168 168 168
+block stage 4c set: 400 400 400 400
+block stage A set: 392 392 392 392
+block stage B set: 240 240 240 240
+block stage C set: 184 184 184 184
+block stage D set: 288 288 288 288
+block people CDE: 384 384 384 384
+block endings tiles: 520 520 520 520
+block people B0: 832 832 832 832
+block people DE: 656 656 656 656
+block ranking sprites: 1232 1232 1232 1232
+block horizon tiles: 1616 1616 1616 1616
+block set 19 tiles: 1016 1016 1016 1016
+block people B: 48 48 48 48
+block endings BC backdrop: 288 288 288 288
+block ending B scene: 824 824 824 824
+block ending C scene: 744 744 744 744
+block ending C ground: 248 248 248 248
+block ending E scene: 264 264 264 264
+block map sprites: 1424 1424 1424 1424
+block people A2: 160 160 160 160
+texts entry stage 1 set -> 2000: -
+texts entry scenery palm -> 2640: -
+texts entry stage 2a set -> 2000: -
+texts entry scenery wall -> 2980: -
+texts entry stage 2b set -> 2000: -
+texts entry scenery poster -> 2440: -
+texts entry stage 3a set -> 2000: -
+texts entry stage 3b set -> 2000: -
+texts entry scenery monolith -> 2700: -
+texts entry scenery oak -> 2680: -
+texts entry stage 4a set -> 2000: -
+texts entry scenery clumps -> 2400: -
+texts entry scenery tuft -> 2A00: -
+texts entry stage 4b set -> 2000: -
+texts entry scenery cypress -> 2640: -
+texts entry stage 4c set -> 2000: -
+texts entry scenery autumn -> 2680: -
+texts entry stage 4d set -> 2000: -
+texts entry scenery tower -> 2640: -
+texts entry stage A set -> 2000: -
+texts entry scenery lodge -> 2680: -
+texts entry stage B set -> 2000: -
+texts entry stage C set -> 2000: -
+texts entry scenery spire -> 2500: -
+texts entry stage D set -> 2000: -
+texts entry scenery bush -> 2580: -
+texts entry stage E set -> 2000: -
+texts entry scenery blossom -> 2680: -
+texts entry signs fork -> 2740: -
+texts entry scenery farm -> 24C0: -
+texts entry goal sprites -> 2FC0: B199 B19A B19B B19C B19D B19E B19F B1A0 B1A1 B1A2 B1A3 B1A4 B1A5 B1A6 B1A7 B1A8 B1A9
+texts entry people A -> 2000: -
+texts entry people A2 -> 3140: -
+texts entry people B0 -> 2000: -
+texts entry people B -> 3140: -
+texts entry people CDE -> 2000: -
+texts entry people C -> 2600: -
+texts entry people DE -> 2600: -
+texts entry music select sprites -> 2000: -
+texts entry car frames -> 2D40 copy 640: -
+texts entry start set -> 2FC0: -
+texts entry map sprites -> 2000: -
+texts entry ranking sprites -> 2000: -
+texts sign 0: -
+texts sign 1: -
+texts sign 2: -
+texts sign 3: -
+texts sign 4: E196 E197 E198 E199 E19A E19B E19C E19D E19E E19F E1A0 E1A1 E1A2 E1A3 E1A4 E1A5 E1A6 E1A7 E1A8 E1A9
+texts sign 5: -
+traffic cars 8000 8780 8F00 9680
+traffic parts 0/12 12/12 24/12 36/6 42/6 48/4 52/4 56/2 58/2
+car 384 384 384 384 384 384 384 384 768 768 768 0 640 704 576 0
+
+# The flow's unpacks (gfx.py flow_unpacks: its code's `ld hl,K`
+# before a vdp_planar or vdp_copy, gfx_data.asm's gfx_unpacks the entry): per K the block the
+# flow unpacks, in its code's order (the music select's, the race's start, the map's, the high
+# scores', the endings').
+unpack 1: music select sprites
+unpack 2: car frames
+unpack 3: stage 1 set
+unpack 4: scenery palm
+unpack 5: start set
+unpack 6: map sprites
+unpack 7: ranking sprites
+unpack 8: people A
+unpack 9: people A2
+unpack 10: people B

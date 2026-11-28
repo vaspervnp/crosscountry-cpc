@@ -1,0 +1,31 @@
+# cross/'s physics (the user's design C of three, "power over grip";
+# tools/native/physics.py reads it, rehost.py the native's numbers from it)
+#
+# A stronger car that grips a little less: it pulls harder everywhere, tops
+# out higher and brakes harder, and the bends push it out a little harder
+# and ease in and out more slowly. It is braked into the bends and driven out
+# of them; the times balance (the racing bot's 288 games).
+#
+# The torque: 24 at idle, up as the revs' square to 52 at revs 176, held to
+# 208, then straight down to 0 at 256.
+torque  idle 24  peak 52  rise 176  hold 208  end 256
+
+# The gears' tops 200 and 300, each where revs 252
+# give it at the gear's last place, places 0-16 from 9600 (#2580) to the low
+# gear's (2410, #096A), 16-31 on to the high gear's (1606, #0646).
+gears   low 200  high 300  revs 252  first 9600
+
+# The start's place (52 less the torque at the revs) / 4: the torque's peak,
+# 52, at most it.
+start   52
+
+# The brakes 1.3 times as hard from 260 to 170 (10 steps): the speed's step
+# braking 12, the revs' fall #66000 = 417792.
+brakes  step 12  fall 417792
+
+# The bend's push 2.3% stronger (its divisor $D7 = 215: the design's $D6 a
+# notch weaker, the racing bot's 288 games at $D6 196 goals, out of the
+# noise), so each bend is held about 2% slower, and the push felt eased 3 a
+# step: it builds and fades over more steps, the car sliding out
+# a little longer.
+grip    divisor 215  ease 3

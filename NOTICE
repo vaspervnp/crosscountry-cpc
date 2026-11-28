@@ -1,0 +1,87 @@
+CROSS COUNTRY
+Copyright (c) 2026 Vassilis Perantzakis
+
+The code is under the MIT licence (LICENSE); the art, the music and the
+course set are under CC BY 4.0 (LICENSE-ASSETS). This file lists the
+third-party parts and their licences.
+
+-------------------------------------------------------------------------------
+1. ZX0 decoder (in the disc image)
+
+The game's loader, core and screens include the ZX0 decoder dzx0_standard.asm
+("Standard" version), by Einar Saukas & Urusergi, from ZX0
+(https://github.com/einar-saukas/ZX0), as distributed in rasm's decrunch/
+directory. It is assembled into build/crosscountry.dsk. Its licence, as in
+ZX0's LICENSE file, fetched from
+https://raw.githubusercontent.com/einar-saukas/ZX0/main/LICENSE :
+
+BSD 3-Clause License
+
+Copyright (c) 2021, Einar Saukas
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its
+   contributors may be used to endorse or promote products derived from
+   this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-------------------------------------------------------------------------------
+2. chips (the tests' emulator)
+
+The tests run the game on a headless CPC emulator (tools/cpcemu, ours,
+under the MIT licence) built on chips by Andre Weissflog
+(https://github.com/floooh/chips), which is not in this tree: the build
+compiles chips' headers from a checkout of it.
+tools/cpcemu/chips_fdc_timing.patch is a patch to chips' upd765.h and
+systems/cpc.h (the floppy controller's timing). It holds parts of chips' source,
+altered, and is marked as such by being a patch. Chips' licence, as in
+its LICENSE file:
+
+zlib/libpng license
+
+Copyright (c) 2018 Andre Weissflog
+This software is provided 'as-is', without any express or implied warranty.
+In no event will the authors be held liable for any damages arising from the
+use of this software.
+Permission is granted to anyone to use this software for any purpose,
+including commercial applications, and to alter it and redistribute it
+freely, subject to the following restrictions:
+    1. The origin of this software must not be misrepresented; you must not
+    claim that you wrote the original software. If you use this software in a
+    product, an acknowledgment in the product documentation would be
+    appreciated but is not required.
+    2. Altered source versions must be plainly marked as such, and must not
+    be misrepresented as being the original software.
+    3. This notice may not be removed or altered from any source
+    distribution. 
+
+-------------------------------------------------------------------------------
+3. Tools that do not ship
+
+rasm (Edouard Berge, MIT licence) assembles the game, and iDSK writes the
+disc image. Neither ships, and no part of either is in the disc image or
+in this tree: the only file the build takes from rasm's distribution is
+the ZX0 decoder above, under ZX0's own licence.
+
+The CPC 6128's firmware ROMs, which the tests' emulator loads, are
+Amstrad's. They are not included and are not covered by any licence here.

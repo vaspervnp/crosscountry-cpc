@@ -1,0 +1,30 @@
+# The endings (endings.py's screen_end0-4.bin), per ending (its stage, the
+# route's 4 R's): "steps", the timers (+ 1, $C10E counting down) at which
+# the ending changes its car's cells (B's roadster taken apart, C's
+# crowd: ours at those times, endings.py OURS); "gear", the high bytes of
+# the gear's two name-table words as state $13 starts (ending.asm's
+# end_gear_hi); "inks", the pack's 16 inks (firmware colours 0-26, pens 0-
+# 15: the picture's, then the most used; the 16th black where the
+# statistic stopped at 15, as the pack has them).
+# The endings' timings and the inks (fixed: by hand if the art changes),
+# frozen from runs of the five endings and a statistic of their colours.
+ending 0 LLLL
+  steps -
+  gear 19 19
+  inks 0 16 26 15 6 20 9 13 25 5 4 7 3 24 18 0
+ending 1 RLLL
+  steps 3375 3374 3358 3342 241
+  gear 19 19
+  inks 9 0 13 15 3 16 25 5 6 7 26 4 24 20 18 0
+ending 2 RRLL
+  steps 225
+  gear 19 19
+  inks 0 16 26 13 15 25 6 9 20 5 24 7 3 4 18 0
+ending 3 RRRL
+  steps -
+  gear 19 19
+  inks 0 16 26 9 15 13 20 25 6 3 4 5 7 24 18 0
+ending 4 RRRR
+  steps -
+  gear 19 19
+  inks 0 16 9 26 4 13 25 20 6 15 7 5 3 24 18 0

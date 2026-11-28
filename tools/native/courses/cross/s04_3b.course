@@ -1,0 +1,128 @@
+# s04_3b.course: stage 3b, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 5
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The high pass: switchbacks up (held climbing), the col over a crest, then
+# switchbacks down; standing stones at the bends.
+#
+# 16 bends (radius 40-67, 1293 deg in all), 3 hills, 99 scenery, 32 signs
+# the racing bot 83.2 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 83.8 s (difficulty 1's time with TIME_PLUS -2.8 s on it)
+stage    3b                # index 4: the snowy highlands
+time     73 71 69          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  3F 2F 07          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     sky-blue green white blue bright-white blue  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D540 9400 07       # the panorama's place (horizon.py's)
+route    03                # the ranking's route code (summed)
+
+bends
+
+  # a bend: L 50 (91 deg)
+   174 bend L 50
+   253 bend straight
+
+  # a tightening bend: R 59 (41 deg), then R 40 (132 deg)
+   334 bend R 59
+   376 bend R 40
+   468 bend straight
+
+  # a tightening bend: L 63 (42 deg), then L 45 (127 deg)
+   537 bend L 63
+   583 bend L 45
+   683 bend straight
+
+  # a tightening bend: R 60 (40 deg), then R 44 (126 deg)
+   756 bend R 60
+   798 bend R 44
+   895 bend straight
+
+  # an S: L 48 (75 deg), then R 45 (61 deg)
+   970 bend L 48
+  1033 bend R 45
+  1081 bend straight
+
+  # a tightening bend: L 67 (38 deg), then L 43 (121 deg)
+  1157 bend L 67
+  1201 bend L 43
+  1292 bend straight
+
+  # a tightening bend: R 63 (47 deg), then R 44 (126 deg)
+  1349 bend R 63
+  1401 bend R 44
+  1498 bend straight
+
+  # a tightening bend: L 61 (42 deg), then L 44 (117 deg)
+  1553 bend L 61
+  1598 bend L 44
+  1688 bend straight
+
+  # a bend: R 48 (66 deg)
+  1754 bend R 48
+  1809 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    60 hill rise3-up rate 4   # switchbacks up to the col
+   499 hill rise3-down rate 4
+   564 hill crest2 rate 4     # the col
+  1506 hill dip3 rate 4
+  1880 set 17                 # the fork's sign
+
+objects
+    12 L monolith
+    27 R monolith
+    45 L monolith
+    60 R monolith
+    80 L monolith
+    95 R monolith
+   112 L monolith
+   132 R monolith
+  # signs: a left bend's, before the left at 174
+   144 R sign 0
+   154 R sign 0
+   160 R monolith
+   176 R monolith
+   191-239 every 16: R monolith
+   268 R monolith
+  # signs: a right bend's, before the right at 334
+   284-314 every 10: L sign 1
+   320 336 351 367 376 392 408 423 439 455: L monolith
+  # signs: a left bend's, before the left at 537
+   487 R sign 0
+   489 L monolith
+   497 507 517: R sign 0
+   523 539 554 570 583 599 615: R monolith
+   630-678 every 16: R monolith
+  # signs: a right bend's, before the right at 756
+   706 L sign 1
+   706 R monolith
+   716 726 736: L sign 1
+   742 758 773 789 798 814 830: L monolith
+   845-893 every 16: L monolith
+   914 R monolith
+  # signs: an S's (on the right), before the left at 970
+   920-950 every 10: R sign 2
+   956 972 987 1003 1019: R monolith
+  1033 1049 1065 1080 1101: L monolith
+  # signs: a left bend's, before the left at 1157
+  1107-1137 every 10: R sign 0
+  1143 1159 1174 1190 1201 1217 1233 1248 1264 1280: R monolith
+  # signs: a right bend's, before the right at 1349
+  1299-1329 every 10: L sign 1
+  1335 1351 1366 1382 1398 1417 1433: L monolith
+  1448-1496 every 16: L monolith
+  # signs: a left bend's, before the left at 1553
+  1503-1533 every 10: R sign 0
+  1539 1555 1570 1586 1598 1614 1630 1645 1661 1677 1709: R monolith
+  # signs: a right bend's, before the right at 1754
+  1724 L sign 1
+  1734 L sign 1
+  1740 1756 1771 1787 1803 1832: L monolith
+  1848 R monolith
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

@@ -1,0 +1,222 @@
+# s12_C.course: stage C, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 13
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# Goal C: the dikes: flat, zig-zag 90-degree bends along the canals,
+# arches on two straights; windmills.
+#
+# 16 bends (radius 45-45, 1019 deg in all), 0 hills, 75 scenery, 32 signs, 40 arch records
+# the racing bot 71.3 s to the goal line (course_bot.py, difficulty 1: the
+# mean of its runs) on the ROM before these times; the times from it; on the
+# ROM with them 71.0 s (difficulty 1's time with TIME_PLUS -2.0 s on it)
+stage    C                 # index 12: the windmills over the tulips (goal C)
+time     61 59 57          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  2F 1F 03          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     magenta lime pastel-magenta purple bright-white purple  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D680 B300 02       # the panorama's place (horizon.py's)
+route    0C                # the ranking's route code (summed)
+
+bends
+
+  # a bend: L 45 (64 deg)
+   154 bend L 45
+   204 bend straight
+
+  # a bend: R 45 (64 deg)
+   237 bend R 45
+   287 bend straight
+
+  # a bend: L 45 (64 deg)
+   527 bend L 45
+   577 bend straight
+
+  # a bend: R 45 (64 deg)
+   612 bend R 45
+   662 bend straight
+
+  # a bend: L 45 (64 deg)
+   693 bend L 45
+   743 bend straight
+
+  # a bend: R 45 (64 deg)
+   777 bend R 45
+   827 bend straight
+
+  # a bend: L 45 (64 deg)
+   861 bend L 45
+   911 bend straight
+
+  # a bend: R 45 (64 deg)
+   944 bend R 45
+   994 bend straight
+
+  # a bend: L 45 (64 deg)
+  1027 bend L 45
+  1077 bend straight
+
+  # a bend: R 45 (64 deg)
+  1111 bend R 45
+  1161 bend straight
+
+  # a bend: L 45 (64 deg)
+  1377 bend L 45
+  1427 bend straight
+
+  # a bend: R 45 (64 deg)
+  1461 bend R 45
+  1511 bend straight
+
+  # a bend: L 45 (64 deg)
+  1544 bend L 45
+  1594 bend straight
+
+  # a bend: R 45 (64 deg)
+  1627 bend R 45
+  1677 bend straight
+
+  # a bend: L 45 (64 deg)
+  1708 bend L 45
+  1758 bend straight
+
+  # a bend: R 45 (64 deg)
+  1790 bend R 45
+  1840 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+   290 set 19                 # the arches' tiles
+
+objects
+     9 L spire
+    26 R spire
+    45 L wall
+    64 R wall
+    83 L spire
+   104 R spire
+  # signs: a left bend's, before the left at 154
+   124 R sign 0
+   134 R sign 0
+   140 R spire
+   156 R wall
+   172 R wall
+   189 R spire
+  # signs: a right bend's, before the right at 237
+   207 L sign 1
+   217 L sign 1
+   223 L wall
+   239 L wall
+   255 272 312: L spire
+  # an arch zone opens
+   330 arches
+   360-445 every 5: arch
+  # the arch zone closes
+   460 arches
+  # signs: a left bend's, before the left at 527
+   497 R sign 0
+   507 R sign 0
+   513 R wall
+   529 R spire
+   545 R spire
+   562 R wall
+  # signs: a right bend's, before the right at 612
+   582 L sign 1
+   592 L sign 1
+   598 L spire
+   614 L spire
+   630 L wall
+   647 L wall
+  # signs: a left bend's, before the left at 693
+   663 R sign 0
+   673 R sign 0
+   679 R spire
+   695 R wall
+   711 R wall
+   728 R spire
+  # signs: a right bend's, before the right at 777
+   747 L sign 1
+   757 L sign 1
+   763 L wall
+   779 L wall
+   795 L spire
+   812 L spire
+  # signs: a left bend's, before the left at 861
+   831 R sign 0
+   841 R sign 0
+   847 R wall
+   863 R spire
+   879 R spire
+   896 R wall
+  # signs: a right bend's, before the right at 944
+   914 L sign 1
+   924 L sign 1
+   930 L spire
+   946 L spire
+   962 L wall
+   979 L wall
+  # signs: a left bend's, before the left at 1027
+   997 R sign 0
+  1007 R sign 0
+  1013 R spire
+  1029 R wall
+  1045 R wall
+  1062 R spire
+  # signs: a right bend's, before the right at 1111
+  1081 L sign 1
+  1091 L sign 1
+  1097 L wall
+  1113 L wall
+  1129 L spire
+  1146 L spire
+  # an arch zone opens
+  1180 arches
+  1210-1295 every 5: arch
+  # the arch zone closes
+  1310 arches
+  # signs: a left bend's, before the left at 1377
+  1347 R sign 0
+  1357 R sign 0
+  1363 R wall
+  1379 R spire
+  1395 R spire
+  1412 R wall
+  # signs: a right bend's, before the right at 1461
+  1431 L sign 1
+  1441 L sign 1
+  1447 L spire
+  1463 L spire
+  1479 L wall
+  1496 L wall
+  # signs: a left bend's, before the left at 1544
+  1514 R sign 0
+  1524 R sign 0
+  1530 R spire
+  1546 R wall
+  1562 R wall
+  1579 R spire
+  # signs: a right bend's, before the right at 1627
+  1597 L sign 1
+  1607 L sign 1
+  1613 L wall
+  1629 L wall
+  1645 L spire
+  1662 L spire
+  # signs: a left bend's, before the left at 1708
+  1678 R sign 0
+  1688 R sign 0
+  1694 R wall
+  1710 R spire
+  1726 R spire
+  1743 R wall
+  # signs: a right bend's, before the right at 1790
+  1760 L sign 1
+  1770 L sign 1
+  1776 L spire
+  1792 L spire
+  1808 1825 1862: L wall
+  1883 R wall
+  1899 L spire
+  1919 R spire

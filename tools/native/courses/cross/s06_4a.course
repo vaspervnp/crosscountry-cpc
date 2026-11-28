@@ -1,0 +1,191 @@
+# s06_4a.course: stage 4a, High Passes (design B),
+# written by tools/native/courses/design_b.py (coursegen.py): seed 7
+# with our own vocabulary (tools/native/courses/vocab.py): the bends smooth, the hills swells with a view, the colours a day's journey
+#
+# The badlands: crests and dips along the buttes' feet, fast S-bends.
+#
+# 15 bends (radius 52-70, 1079 deg in all), 12 hills, 90 scenery, 30 signs
+# the racing bot 78.5 s with its fork section (course_bot.py, difficulty 1:
+# the mean of its runs) on the ROM before these times; the times from it; on
+# the ROM with them 77.7 s (difficulty 1's time with TIME_PLUS -0.7 s on it)
+stage    4a                # index 6: the prairie
+time     69 67 65          # seconds given, difficulty 0, 1, 2 (make adds TIME_PLUS)
+traffic  3F 2F 07          # loops between the traffic's tries, difficulty 0, 1, 2
+inks     bright-yellow yellow white red white red  # the CPC's: sky, ground, road lit, dark, marks lit, dark
+horizon  D6C0 9E00 01       # the panorama's place (horizon.py's)
+route    04                # the ranking's route code (summed)
+
+bends
+
+  # an S: L 67 (66 deg), then R 64 (67 deg)
+   180 bend L 67
+   257 bend R 64
+   332 bend straight
+
+  # an S: L 54 (74 deg), then R 60 (57 deg)
+   410 bend L 54
+   480 bend R 60
+   540 bend straight
+
+  # an S: L 56 (64 deg), then R 63 (57 deg)
+   594 bend L 56
+   657 bend R 63
+   720 bend straight
+
+  # an S: R 54 (84 deg), then L 53 (70 deg)
+   799 bend R 54
+   878 bend L 53
+   943 bend straight
+
+  # an S: L 63 (61 deg), then R 56 (67 deg)
+  1037 bend L 63
+  1104 bend R 56
+  1169 bend straight
+
+  # a bend: R 53 (105 deg)
+  1229 bend R 53
+  1326 bend straight
+
+  # a chain of 3 bends: L 65 (73 deg), then R 58 (76 deg), then L 70 (58 deg)
+  1390 bend L 65
+  1473 bend R 58
+  1550 bend L 70
+  1621 bend straight
+
+  # a bend: L 52 (99 deg)
+  1714 bend L 52
+  1804 bend straight
+
+  # the lists' ends (never reached: the fork comes at 1948)
+  2029 see end
+  2048 drive end
+
+shapes
+     0 set 0                  # the road's tiles
+    65 hill dip1 rate 3
+   230 hill dip1 rate 3
+   372 hill dip2 rate 3
+   527 hill dip3 rate 3
+   685 hill crest1 rate 3
+   837 hill dip1 rate 3
+   984 hill dip2 rate 3
+  1122 hill dip2 rate 3
+  1283 hill crest2 rate 3
+  1435 hill dip3 rate 3
+  1567 hill dip2 rate 3
+  1720 hill crest3 rate 3
+  1880 set 17                 # the fork's sign
+
+objects
+    32 R clumps
+    56 L clumps
+    81 R tuft
+   109 L tuft
+  # signs: an S's (on the right), before the left at 180
+   130-160 every 10: R sign 2
+   168 R clumps
+   185 R tuft
+   203 R tuft
+   221 R clumps
+   238 R clumps
+   256 R tuft
+   257 L tuft
+   275 L clumps
+   292 L clumps
+   310 L tuft
+   328 L tuft
+  # signs: an S's (on the right), before the left at 410
+   360-390 every 10: R sign 2
+   398 R clumps
+   415 R tuft
+   433 R tuft
+   451 R clumps
+   468 R clumps
+   480 L tuft
+   498 L tuft
+   515 L clumps
+   533 L clumps
+  # signs: an S's (on the right), before the left at 594
+   544 R sign 2
+   552 L tuft
+   554 564 574: R sign 2
+   582 R tuft
+   599 R clumps
+   617 R clumps
+   635 R tuft
+   652 R tuft
+   657 L clumps
+   675 L clumps
+   692 L tuft
+   710 L tuft
+   737 R tuft
+  # signs: an S's (on the left), before the right at 799
+   749-779 every 10: L sign 3
+   787 L clumps
+   804 L tuft
+   822 L tuft
+   840 L clumps
+   857 L clumps
+   875 L tuft
+   878 R tuft
+   896 R clumps
+   913 R clumps
+   931 R tuft
+   975 L tuft
+  # signs: an S's (on the right), before the left at 1037
+   987-1017 every 10: R sign 2
+  1025 R clumps
+  1042 R clumps
+  1060 R tuft
+  1078 R tuft
+  1095 R clumps
+  1104 L clumps
+  1122 L tuft
+  1139 L tuft
+  1157 L clumps
+  1181 L tuft
+  # signs: a right bend's, before the right at 1229
+  1199 L sign 1
+  1209 L sign 1
+  1217 L tuft
+  1234 L tuft
+  1252 L clumps
+  1270 L clumps
+  1287 L tuft
+  1305 L tuft
+  # signs: an S's (on the right), before the left at 1390
+  1320 R sign 2
+  1323 L clumps
+  1330 R sign 2
+  1340 R sign 2
+  1340 L clumps
+  1350 1360 1370: R sign 2
+  1378 R tuft
+  1395 R tuft
+  1413 R clumps
+  1431 R clumps
+  1448 R tuft
+  1466 R tuft
+  1473 L clumps
+  1491 L clumps
+  1508 L tuft
+  1526 L tuft
+  1544 L clumps
+  1550 R clumps
+  1568 R tuft
+  1585 R tuft
+  1603 1621 1632: R clumps
+  1660 L clumps
+  # signs: a left bend's, before the left at 1714
+  1684 R sign 0
+  1694 R sign 0
+  1702 R tuft
+  1719 R clumps
+  1737 R clumps
+  1755 R tuft
+  1772 R tuft
+  1790 R clumps
+  1815 L tuft
+  1840 R clumps
+  # the fork's sign (set 17's, from 1880)
+  1920 R fork

@@ -30,3 +30,60 @@ MOD_CELL        equ #C006               ; the module's (screen.asm's start), for
 MOD_LINE_AT     equ #C009               ; an ending's code: cell, line_at,
 MOD_RAM_CFG     equ #C00C               ; -> ram_cfg, -> v_sat
 MOD_SAT       equ #C00E
+MOD_DRAW        equ #C010               ; screen.asm's esp_draw, esp_x5,
+MOD_X5          equ #C013               ; esp_x48, esp_rec
+MOD_X48         equ #C016
+MOD_REC         equ #C019
+MOD_DOWN        equ #C01C               ; (and esp_down)
+
+; an ending's sprites (src/native/ending.asm, their drawing screen.asm's
+; esp_*): their tables in screen B's blocks 5 and 6 past what the pack's
+; chunks take (tools/native/endings.py: 5 chunks at most, the fifth
+; END_CHUNK5 bytes), their saves at END_SAVE
+END_MAX         equ 30                  ; sprites drawn at most
+END_HUD_N       equ 12                  ; the HUD's cells (ending.asm end_cells)
+END_RECORD      equ 3+16*3              ; END_SAVE's: line, byte, lines, the bytes
+                                        ; under (30 of them: block 7's)
+        assert END_SAVE+END_MAX*END_RECORD <= END_SAVE+1600
+END_PRE         equ #F000               ; per sprite its 8 rows' 3 bytes' masks and
+                                        ; pixels (48): block 6's
+END_CHUNK5      equ 512
+END_NEW         equ #E800+END_CHUNK5    ; per sprite now its line, x, tile, its
+                                        ; image's sum (5); block 5's, past the
+                                        ; pack's fifth chunk
+END_OLD         equ END_NEW+5*END_MAX   ; per sprite drawn, the same
+END_IMG         equ END_OLD+5*END_MAX   ; an image's 32 bytes
+end_words       equ END_IMG+32          ; the HUD's words now, shown
+end_shown       equ end_words+2*END_HUD_N
+END_VOLD        equ #EB80               ; per unit (ending.asm end_dirty) its
+END_VNEW        equ #EBA0               ; drawn's, its now's (#FF: none)
+END_BOXES       equ #EC00               ; per unit its box (4)
+END_DIRTIES     equ #ED00               ; per unit 1: drawn again
+END_CELLB       equ #ED40               ; per cell to draw its box (end_due's)
+END_CELLS_N     equ 32
+END_VARS        equ END_CELLB+4*END_CELLS_N
+end_n           equ END_VARS            ; drawn (END_OLD's)
+end_new_n       equ END_VARS+1          ; now (END_NEW's)
+end_m           equ END_VARS+2          ; units (the more of the two)
+end_all         equ END_VARS+3          ; all dirty (end_due's)
+end_d           equ END_VARS+4
+end_cn          equ END_VARS+5          ; the cells to draw
+end_car         equ END_VARS+6          ; (a car frame in the image: end_list)
+end_tile        equ END_VARS+7
+end_y           equ END_VARS+8
+end_x           equ END_VARS+9
+end_at          equ END_VARS+10
+end_src         equ END_VARS+12
+end_next        equ END_VARS+14
+end_g           equ END_VARS+16         ; the two's counts apart
+end_short       equ END_VARS+17         ; 1: the now's the fewer
+end_p           equ END_VARS+18         ; units alike from the first
+end_g0          equ END_VARS+19         ; the fewer's none from here
+end_g1          equ END_VARS+20         ; to here, then alike to the last
+end_left        equ END_VARS+21
+end_odd         equ END_VARS+22
+END_VARS_END    equ END_VARS+23
+        assert END_PRE+48*END_MAX <= #F600 && end_shown+2*END_HUD_N <= END_VOLD
+        assert END_VOLD+END_MAX <= END_VNEW && END_VNEW+END_MAX <= END_BOXES
+        assert END_BOXES+4*END_MAX <= END_DIRTIES && END_DIRTIES+END_MAX <= END_CELLB
+        assert END_VARS_END <= #EE00 && (END_CELLB&#FF)+4*END_CELLS_N <= #100

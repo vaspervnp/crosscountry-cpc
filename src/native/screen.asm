@@ -25,6 +25,11 @@ screen_update:
         jp line_at                      ; src/native/ending.asm, made apart
         dw ram_cfg                      ; from the core: MOD_* there)
         dw v_sat
+        jp esp_draw
+        jp esp_x5
+        jp esp_x48
+        jp esp_rec
+        jp esp_down
 
 ; --- the picture ------------------------------------------------------------------
 scr_show:
@@ -787,6 +792,219 @@ cpen:           ds 5
 music_choice:   db 0
 music_level:    db 0
 music_at:       dw 0
+; --- an ending's sprites ------------------------------------------------------------
+; (src/native/ending.asm's: its units, END_DIRTIES, END_VOLD, END_VNEW, by
+; its end_dirty; screen_pack.asm's tables) taken off and drawn again, the
+; few instructions a byte the beam leaves them time for
+
+; the now of the units to draw again drawn, the first first; END_OLD as
+; END_NEW
+esp_draw:
+        xor a
+esp_draw_one:
+        ld hl,end_m
+        cp (hl)
+        jr z,esp_draw_done
+        ld l,a
+        ld h,END_DIRTIES>>8
+        bit 0,(hl)
+        jr z,esp_draw_next
+        push af
+        add a,END_VNEW&#FF
+        ld l,a
+        ld h,END_VNEW>>8
+        ld a,(hl)
+        cp #FF
+        call nz,esp_blit
+        pop af
+esp_draw_next:
+        inc a
+        jr esp_draw_one
+esp_draw_done:
+        ld a,(end_new_n)
+        ld (end_n),a
+        call esp_x5
+        ld a,h
+        or l
+        ret z
+        ld b,h
+        ld c,l
+        ld hl,END_NEW
+        ld de,END_OLD
+        ldir
+        ret
+
+; END_NEW's sprite A on the screen: its record (END_SAVE: its line, byte,
+; lines, what they hide), then its rows' masks and pixels (END_PRE's, a row
+; on two lines)
+esp_blit:
+        push af
+        call esp_x48
+        ld de,END_PRE
+        add hl,de
+        ld (end_src),hl
+        pop af
+        push af
+        call esp_x5
+        ld de,END_NEW
+        add hl,de
+        ld c,(hl)                       ; C: its line
+        inc hl
+        ld a,(hl)
+        srl a
+        ld b,a                          ; B: its byte
+        pop af
+        call esp_rec
+        ld (hl),c
+        inc hl
+        ld (hl),b
+        inc hl
+        ld a,192                        ; its lines (16, or to the screen's foot)
+        sub c
+        cp 16
+        jr c,esp_blit_n
+        ld a,16
+esp_blit_n:
+        ld (hl),a
+        inc hl
+        ld (end_left),a
+        ex de,hl                        ; DE: the saves
+        ld a,c
+        ld (end_y),a
+        call line_at
+        ld a,b
+        add a,l
+        ld c,a
+        adc a,h
+        sub c
+        ld b,a                          ; BC: the screen
+        xor a
+        ld (end_odd),a
+        ld hl,(end_src)                 ; HL: the masks and pixels
+esp_blit_line:
+        ld a,(bc)                       ; (saved, then masked and drawn)
+        ld (de),a
+        inc de
+        and (hl)
+        inc hl
+        or (hl)
+        inc hl
+        ld (bc),a
+        inc bc
+        ld a,(bc)
+        ld (de),a
+        inc de
+        and (hl)
+        inc hl
+        or (hl)
+        inc hl
+        ld (bc),a
+        inc bc
+        ld a,(bc)
+        ld (de),a
+        inc de
+        and (hl)
+        inc hl
+        or (hl)
+        inc hl
+        ld (bc),a
+        ld a,(end_odd)                  ; (its first line: the row again)
+        xor 1
+        ld (end_odd),a
+        jr z,esp_blit_row
+        ld a,l
+        sub 6
+        ld l,a
+        jr nc,esp_blit_row
+        dec h
+esp_blit_row:
+        dec bc
+        dec bc
+        ld a,(end_y)                    ; the next line
+        inc a
+        ld (end_y),a
+        and 7
+        jr z,esp_blit_char
+        ld a,b
+        add a,8
+        ld b,a
+        jr esp_blit_next
+esp_blit_char:
+        ld a,c
+        add a,80
+        ld c,a
+        ld a,b
+        adc a,-#38
+        ld b,a
+esp_blit_next:
+        ld a,(end_left)
+        dec a
+        ld (end_left),a
+        jr nz,esp_blit_line
+        ret
+
+; HL on to line C's (the one after it)
+esp_down:
+        ld a,c
+        and 7
+        ld a,h
+        jr z,esp_down_char
+        add a,8
+        ld h,a
+        ret
+esp_down_char:
+        ld a,l
+        add a,80
+        ld l,a
+        ld a,h
+        adc a,-#38
+        ld h,a
+        ret
+
+; HL = A * 5 (DE kept); A * 48; END_SAVE + A * END_RECORD (the record of
+; sprite A, its saves: ending.asm's too)
+esp_x5:
+        push de
+        ld l,a
+        ld h,0
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,hl
+        add hl,de
+        pop de
+        ret
+esp_x48:
+        ld l,a
+        ld h,0
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,de
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        ret
+esp_rec:
+        ld l,a
+        ld h,0
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,de
+        ld d,h
+        ld e,l
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,hl
+        add hl,de                       ; (51 A)
+        ld de,END_SAVE
+        add hl,de
+        ret
+        assert END_RECORD == 51
+
 spr_y:          db 0
 spr_x:          db 0
 spr_at:         dw 0

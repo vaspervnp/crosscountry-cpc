@@ -63,6 +63,8 @@ import people  # noqa: E402
 from tables import HARDWARE  # noqa: E402
 
 KIND = 5
+END_CHUNKS, END_CHUNK5 = 5, 512  # (block 6 the sprites', block 5 past its first 512 bytes:
+#                                  src/native/ending.asm END_PRE, END_CHUNK5)
 HUD_TILES = [0x100] + list(range(0x1B2, 0x1BC)) + [0x1AA, 0x1AB, 0x1FA, 0x1FB]
 HUD_COLS = {'digit': (0, 2, 3, 5, 7),  # (the rally dash's glyphs at 5/8: a digit's
             'L': (0, 2, 3, 4, 6),      # segments 3 wide in its black window, the
@@ -166,13 +168,14 @@ def ending(k, end_code, end_syms):
     must = {f for row in sunset.picture(sunset.GOALS[k]) for f in row}
     assert must <= set(pens), f'ending {k}: the picture\'s colours {sorted(must - set(pens))} not its inks'
     near = {f: min(range(len(pens)), key=lambda i: level_dist(pens[i], f)) for f in range(27)}
-    end_pens = bytearray(0xAB)                  # per byte (bits #AA): its left pixel
+    end_pens = bytearray(16)                    # per left pixel (bits #AA: 7 5 3 1 as 3 1 2 0,
+    #                                             src/native/ending.asm end_render) its pen here
     for i in range(0xAB):
         if i & 0x55:
             continue
         q = mode0_pens(i)[0]
         if q in convert.INKS:
-            end_pens[i] = mode0(near[convert.INKS[q]], 0)
+            end_pens[i >> 1 & 5 | i >> 4 & 0x0A] = mode0(near[convert.INKS[q]], 0)
     # the car's keys: their images in the picture's pens (the pen map's
     # 0-15 the identity: their words palette 0)
     free = (t for t in range(0x3FF, 0, -1) if t not in keys)
@@ -231,6 +234,10 @@ def ending(k, end_code, end_syms):
                     for t, a, w in script) + bytes(2)
     head[53:55] = pack.add(data).to_bytes(2, 'little')
     out = pack.image()
+    if len(pack.chunks) > END_CHUNKS or len(pack.chunks) == END_CHUNKS and len(pack.chunks[-1]) > END_CHUNK5:
+        raise SystemExit(f'endings.py: ending {k}: chunks of {[len(c) for c in pack.chunks]} bytes (block 6 '
+                         f'the sprites\', block 5 past its first {END_CHUNK5}: src/native/ending.asm '
+                         f'END_PRE, END_NEW)')
     return out, (blocks, pens), (len(script), len(keys), sum(len(c) for c in pack.chunks), len(pack.chunks))
 
 

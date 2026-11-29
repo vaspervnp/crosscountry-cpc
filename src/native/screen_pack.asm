@@ -23,6 +23,7 @@ SPR_SAVE_AT     equ #E800               ; their saves (block 5: a screen's pack
 END_SAVE        equ #F800               ; an ending's sprites' saves (block 7:
                                         ; it shows no words; ending.asm)
 P_END           equ PACK+53             ; an ending's: -> its script
+END_CODE2       equ PACK+#800           ; (and its second part: the next chunk's)
 END_CODE        equ PACK+55             ; an ending's code (ending.asm): its
                                         ; start, then (+3) its step (its
                                         ; sprites: P_NSPR 0)
@@ -55,10 +56,14 @@ END_OLD         equ END_NEW+5*END_MAX   ; per sprite drawn, the same
 END_IMG         equ END_OLD+5*END_MAX   ; an image's 32 bytes
 end_words       equ END_IMG+32          ; the HUD's words now, shown
 end_shown       equ end_words+2*END_HUD_N
-END_VOLD        equ #EB80               ; per unit (ending.asm end_dirty) its
-END_VNEW        equ #EBA0               ; drawn's, its now's (#FF: none)
+END_UNITS       equ 2*END_MAX           ; (ending.asm end_dirty's: the drawn and the now)
+END_VOLD        equ #EB80               ; per unit its drawn's, its now's
+END_VNEW        equ #EBC0               ; (#FF: none)
 END_BOXES       equ #EC00               ; per unit its box (4)
 END_DIRTIES     equ #ED00               ; per unit 1: drawn again
+END_OSLOT       equ #F5A0               ; per drawn, per now: its record's place
+END_NSLOT       equ #F5C0               ; (END_SAVE's: block 6's, past END_PRE)
+END_USED        equ #F5E0               ; per place 1: taken
 END_CELLB       equ #ED40               ; per cell to draw its box (end_due's)
 END_CELLS_N     equ 32
 END_VARS        equ END_CELLB+4*END_CELLS_N
@@ -75,15 +80,15 @@ end_x           equ END_VARS+9
 end_at          equ END_VARS+10
 end_src         equ END_VARS+12
 end_next        equ END_VARS+14
-end_g           equ END_VARS+16         ; the two's counts apart
-end_short       equ END_VARS+17         ; 1: the now's the fewer
-end_p           equ END_VARS+18         ; units alike from the first
-end_g0          equ END_VARS+19         ; the fewer's none from here
-end_g1          equ END_VARS+20         ; to here, then alike to the last
-end_left        equ END_VARS+21
-end_odd         equ END_VARS+22
-END_VARS_END    equ END_VARS+23
+end_i           equ END_VARS+16         ; (end_dirty's: the drawn, the now, the
+end_j           equ END_VARS+17         ; drawn looked at)
+end_k           equ END_VARS+18
+end_left        equ END_VARS+19
+end_odd         equ END_VARS+20
+END_VARS_END    equ END_VARS+21
         assert END_PRE+48*END_MAX <= #F600 && end_shown+2*END_HUD_N <= END_VOLD
-        assert END_VOLD+END_MAX <= END_VNEW && END_VNEW+END_MAX <= END_BOXES
-        assert END_BOXES+4*END_MAX <= END_DIRTIES && END_DIRTIES+END_MAX <= END_CELLB
+        assert END_VOLD+END_UNITS <= END_VNEW && END_VNEW+END_UNITS <= END_BOXES
+        assert END_BOXES+4*END_UNITS <= END_DIRTIES && END_DIRTIES+END_UNITS <= END_CELLB
+        assert END_PRE+48*END_MAX <= END_OSLOT && END_OSLOT+END_MAX <= END_NSLOT
+        assert END_NSLOT+END_MAX <= END_USED && END_USED+END_MAX <= #F600
         assert END_VARS_END <= #EE00 && (END_CELLB&#FF)+4*END_CELLS_N <= #100

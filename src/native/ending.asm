@@ -41,8 +41,7 @@ end_step:
         call end_restore
         call end_events
         call end_hud
-        call end_move
-        jp MOD_DRAW
+        jp end_draw
 end_events:
         ld hl,(end_next)
 end_event:
@@ -213,12 +212,12 @@ end_start_none:
 ; line, its x at 5/8, its tile and its image's sum, END_NEW; its rows at
 ; 5/8 in its pens as masks and pixels, END_PRE, made again only where the
 ; one drawn at its place had another image or side); then, on the screen,
-; only the units end_dirty finds (the drawn, END_OLD, end_n of them, and
-; the now matched from the first and from the last): those drawn taken
-; off (the last first), the cells due drawn, the records of those alike
-; to the last moved (end_move), and those now drawn (screen.asm esp_blit:
-; what each hides saved, END_SAVE, then its masks and pixels, a few
-; instructions a byte)
+; only the units end_dirty finds (the drawn, END_OLD, end_n of them, each
+; matched with the now alike, wherever it went in the list): those drawn
+; taken off (the last first), the cells due drawn, and those now drawn
+; (end_draw: each a record's place, END_NSLOT, those kept their own; the
+; module's esp_blit: what each hides saved, END_SAVE, then its masks and
+; pixels, a few instructions a byte)
 end_list:
         ld a,(end_car)                  ; the car's frames: none drawn till the
         or a                            ; image has had one (img_ending loads the
@@ -478,169 +477,9 @@ end_render_none:
         jr nz,end_render_row
         ret
 
-; the units (end_m, the more of the drawn and the now, END_OLD's and
-; END_NEW's): those alike from the first (end_p), then those not, then
-; those alike to the last, the fewer's by end_g (from end_g0 to end_g1
-; none) less; per unit its drawn's and its now's (END_VOLD, END_VNEW: #FF
-; none), its box (END_BOXES: from both, its lines from and to, its bytes
-; from and to), END_DIRTIES 1 (draw again): those not alike (all if
-; end_all), those whose box meets a cell's to draw, and after each, those
-; whose box meets its: NZ, any, or a cell to draw
-end_dirty:
-        ld a,(end_n)
-        ld b,a
-        ld a,(end_new_n)
-        ld c,0                          ; (the drawn the fewer)
-        sub b
-        jr nc,end_dirty_g
-        neg
-        inc c
-end_dirty_g:
-        ld (end_g),a
-        ld a,c
-        ld (end_short),a
-        ld a,(end_n)
-        ld b,a
-        ld a,(end_new_n)
-        cp b
-        jr nc,end_dirty_m
-        ld a,b
-end_dirty_m:
-        ld (end_m),a
-        or a
-        jp z,end_dirty_cells
-        ld hl,end_g                     ; alike from the first
-        sub (hl)
-        ld b,a                          ; (B: the fewer's)
-        ld c,0
-        ld hl,END_OLD
-        ld de,END_NEW
-end_dirty_first:
-        ld a,c
-        cp b
-        jr z,end_dirty_firsts
-        call end_alike
-        jr nz,end_dirty_firsts
-        inc c
-        push bc
-        ld bc,5
-        add hl,bc
-        ex de,hl
-        add hl,bc
-        ex de,hl
-        pop bc
-        jr end_dirty_first
-end_dirty_firsts:
-        ld a,c
-        ld (end_p),a
-        ld a,b                          ; alike to the last (of those left)
-        sub c
-        ld b,a
-        ld a,(end_new_n)
-        call MOD_X5
-        ld de,END_NEW
-        add hl,de
-        push hl
-        ld a,(end_n)
-        call MOD_X5
-        ld de,END_OLD
-        add hl,de
-        pop de
-        ld c,0
-end_dirty_last:
-        ld a,c
-        cp b
-        jr z,end_dirty_lasts
-        push bc
-        ld bc,-5
-        add hl,bc
-        ex de,hl
-        add hl,bc
-        ex de,hl
-        pop bc
-        call end_alike
-        jr nz,end_dirty_lasts
-        inc c
-        jr end_dirty_last
-end_dirty_lasts:
-        ld a,(end_m)
-        sub c
-        ld (end_g1),a
-        ld hl,end_g
-        sub (hl)
-        ld (end_g0),a
-        ld c,0
-end_dirty_box:
-        call end_box_at                 ; its box (IX, HL): none yet
-        ld (hl),#FF
-        inc l
-        ld (hl),0
-        inc l
-        ld (hl),#FF
-        inc l
-        ld (hl),0
-        ld a,(end_g0)                   ; the fewer's: C before end_g0, none
-        ld b,a                          ; to end_g1, C - end_g after
-        ld a,c
-        cp b
-        jr c,end_dirty_fewer
-        ld a,(end_g1)
-        ld b,a
-        ld a,c
-        cp b
-        ld a,#FF
-        jr c,end_dirty_fewer
-        ld a,(end_g)
-        ld b,a
-        ld a,c
-        sub b
-end_dirty_fewer:
-        ld e,a                          ; (E: the fewer's, D: the more's)
-        ld d,c
-        ld a,(end_short)
-        or a
-        jr z,end_dirty_two
-        ld a,d
-        ld d,e
-        ld e,a
-end_dirty_two:
-        ld a,c                          ; (E: the drawn's, D: the now's)
-        add a,END_VOLD&#FF
-        ld l,a
-        ld h,END_VOLD>>8
-        ld (hl),e
-        ld l,c
-        ld a,c
-        add a,END_VNEW&#FF
-        ld l,a
-        ld (hl),d
-        ld a,e
-        ld hl,END_OLD
-        call end_box_of
-        ld a,d
-        ld hl,END_NEW
-        call end_box_of
-        ld a,(end_p)                    ; not alike: end_p to end_g1
-        ld b,a
-        ld a,c
-        cp b
-        jr c,end_dirty_alike
-        ld a,(end_g1)
-        ld b,a
-        ld a,c
-        cp b
-        ld a,1
-        jr c,end_dirty_set
-end_dirty_alike:
-        ld a,(end_all)
-end_dirty_set:
-        ld l,c
-        ld h,END_DIRTIES>>8
-        ld (hl),a
-        inc c
-        ld a,(end_m)
-        cp c
-        jr nz,end_dirty_box
+; (end_dirty, past its units: those over a cell to draw, those over those
+; drawn again; NZ, any, or a cell to draw)
+end_dirty_more:
         ld a,(end_cn)                   ; those over a cell to draw
         or a
         jr z,end_dirty_spread0
@@ -968,7 +807,10 @@ end_restore_one:
         ld a,(hl)
         inc a
         jr z,end_restore_none           ; (#FF: none drawn)
-        dec a
+        add a,(END_OSLOT&#FF)-1         ; its record's place
+        ld l,a
+        ld h,END_OSLOT>>8
+        ld a,(hl)
         call MOD_REC
         ld c,(hl)                       ; its line
         inc hl
@@ -1004,45 +846,6 @@ end_restore_none:
         pop af
         jr end_restore_one
 
-; the records of the units alike to the last moved where their sprites are
-; now (the fewer's by end_g on)
-end_move:
-        ld a,(end_g)
-        or a
-        jr z,end_move_done
-        ld a,(end_g1)
-        ld b,a
-        ld a,(end_m)
-        sub b
-        jr z,end_move_done                ; (none alike to the last)
-        call MOD_REC
-        ld de,(-END_SAVE)&#FFFF
-        add hl,de
-        push hl                         ; (their bytes)
-        ld a,(end_g0)
-        call MOD_REC
-        push hl
-        ld a,(end_g1)
-        call MOD_REC
-        pop de                          ; (HL: from end_g1's, DE: end_g0's)
-        pop bc
-        ld a,(end_short)
-        or a
-        jr z,end_move_up
-        ldir                            ; (the now the fewer: on from the first)
-        ret
-end_move_up:
-        ex de,hl                        ; (the drawn the fewer: from the last)
-        dec bc
-        add hl,bc
-        ex de,hl
-        add hl,bc
-        ex de,hl
-        inc bc
-        lddr
-end_move_done:
-        ret
-
 SPR_TILES       equ (#3540-#2000)/32    ; (the image's)
 end_cols:       db 0,2,3,5,6
 end_pens:       ds 16                   ; per pen (a pixel's bits 7 5 3 1 as
@@ -1051,3 +854,213 @@ end_pens:       ds 16                   ; per pen (a pixel's bits 7 5 3 1 as
 end_cells:      dw 32,33,34,35,36,37,38,39, 44,45, 17,49
 end_gear_hi:    db #19,#19              ; (the gear cells' high bytes: endings.py)
 end_code_end:
+
+; --- the code's second part (in the pack's second chunk, from its first
+; byte: endings.py) ------------------------------------------------------------
+        org END_CODE2
+
+; the units (end_m of them; END_VOLD, END_VNEW: per unit its drawn's and
+; its now's, #FF none), the drawn (END_OLD, end_n) and the now (END_NEW,
+; end_new_n) in their order: each now with the first drawn alike on from
+; the last so matched (the drawn passed: gone; none: the now new); per unit
+; its box (END_BOXES: from both, its lines from and to, its bytes from and
+; to) and END_DIRTIES 1 (draw again) where not matched (all if end_all);
+; then those over a cell to draw, those over those drawn again
+; (end_dirty_more): NZ, any, or a cell to draw
+end_dirty:
+        xor a
+        ld (end_m),a
+        ld (end_i),a
+        ld (end_j),a
+end_dirty_now:
+        ld a,(end_j)
+        ld hl,end_new_n
+        cp (hl)
+        jr nc,end_dirty_rest
+        call MOD_X5
+        ld de,END_NEW
+        add hl,de
+        ex de,hl                        ; (DE: the now's)
+        ld a,(end_i)
+end_dirty_find:
+        ld (end_k),a
+        ld hl,end_n
+        cp (hl)
+        jr nc,end_dirty_new             ; (none alike: new)
+        call MOD_X5
+        ld bc,END_OLD
+        add hl,bc
+        call end_alike
+        jr z,end_dirty_found
+        ld a,(end_k)
+        inc a
+        jr end_dirty_find
+end_dirty_found:
+        call end_gone
+        ld hl,end_i                     ; (end_k's) the two: as drawn
+        ld e,(hl)
+        inc (hl)
+        ld a,(end_all)
+        jr end_dirty_pair
+end_dirty_new:
+        ld e,#FF
+        ld a,1
+end_dirty_pair:
+        ld hl,end_j
+        ld d,(hl)
+        inc (hl)
+        call end_unit
+        jr end_dirty_now
+end_dirty_rest:
+        ld a,(end_n)                    ; the drawn left: gone
+        ld (end_k),a
+        call end_gone
+        ld a,(end_m)
+        or a
+        jp z,end_dirty_cells
+        jp end_dirty_more
+
+; the drawn from end_i to end_k: units, gone
+end_gone:
+        ld a,(end_k)
+        ld hl,end_i
+        cp (hl)
+        ret z
+        ld e,(hl)
+        inc (hl)
+        ld d,#FF
+        ld a,1
+        call end_unit
+        jr end_gone
+
+; the next unit: the drawn's E, the now's D (#FF: none), END_DIRTIES A
+end_unit:
+        push af
+        ld a,(end_m)
+        ld c,a
+        inc a
+        ld (end_m),a
+        call end_box_at                 ; its box (IX, HL): none yet
+        ld (hl),#FF
+        inc l
+        ld (hl),0
+        inc l
+        ld (hl),#FF
+        inc l
+        ld (hl),0
+        ld a,c
+        add a,END_VOLD&#FF
+        ld l,a
+        ld h,END_VOLD>>8
+        ld (hl),e
+        ld a,c
+        add a,END_VNEW&#FF
+        ld l,a
+        ld h,END_VNEW>>8
+        ld (hl),d
+        ld l,c
+        ld h,END_DIRTIES>>8
+        pop af
+        ld (hl),a
+        ld a,e
+        ld hl,END_OLD
+        call end_box_of
+        ld a,d
+        ld hl,END_NEW
+        jp end_box_of
+
+; the records' places (END_NSLOT, per now): a unit not drawn again keeps its
+; drawn's (END_OSLOT); a now drawn again takes the first free; then those
+; drawn (the module's esp_draw), END_OSLOT as END_NSLOT
+end_draw:
+        ld hl,END_USED
+        ld b,END_MAX
+end_draw_clear:
+        ld (hl),0
+        inc l
+        djnz end_draw_clear
+        ld c,0
+end_draw_keep:
+        ld a,(end_m)
+        cp c
+        jr z,end_draw_new0
+        ld l,c
+        ld h,END_DIRTIES>>8
+        ld a,(hl)
+        or a
+        jr nz,end_draw_kept
+        ld a,c
+        add a,END_VOLD&#FF
+        ld l,a
+        ld h,END_VOLD>>8
+        ld e,(hl)
+        ld a,c
+        add a,END_VNEW&#FF
+        ld l,a
+        ld h,END_VNEW>>8
+        ld d,(hl)
+        ld a,e
+        add a,END_OSLOT&#FF
+        ld l,a
+        ld h,END_OSLOT>>8
+        ld b,(hl)
+        call end_slot
+end_draw_kept:
+        inc c
+        jr end_draw_keep
+end_draw_new0:
+        ld c,0
+end_draw_new:
+        ld a,(end_m)
+        cp c
+        jr z,end_draw_go
+        ld l,c
+        ld h,END_DIRTIES>>8
+        ld a,(hl)
+        or a
+        jr z,end_draw_next
+        ld a,c
+        add a,END_VNEW&#FF
+        ld l,a
+        ld h,END_VNEW>>8
+        ld d,(hl)
+        inc d
+        jr z,end_draw_next              ; (#FF: none now)
+        dec d
+        ld hl,END_USED
+end_draw_free:
+        ld a,(hl)
+        or a
+        jr z,end_draw_take
+        inc l
+        jr end_draw_free
+end_draw_take:
+        ld a,l
+        sub END_USED&#FF
+        ld b,a
+        call end_slot
+end_draw_next:
+        inc c
+        jr end_draw_new
+end_draw_go:
+        call MOD_DRAW
+        ld hl,END_NSLOT
+        ld de,END_OSLOT
+        ld bc,END_MAX
+        ldir
+        ret
+
+; the now D's record's place B, taken
+end_slot:
+        ld a,d
+        add a,END_NSLOT&#FF
+        ld l,a
+        ld h,END_NSLOT>>8
+        ld (hl),b
+        ld a,b
+        add a,END_USED&#FF
+        ld l,a
+        ld h,END_USED>>8
+        ld (hl),1
+        ret
+end_code2_end:

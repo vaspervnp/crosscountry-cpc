@@ -63,6 +63,7 @@ import people  # noqa: E402
 from tables import HARDWARE  # noqa: E402
 
 KIND = 5
+END_CODE, END_CODE2 = 0xC800 + 55, 0xC800 + 0x800   # (src/native/screen_pack.asm's: the code's parts)
 END_CHUNKS, END_CHUNK5 = 5, 512  # (block 6 the sprites', block 5 past its first 512 bytes:
 #                                  src/native/ending.asm END_PRE, END_CHUNK5)
 HUD_TILES = [0x100] + list(range(0x1B2, 0x1BC)) + [0x1AA, 0x1AB, 0x1FA, 0x1FB]
@@ -199,12 +200,15 @@ def ending(k, end_code, end_syms):
     pack = Pack()
     head = pack.chunks[0]
     gear_hi = e['gear']
-    code_bytes = bytearray(end_code)
+    code_bytes = bytearray(end_code[:end_syms['end_code_end'] - END_CODE])
+    code2 = end_code[END_CODE2 - END_CODE:end_syms['end_code2_end'] - END_CODE]
     at = end_syms['end_gear_hi'] - (screens.PACK_AT + screens.HEAD)
     code_bytes[at:at + 2] = gear_hi
     at = end_syms['end_pens'] - (screens.PACK_AT + screens.HEAD)
     code_bytes[at:at + len(end_pens)] = end_pens
-    assert pack.add(bytes(code_bytes)) == screens.PACK_AT + screens.HEAD
+    assert pack.add(bytes(code_bytes)) == screens.PACK_AT + screens.HEAD == END_CODE
+    assert len(pack.chunks) == 1                # (its second part: the next chunk's first)
+    pack.chunks.append(bytearray(code2))
     head[0] = KIND
     inks = [HARDWARE[f] | 0x40 for f in pens] + [HARDWARE[0] | 0x40] * (17 - len(pens))
     head[1:18] = bytes(inks[:16] + [HARDWARE[0] | 0x40])

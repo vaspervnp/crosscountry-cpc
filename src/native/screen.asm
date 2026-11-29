@@ -834,8 +834,8 @@ esp_draw_done:
         ldir
         ret
 
-; END_NEW's sprite A on the screen: its record (END_SAVE: its line, byte,
-; lines, what they hide), then its rows' masks and pixels (END_PRE's, a row
+; END_NEW's sprite A on the screen: its record (END_SAVE's, at its place
+; END_NSLOT's: its line, byte, lines, what they hide), then its rows' masks and pixels (END_PRE's, a row
 ; on two lines)
 esp_blit:
         push af
@@ -854,6 +854,10 @@ esp_blit:
         srl a
         ld b,a                          ; B: its byte
         pop af
+        add a,END_NSLOT&#FF             ; its record's place
+        ld l,a
+        ld h,END_NSLOT>>8
+        ld a,(hl)
         call esp_rec
         ld (hl),c
         inc hl
